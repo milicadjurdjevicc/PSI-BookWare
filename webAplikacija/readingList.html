@@ -1,0 +1,128 @@
+<!-- Autor: Stevan Vugdelija -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="images/just-logo.png">
+    <title>BookWare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href = "style.css">
+</head>
+<body class="body-list">
+    <div class="container-fluid">
+         <div class="row" id="header">
+            <div class="col-sm-12">
+                <nav class="navbar navbar-expand-sm nav-light">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a href="home.html" class="nav-link">
+                                <img src="images/home.png" alt="" class="icon">
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="profile.html" class="nav-link">
+                               <img src="images/user.png" alt="" class="icon">
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="guest.html" class="nav-link">
+                                <img src="images/exit.png" alt="" class="icon">
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <div class="row justify-content-md-center">
+            <div class="col-sm-1" style="margin-top: 50px;">
+            </div>
+            <div class="col-sm-4 list">
+                <nav class="nav nav-tabs">
+                    <a class="nav-link" href="lists.html">Pročitao sam</a>
+                    <a class="nav-link active" aria-current="page" href="#">Čitam</a>
+                    <a class="nav-link" href="wantToReadList.html">Želim da čitam</a>
+                </nav>
+
+                <table class="table table-hover table-responsive">
+                    <thead class="thead-light">
+                        <tr>
+                            <th scope="col"></th>
+                            <th scope="col">Naziv</th>
+                            <th scope="col">Autor</th>
+                            <th scope="col">Moja ocena</th>
+                            <th scope="col">Datum dodavanja</th>
+                        </tr>
+                    </thead>
+                    <tbody class="align-middle">
+                        <tr>
+                            <td><img class="book-img" src="images/ema.gif" alt="err"></td>
+                            <td>Ema</td>
+                            <td>Džejn Ostin</td>
+                            <td class="star">
+                                <span class="fa fa-star"></span>
+                                <span class="fa fa-star"></span>
+                                <span class="fa fa-star"></span>
+                                <span class="fa fa-star"></span>
+                                <span class="fa fa-star"></span>
+                            </td>
+                            <td>12.02.2025.</td>
+                            <td>
+                                <button type="button" class="btn btn-secondary">Pročitao sam</button>
+                            </td>
+                            <td>
+                                <button type="button" class="remove-book btn btn-secondary"  data-bs-toggle="modal" data-bs-target="#removeBook">x</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-sm-1" style="margin-top: 50px;">
+                <button type="button" class="add-list btn btn-dark" data-bs-toggle="modal" data-bs-target="#addList">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="removeBook" tabindex="-1" role="dialog" aria-labelledby="removeBookCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalCenterTitle">Da li ste sigurni?</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="width: 30px; height: 30px; border-radius: 100px;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-footer justify-content-md-center">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ne</button>
+                    <button type="button" class="btn btn-primary">Da</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addList" tabindex="-1" role="dialog" aria-labelledby="addListCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalCenterTitle">Dodaj Listu</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="width: 30px; height: 30px; border-radius: 100px;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div>
+                        <label for="listName">Naziv Liste:</label>
+                        <br>
+                        <input type="text" name="listName" style="width: 100%;">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Otkaži</button>
+                    <a href="favouriteList.html"><button type="button" class="btn btn-primary">Potvrdi</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

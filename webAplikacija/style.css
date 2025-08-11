@@ -5,6 +5,16 @@ body{
     max-width: 100%;
 }
 
+/* .body-profile, .body-list{
+    background-color: #EBDABE;
+	font-family: "Lexend";
+    background-image: url(images/360_F_200604123_xLTdmSFqfr4ATWwu6YKzTbC1ysasSowG.jpg);
+    background-repeat: repeat;
+    background-repeat: repeat;
+    background-position: right top;
+    background-size: 8%;
+} */
+
 html{
     scrollbar-width: none;
 }
@@ -59,7 +69,7 @@ html{
 }
 
 .btn{
-    background-color: #8C3F32 !important;
+    background-color: #8C3F32; /*!important;*/
     color:white;
 }
 
@@ -79,4 +89,148 @@ a{
 
 a:hover{
     color:#d1887c;
+}
+
+#profile-image{
+    border: 4px solid black;
+    width: 180px;
+    height: auto;
+    margin-top: 20px;
+}
+
+#level-progress{
+    width: 150px;
+    height: 20px;
+    margin: auto;
+    border: 2px solid black
+}
+
+.profile-section{
+    padding: 30px 0px;
+    border: 2px solid black;
+    border-radius: 20px;
+    background-color: #f1edd9;
+    min-width: fit-content;
+
+    background-image: url(images/360_F_200604123_xLTdmSFqfr4ATWwu6YKzTbC1ysasSowG.jpg);
+    background-repeat: repeat;
+    background-repeat: repeat;
+    background-size: 20%;
+}
+
+.profile-section button{
+    background-color: black;
+    color: white;
+}
+
+#button{
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 10px;
+    /* margin: auto; */
+    margin: 20px 20px 0px 20px
+
+}
+
+#list-button{
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 10px;
+    margin-top: 70px;
+}
+
+td{
+    font-size: 1.2em;
+    padding-right: 30px;
+    padding-top: 30px;
+}
+
+tr#first td{
+    padding-top: 0px;
+}
+
+table{
+    margin: auto;
+    text-align: left;
+}
+
+.list{
+    margin-top: 50px;
+    /* border: 2px solid black; */
+    border-radius: 5px;
+    padding: 0px
+}
+
+.nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active{
+    background-color: rgb(51, 87, 187);
+    color : white;
+    border: 0px solid black;
+}
+
+.nav-tabs{    
+    background-color: #6fc9f3;
+    border-color: #3030cf;
+}
+
+.nav-tabs .nav-link{
+    border-color: #3030cf;
+}
+
+.table{
+    background-color: rgb(172, 208, 255);
+    color: black;
+    margin: 0px
+}
+
+.add-list{
+    width: 40px; 
+    height: 40px;
+    border-radius: 100px;
+    background-color: teal;
+}
+
+.book-img{
+    height: 140px;
+    width: auto;
+    padding-left: 30px;
+}
+
+.table td:has(.book-img){
+    text-align: center;
+}
+
+.table tbody{
+    background-color: rgb(199, 219, 245);
+    border-color : black;
+    font-size: 14px;
+}
+
+.checked {
+  color: orange;
+}
+
+.star{
+    white-space: nowrap;
+}
+
+form td:nth-child(n+2){
+    text-align: center;
+    width: 64%;
+}
+
+form td:nth-child(n+2) input{
+    width: 100%;
+}
+
+.empty-list{
+    text-align: center;
+    font-size: 20px;
+}
+
+.remove-book{
+    width: 32px; 
+    height: 32px;
+    border-radius: 100px;
+    background-color: black;
+    font-size: 10px;
 }
