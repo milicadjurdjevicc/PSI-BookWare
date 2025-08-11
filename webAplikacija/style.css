@@ -1,21 +1,82 @@
 body{
-    background-color: #EBDABE;
+    /* background-color: #EBDABE; */
+    background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1470&q=80'); 
+    scrollbar-width: none;
+    max-width: 100%;
+}
+
+html{
+    scrollbar-width: none;
 }
 
 #header{
     background-color:#8C3F32;
     font-size: 22px;
     font-weight: bold;
-    height: 100px;
+    height: 60px;
+    /* vertical-align: bottom; */
+}
+
+.icon{
+    height: 50px;
+    padding-bottom: 30px;
+}
+
+#registration{
+    margin-top:50px;
+    margin-left: 150px;
+    margin-right: 0px;
+    padding-top: 50px;
+    padding-right: 50px;
+    padding-left: 50px;
+    padding-bottom: 50px;
+    background-color:#EBDABE;
+    border-radius: 10px;
+}
+
+#sign-in{
+    margin-top:50px;
+    margin-left: 150px;
+    margin-right: 0px;
+    padding-top: 50px;
+    padding-right: 50px;
+    padding-left: 50px;
+    padding-bottom: 50px;
+    background-color:#EBDABE;
+    border-radius: 10px;
+}
+
+#forgoten-password-form{
+    margin-top:50px;
+    margin-left: 150px;
+    margin-right: 0px;
+    padding-top: 50px;
+    padding-right: 50px;
+    padding-left: 50px;
+    padding-bottom: 50px;
+    background-color:#EBDABE;
+    border-radius: 10px;
+}
+
+.btn{
+    background-color: #8C3F32 !important;
+    color:white;
+}
+
+#logo{
+    height:100px;
+    align-items: center;
+}
+
+.footer{
+    background-color: white;
     vertical-align: bottom;
-    padding-top: 40px;
 }
 
-#header .navbar-brand,
-#header .nav-link {
-    color: white !important;
+a{
+    color:#8C3F32;
 }
 
-#header .nav-link:hover {
-    color: lightgrey !important;
+a:hover{
+    color:#d1887c;
 }
