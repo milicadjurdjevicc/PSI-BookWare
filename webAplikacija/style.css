@@ -1,5 +1,4 @@
 body{
-    /* background-color: #EBDABE; */
     background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1470&q=80'); 
     scrollbar-width: none;
     max-width: 100%;
@@ -24,7 +23,6 @@ html{
     font-size: 22px;
     font-weight: bold;
     height: 60px;
-    /* vertical-align: bottom; */
 }
 
 .icon{
@@ -233,4 +231,34 @@ form td:nth-child(n+2) input{
     border-radius: 100px;
     background-color: black;
     font-size: 10px;
+}
+
+.request{
+    background-color:#EBDABE;
+    height:auto;
+    margin-top: 50px;
+    width:80%;
+    margin-left: 10%;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.report{
+    background-color:#EBDABE;
+    height:50px;
+    margin-top: 50px;
+    width:80%;
+    margin-left: 10%;
+    border-radius: 10px;
+}
+
+.profilePicture{
+    height: 50px;
+}
+
+.admin-option-button{
+    width: 100%;
+    height:40px;
+    padding-top: 10px;
+    margin-top: 10px;
 }
