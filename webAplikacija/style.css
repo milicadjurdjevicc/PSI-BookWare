@@ -23,6 +23,10 @@ html{
     font-size: 22px;
     font-weight: bold;
     height: 60px;
+    /* top: 0;
+    left: 5px;
+    right: 0;
+    position: fixed; */
 }
 
 .icon{

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!--Teodora Lazarevic 0136/22-->
+<html lang="sr">
+    <head>x
+        <meta charset="UTF-8" />
+        <link rel="shortcut icon" href="logo.png">
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Pregled knjige - Ana Karenjina</title>
+        
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+        
+        <link rel="stylesheet" href="bookReviewStyles.css">
+        <link rel="stylesheet" href = "style.css">
+    </head>
+    <body>
+        <div class="container-fluid">
+            <div class="row" id="header">
+                <div class="col-sm-12">
+                    <nav class="navbar navbar-expand-sm nav-light">
+                        <ul class="navbar-nav">
+                            <li class = "search-bar">
+                                <form>
+                                    <input type="text" name="search-value" placeholder="search" size="22px">
+                                </form>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <img src="images/search.png" alt="" class="icon">
+                                </a>
+                            </li>
+                        </ul>
+
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a href="home.html" class="nav-link">
+                                    <img src="images/home.png" alt="" class="icon">
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="profile.html" class="nav-link">
+                                <img src="images/user.png" alt="" class="icon">
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="guest.html" class="nav-link">
+                                    <img src="images/exit.png" alt="" class="icon">
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="container">
+            <img class="book-image" src="images2/ana karenjina.jpg" alt="Ana Karenjina">
+            <div class="book-header">
+                <div>
+                    <h1 class="book-title">Ana Karenjina</h1>
+                    <p class="author"><strong>Autor:</strong> Lav Tolstoj</p>
+                    <p class="year"><strong>Godina:</strong> 1877</p>
+                    <p class="rating">
+                        <span>4.4/5</span>
+                        <span class="stars">★ ★ ★ ★ ☆</span>
+                    </p>
+                </div>
+                <img src="images2/add.png" class="icons" data-bs-target="#save_book_form" data-bs-toggle="collapse">
+                <span class="hidden_message">Dodaj knjigu u listu</spans>
+            </div>
+
+            <div class="description">
+                <p>
+                    "Ana Karenjina" je jedan od najvećih romana klasične ruske književnosti. Prati tragičnu ljubavnu priču Ane Karenjine, 
+                    kompleksne i strastvene žene, koja se bori između društvenih normi i sopstvenih osećanja. Roman istražuje teme 
+                    ljubavi, izdaje, porodičnih odnosa i društvenih očekivanja u carskoj Rusiji.
+                </p>
+            </div>
+
+            <button data-bs-toggle="collapse" data-bs-target="#open_review_form" class="option_button">
+                Napiši recenziju
+            </button>
+            
+            <div id="open_review_form" class="collapse form_wrapper">
+                <div class="review_form">
+                    <h2>Ostavite recenziju</h2>
+                    <form>
+                        <p style="color: gray;">Recenzija će biti prikazana sa Vašim nadimkom.</p>
+                        <div class="dropdown">
+                            <button type="button" class="option_button dropdown-toggle" data-bs-toggle="dropdown">
+                                Izaberite ocenu
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item">★ ★ ★ ★ ★</a></li>
+                                <li><a class="dropdown-item">★ ★ ★ ★ ☆</a></li>
+                                <li><a class="dropdown-item">★ ★ ★ ☆ ☆</a></li>
+                                <li><a class="dropdown-item">★ ★ ☆ ☆ ☆</a></li>
+                                <li><a class="dropdown-item">★ ☆ ☆ ☆ ☆</a></li>
+                            </ul>
+                        </div>
+                        <textarea placeholder="Vaš komentar" rows="4"></textarea>
+                        <button type="submit" class="option2_button">Pošalji recenziju</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="save_book_form" class="collapse">
+                <div class="add_books_form" style="margin-top:20px">
+                    <form>
+                        <div class="dropdown">
+                            <button style="width: 350px;" type="button" class="option2_button dropdown-toggle" data-bs-toggle="dropdown">
+                                Izaberite listu u koju zelite da dodate knjigu
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item">Trenutno čitam</a></li>
+                                <li><a class="dropdown-item">Pročitao sam</a></li>
+                                <li><a class="dropdown-item">Želim da čitam</a></li>
+                            </ul>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="reviews">
+                <h2>Recenzije čitalaca</h2>
+
+                <div class="review">
+                    <div class="review-header">
+                        <span class="review-user">Ana</span>
+                        <span class="review-rating">★ ★ ★ ★ ★ </span>
+                    </div>
+                    <p class="review-text">Predivna knjiga! Preporučujem svima.</p>
+                    <button class="report-button" data-bs-toggle="collapse" data-bs-target="#report_review" >Prijavi recenziju</button>
+                </div>
+
+                <div class="review">
+                    <div class="review-header">
+                        <span class="review-user">Marko</span>
+                        <span class="review-rating">★ ★ ★ ★ ★</span>
+                    </div>
+                    <p class="review-text">Zanimljiva radnja, malo spor početak ali vredi čitati.</p>
+                    <button class="report-button" data-bs-toggle="collapse" data-bs-target="#report_review" >Prijavi recenziju</button>
+                </div>
+            </div>
+
+            <div id="report_review" class="collapse form_wrapper">
+                <div class="review_form">
+                    <h2>Prijavite recenziju</h2>
+                    <form>
+                        <textarea placeholder="Zašto mislite da je ova recenzija neprikladna?" rows="4"></textarea>
+                        <button type="submit" class="option2_button">Pošalji</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="row"><br><br></div>
+        <div class="container-fluid">
+            <div class="row footer" >
+                <div class="col-sm-2">
+                    <br>
+                    <img id ="logo" src="images/logo.png">
+                </div>
+                <div class="col-sm-4">
+                    <br>Kontakt: <br>
+                </div>
+            </div>
+        </div>
+    </body>
+    </html>
