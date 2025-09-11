@@ -25,10 +25,10 @@ DROP TABLE IF EXISTS `knjiga`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `knjiga` (
-  `id` int NOT NULL AUTO_INCREMENT,
+  `id_knjige` int NOT NULL AUTO_INCREMENT,
   `url` varchar(200) NOT NULL,
-  `prosecnaOcena` decimal(3,2) NOT NULL,
-  PRIMARY KEY (`id`)
+  `prosecna_ocena` decimal(3,2) NOT NULL,
+  PRIMARY KEY (`id_knjige`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -49,14 +49,14 @@ DROP TABLE IF EXISTS `korisnik`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `korisnik` (
-  `id` int NOT NULL AUTO_INCREMENT,
+  `id_korisnika` int NOT NULL AUTO_INCREMENT,
   `korisnicko_ime` varchar(20) NOT NULL,
   `lozinka` varchar(50) NOT NULL,
   `nadimak` varchar(30) NOT NULL,
   `email` varchar(50) NOT NULL,
   `tip` int NOT NULL,
   `nivo` int NOT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id_korisnika`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -77,12 +77,12 @@ DROP TABLE IF EXISTS `lista`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `lista` (
-  `id` int NOT NULL AUTO_INCREMENT,
+  `id_liste` int NOT NULL AUTO_INCREMENT,
   `naziv` varchar(45) NOT NULL,
-  `idKorisnika` int NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `FK_lista_korisnik_idx` (`idKorisnika`),
-  CONSTRAINT `FK_lista_korisnik` FOREIGN KEY (`idKorisnika`) REFERENCES `korisnik` (`id`) ON UPDATE CASCADE
+  `id_korisnika` int NOT NULL,
+  PRIMARY KEY (`id_liste`),
+  KEY `FK_lista_korisnik_idx` (`id_korisnika`),
+  CONSTRAINT `FK_lista_korisnik` FOREIGN KEY (`id_korisnika`) REFERENCES `korisnik` (`id_korisnika`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -103,12 +103,12 @@ DROP TABLE IF EXISTS `prijava_recenzije`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `prijava_recenzije` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `idRecenzije` int NOT NULL,
+  ` id_prijave` int NOT NULL AUTO_INCREMENT,
+  `id_recenzije` int NOT NULL,
   `opis` varchar(500) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `FK_prijava_recenzija_idx` (`idRecenzije`),
-  CONSTRAINT `FK_prijava_recenzija` FOREIGN KEY (`idRecenzije`) REFERENCES `recenzija` (`id`) ON UPDATE CASCADE
+  PRIMARY KEY (` id_prijave`),
+  KEY `FK_prijava_recenzija_idx` (`id_recenzije`),
+  CONSTRAINT `FK_prijava_recenzija` FOREIGN KEY (`id_recenzije`) REFERENCES `recenzija` (`id_recenzije`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -129,14 +129,14 @@ DROP TABLE IF EXISTS `pripada`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `pripada` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `idZanra` int NOT NULL,
-  `idKnjige` int NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `FK_pripada_zanr_idx` (`idZanra`),
-  KEY `FK_pripada_knjiga_idx` (`idKnjige`),
-  CONSTRAINT `FK_pripada_knjiga` FOREIGN KEY (`idKnjige`) REFERENCES `knjiga` (`id`) ON UPDATE CASCADE,
-  CONSTRAINT `FK_pripada_zanr` FOREIGN KEY (`idZanra`) REFERENCES `zanr` (`id`) ON UPDATE CASCADE
+  `id_pripada` int NOT NULL AUTO_INCREMENT,
+  `id_zanra` int NOT NULL,
+  `id_knjige` int NOT NULL,
+  PRIMARY KEY (`id_pripada`),
+  KEY `FK_pripada_zanr_idx` (`id_zanra`),
+  KEY `FK_pripada_knjiga_idx` (`id_knjige`),
+  CONSTRAINT `FK_pripada_knjiga` FOREIGN KEY (`id_knjige`) REFERENCES `knjiga` (`id_knjige`) ON UPDATE CASCADE,
+  CONSTRAINT `FK_pripada_zanr` FOREIGN KEY (`id_zanra`) REFERENCES `zanr` (`id_zanra`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -157,19 +157,19 @@ DROP TABLE IF EXISTS `recenzija`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `recenzija` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `idKorisnika` int NOT NULL,
-  `idKnjige` int NOT NULL,
+  `id_recenzije` int NOT NULL AUTO_INCREMENT,
+  `id_korisnika` int NOT NULL,
+  `id_knjige` int NOT NULL,
   `ocena` int NOT NULL,
   `komentar` varchar(500) DEFAULT NULL,
   `datum` datetime NOT NULL,
-  `brojSvidjanja` int NOT NULL,
-  `brojPrijava` int NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `FK_recenzija_korisnik_idx` (`idKorisnika`),
-  KEY `FK_recenzija_knjiga_idx` (`idKnjige`),
-  CONSTRAINT `FK_recenzija_knjiga` FOREIGN KEY (`idKnjige`) REFERENCES `knjiga` (`id`) ON UPDATE CASCADE,
-  CONSTRAINT `FK_recenzija_korisnik` FOREIGN KEY (`idKorisnika`) REFERENCES `korisnik` (`id`) ON UPDATE CASCADE
+  `broj_svidjanja` int NOT NULL,
+  `broj_prijava` int NOT NULL,
+  PRIMARY KEY (`id_recenzije`),
+  KEY `FK_recenzija_korisnik_idx` (`id_korisnika`),
+  KEY `FK_recenzija_knjiga_idx` (`id_knjige`),
+  CONSTRAINT `FK_recenzija_knjiga` FOREIGN KEY (`id_knjige`) REFERENCES `knjiga` (`id_knjige`) ON UPDATE CASCADE,
+  CONSTRAINT `FK_recenzija_korisnik` FOREIGN KEY (`id_korisnika`) REFERENCES `korisnik` (`id_korisnika`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -190,14 +190,14 @@ DROP TABLE IF EXISTS `svidjanje`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `svidjanje` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `idKorisnika` int NOT NULL,
-  `idRecenzije` int NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `FK_svidjanje_korisnik_idx` (`idKorisnika`),
-  KEY `FK_svidjanje_recenzija_idx` (`idRecenzije`),
-  CONSTRAINT `FK_svidjanje_korisnik` FOREIGN KEY (`idKorisnika`) REFERENCES `korisnik` (`id`) ON UPDATE CASCADE,
-  CONSTRAINT `FK_svidjanje_recenzija` FOREIGN KEY (`idRecenzije`) REFERENCES `recenzija` (`id`) ON UPDATE CASCADE
+  `id_svidjanja` int NOT NULL AUTO_INCREMENT,
+  `id_korisnika` int NOT NULL,
+  `id_recenzije` int NOT NULL,
+  PRIMARY KEY (`id_svidjanja`),
+  KEY `FK_svidjanje_korisnik_idx` (`id_korisnika`),
+  KEY `FK_svidjanje_recenzija_idx` (`id_recenzije`),
+  CONSTRAINT `FK_svidjanje_korisnik` FOREIGN KEY (`id_korisnika`) REFERENCES `korisnik` (`id_korisnika`) ON UPDATE CASCADE,
+  CONSTRAINT `FK_svidjanje_recenzija` FOREIGN KEY (`id_recenzije`) REFERENCES `recenzija` (`id_recenzije`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -218,14 +218,14 @@ DROP TABLE IF EXISTS `u_listi`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `u_listi` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `idKnjige` int NOT NULL,
-  `idListe` int NOT NULL,
-  PRIMARY KEY (`id`),
-  KEY `FK_uListi_lista_idx` (`idListe`),
-  KEY `FK_uListi_knjiga_idx` (`idKnjige`),
-  CONSTRAINT `FK_uListi_knjiga` FOREIGN KEY (`idKnjige`) REFERENCES `knjiga` (`id`) ON UPDATE CASCADE,
-  CONSTRAINT `FK_uListi_lista` FOREIGN KEY (`idListe`) REFERENCES `lista` (`id`) ON UPDATE CASCADE
+  `id_u_listi` int NOT NULL AUTO_INCREMENT,
+  `id_knjige` int NOT NULL,
+  `id_liste` int NOT NULL,
+  PRIMARY KEY (`id_u_listi`),
+  KEY `FK_uListi_lista_idx` (`id_liste`),
+  KEY `FK_uListi_knjiga_idx` (`id_knjige`),
+  CONSTRAINT `FK_uListi_knjiga` FOREIGN KEY (`id_knjige`) REFERENCES `knjiga` (`id_knjige`) ON UPDATE CASCADE,
+  CONSTRAINT `FK_uListi_lista` FOREIGN KEY (`id_liste`) REFERENCES `lista` (`id_liste`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -246,12 +246,12 @@ DROP TABLE IF EXISTS `vip_zahtev`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `vip_zahtev` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `idKorisnika` int NOT NULL,
+  `id_zahteva` int NOT NULL AUTO_INCREMENT,
+  `id_korisnika` int NOT NULL,
   `motivacija` varchar(500) DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `FK_zahtev_korisnik_idx` (`idKorisnika`),
-  CONSTRAINT `FK_zahtev_korisnik` FOREIGN KEY (`idKorisnika`) REFERENCES `korisnik` (`id`) ON UPDATE CASCADE
+  PRIMARY KEY (`id_zahteva`),
+  KEY `FK_zahtev_korisnik_idx` (`id_korisnika`),
+  CONSTRAINT `FK_zahtev_korisnik` FOREIGN KEY (`id_korisnika`) REFERENCES `korisnik` (`id_korisnika`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -272,9 +272,9 @@ DROP TABLE IF EXISTS `zanr`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `zanr` (
-  `id` int NOT NULL AUTO_INCREMENT,
+  `id_zanra` int NOT NULL AUTO_INCREMENT,
   `naziv` varchar(30) NOT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id_zanra`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -296,4 +296,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-09-10 15:16:24
+-- Dump completed on 2025-09-11 13:08:00
