@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load dict %}
+
+{% block title %}
+    Log in | Bookware
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-8" id="registration">
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <label for="{{ field.id_for_label }}" class="form-label">
+                            {{ translation.label|get_item:field.name }}
+                        </label>
+
+                        <input
+                            {% if field.name == "password" %}
+                                type="password"
+                            {% else %}
+                                type="text"
+                            {% endif %}
+                           class="form-control"
+                           id="{{ field.id_for_label }}"
+                           name="{{ field.html_name }}"
+                           placeholder="{{ translation.placeholder|get_item:field.name }}"
+                           required>
+                    {% endfor %}
+
+                    <div>
+                        <a href="#">
+                            Zaboravili ste lozinku?
+                        </a>
+                    </div>
+
+                    {% if form.errors %}
+                        <div class="error">Podaci koje ste uneli nisu validni!</div>
+                    {% endif %}
+
+                    <button type="submit" class="btn" id="sign-in-button">Prijavite se!</button>
+                    <br>
+                    Nemate nalog? <a href="{% url 'register' %}">Registrujte se!</a>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

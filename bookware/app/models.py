@@ -15,7 +15,7 @@ class User(AbstractUser):
     nickname = models.CharField(max_length=30, blank=True)
     type = models.IntegerField(choices=UserType.choices, default=UserType.REGULAR, blank=True)
     level = models.IntegerField(default=0, blank=True)
-
+    icon = models.ImageField(null=True, upload_to="profile_icons")
 
 class Book(models.Model):
     site_id = models.IntegerField()
@@ -23,7 +23,7 @@ class Book(models.Model):
     title = models.CharField(max_length=100)
     author = models.CharField(max_length=100)
     description = models.TextField(blank=True)
-    image = models.ImageField()
+    image = models.ImageField(null=True, upload_to="book_images")
 
     average_rating = models.FloatField(default=0)
 
@@ -50,13 +50,13 @@ class Review(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     rating = models.IntegerField(
-        choices={
-            1: '★☆☆☆☆',
-            2: '★★☆☆☆',
-            3: '★★★☆☆',
-            4: '★★★★☆',
-            5: '★★★★★',
-        },
+        choices=[
+            (1, '★☆☆☆☆'),
+            (2, '★★☆☆☆'),
+            (3, '★★★☆☆'),
+            (4, '★★★★☆'),
+            (5, '★★★★★')
+        ],
         validators=[MinValueValidator(1), MaxValueValidator(5)],
     )
     date = models.DateField(default=timezone.now)
