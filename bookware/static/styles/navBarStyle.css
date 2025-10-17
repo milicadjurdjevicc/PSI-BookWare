@@ -1,0 +1,23 @@
+body{
+    background-color: #EBDABE;
+}
+
+#header{
+    background-color:#8C3F32;
+    font-size: 22px;
+    font-weight: bold;
+    height: 60px;
+}
+
+#header .navbar-brand,
+#header .nav-link {
+    color: white !important;
+}
+
+#header .nav-link:hover {
+    color: lightgrey !important;
+}
+
+.right{
+    text-align: right;
+}

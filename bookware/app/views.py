@@ -5,14 +5,14 @@ from django.contrib.auth import login
 from django.contrib.auth.forms import AuthenticationForm
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
-
+import requests
 from app import translation
 from app.forms import UserCreationForm
 
 # Create your views here.
 
-def index(request):
-    return render(request, 'index.html')
+#def index(request):
+    #return render(request, 'index.html')
 
 def signin(request):
     if request.user.is_authenticated:
@@ -49,3 +49,24 @@ def profile(request):
     if request.user.is_authenticated:
         return render(request, 'profile.html')
     return redirect('signin')
+
+
+def index(request):
+    api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"  #stavila sam moj API
+    query = request.GET.get("q", "subject:romance")  # default prikaz knjiga kada nema pretrage
+    url = f"https://www.googleapis.com/books/v1/volumes?q={query}&maxResults=12&key={api_key}"
+
+    response = requests.get(url)
+    data = response.json()
+
+    knjige = []
+    for item in data.get("items", []):
+        volume_info = item.get("volumeInfo", {})
+        knjige.append({
+            "naslov": volume_info.get("title", "N/A"),
+            "autor": ", ".join(volume_info.get("authors", ["Nepoznat"])),
+            "opis": volume_info.get("description", "")[:200] + "...",
+            "slika": volume_info.get("imageLinks", {}).get("thumbnail", ""),
+        })
+
+    return render(request, "index.html", {"knjige": knjige, "query": query})

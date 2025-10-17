@@ -1,0 +1,82 @@
+
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.button-icon{
+    border: none;
+    background-color: #8C3F32;
+}
+
+.button-icon > img{
+    padding-bottom: 0 !important;
+    height: 20px;
+    height: 20px;
+}
+
+.books-row{
+    display: flex; /*stavlja elemente u red*/
+    flex-wrap: wrap;
+    gap: 15px; /*razmak izmedju njih*/
+    padding-bottom: 20px;
+    padding-top: 20px;
+    height: 350px;
+    margin-left: 10px;
+    padding-left: 10px;
+    height: fit-content;
+   /* scrollbar-width: none;*/
+}
+
+
+.book{
+    width: 190px;
+    background-color: #efe5d8;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 10px;
+    transition: transform 0.3s ease;
+    /*position: relative;  !* da možemo kontrolisati z-index *!*/
+    /*z-index: 0;          !* normalan sloj *!*/
+}
+
+.book img{
+    width: 95%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.genre-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;        
+    font-weight: bold;      
+    color: #EBDABE;  
+    margin-bottom: 12px;   
+    border-bottom: 3px solid #36030a;
+    padding-bottom: 4px;   
+    max-width: fit-content;
+    margin-left: 15px;
+    margin-top:30px;
+}
+
+.book_title{
+    margin: 8px 0 4px 0;
+    font-size: 16px;
+}
+
+.author{
+    margin: 0;
+    font-size: 14px;
+    color:gray;
+}
+
+.book:hover {
+    border: 1px solid #cd520f;
+    transform: scale(1.05);  /* uvećava element na 105% */
+    cursor: pointer;         /* pokazivac postaje ruka da se zna da moxe klik */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+    z-index: 10;
+}

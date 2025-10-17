@@ -94,7 +94,7 @@ label{
 
 .footer{
     background-color: white;
-    vertical-align: bottom;
+    /*vertical-align: bottom !important;*/
 }
 
 a{

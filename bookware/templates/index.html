@@ -1,5 +1,37 @@
 {% extends 'base.html' %}
+{% load static %}
+
+
+<!--<input type="text" name="q" placeholder="Pretraži knjige..." value="{{ request.GET.q }}">-->
+{% block default-header-content-left %}
+    <li class = "search-bar">
+        <form method="get">
+            <input type="text" name="q" placeholder="search" size="22px" value="{{ request.GET.q }}">
+            <button type="submit" class="button-icon">
+                <img src="{% static 'images/search.png' %}" alt="search" class="icon">
+            </button>
+        </form>
+    </li>
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/indexStyle.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/navBarStyle.css' %}">
+{% endblock %}
 
 {% block content %}
-    <h1 style="color: #fcf2e1; text-align: center; text-shadow: 2px 2px black">This is the home page</h1>
+    <div class="container-fluid">
+        <div class="books-row">
+            {% for knjiga in knjige %}
+                <div class="book">
+                    {% if knjiga.slika %}
+                    <img src="{{ knjiga.slika }}" alt="{{ knjiga.naslov }}">
+                    {% endif %}
+                    <h2 class="book_title">{{ knjiga.naslov }}</h2>
+                    <p class="author"><strong>Autor:</strong> {{ knjiga.autor }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
 {% endblock %}
