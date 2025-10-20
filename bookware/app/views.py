@@ -7,7 +7,8 @@ from django.http import HttpResponse
 from django.shortcuts import render, redirect
 import requests
 from app import translation
-from app.forms import UserCreationForm
+from app.forms import UserCreationForm, ForgottenPasswordForm, VerificationCodeForm
+
 
 # Create your views here.
 
@@ -70,3 +71,24 @@ def index(request):
         })
 
     return render(request, "index.html", {"knjige": knjige, "query": query})
+
+def admin_report(request):
+    #trebace provera da li je admin ulogovan, ako nije da mu se ne da da pristupi ovoj stranici
+    return render(request, 'admin_report.html')
+
+def admin_request(request):
+    # trebace provera da li je admin ulogovan, ako nije da mu se ne da da pristupi ovoj stranici
+    return render(request, 'admin_request.html')
+
+def book_view(request):
+    return render(request, 'book_view.html')
+
+def lists(request):
+    return render(request, 'lists.html')
+
+def forgotten_password(request):
+    if request.method=="POST":
+        return 0
+    form = ForgottenPasswordForm()
+    verification_form = VerificationCodeForm()
+    return render(request, 'forgotten_password.html', {'form': form, 'verification': verification_form})

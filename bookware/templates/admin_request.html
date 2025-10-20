@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    Request | Bookware
+{% endblock %}
+
+{% block default-header-content-left %}
+    <li class="nav-item dropdown">
+        <li class="nav-item">
+            <a href="{% url 'admin_report' %}" class="nav-link">
+                <img src="{% static 'images/shuffle.png' %}" alt="" class="icon">
+            </a>
+        </li>
+    </li>
+{% endblock %}
+
+{% block default-header-content-right %}
+    <li class="nav-item">
+        <a href="{% url 'logout' %}" class="nav-link">
+            <img class="icon" src="{% static 'images/exit.png' %}">
+        </a>
+    </li>
+{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row request">
+            <div class="col-sm-1">
+                 <img class="profilePicture" src="{% static 'images/user.png' %}">
+            </div>
+            <div class="col-sm-9">
+                <p><strong>Username korisnika</strong>
+                <br>
+                email korisnika
+                <br>
+                nivo: 4
+                <br><br>
+                <em>tekst koji je korisnik poslao uz zahtev</em>
+            </p>
+
+            </div>
+            <div class="col-sm-2">
+                <button class="btn admin-option-button">
+                    <img src="{% static 'images/hexagon-check.png' %}" alt="" class="icon">
+                </button>
+                <button class="btn admin-option-button">
+                    <img src="{% static 'images/cross.png' %}" alt="" class="icon">
+                </button>
+            </div>
+        </div>
+    </div>
+{% endblock %}

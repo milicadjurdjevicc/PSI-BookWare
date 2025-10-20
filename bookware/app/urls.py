@@ -18,15 +18,19 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
-from .views import index, signin, register, logout, profile
+from .views import index, signin, register, logout, profile, admin_report, admin_request, book_view, lists, forgotten_password
 
 urlpatterns = [
-    #path('', index, name='index'),
     path('', index, name='index'),
     path('signin/', signin, name='signin'),
     path('register/', register, name='register'),
     path('logout/', logout, name='logout'),
     path('profile/', profile, name='profile'),
+    path('report/', admin_report, name = 'admin_report'),
+    path('request/', admin_request, name='admin_request'),
+    path('book/', book_view, name = 'book_view'),
+    path('lists/', lists, name = 'lists'),
+    path('forgotten_password/', forgotten_password, name = 'forgotten_password')
 ]
 
 if settings.DEBUG:

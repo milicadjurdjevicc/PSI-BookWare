@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block content %}
+    <div class="row justify-content-md-center">
+            <div class="col-sm-1" style="margin-top: 50px;">
+            </div>
+            <div class="col-sm-4 list">
+                <nav class="nav nav-tabs">
+                    <a class="nav-link active" aria-current="page" href="#">Pročitao sam</a>
+{#                    <a class="nav-link" href="readingList.html">Čitam</a>#}
+{#                    <a class="nav-link" href="wantToReadList.html">Želim da čitam</a>#}
+                </nav>
+
+                <table class="table table-hover table-responsive">
+                    <thead class="thead-light">
+                        <tr>
+                            <th scope="col"></th>
+                            <th scope="col">Naziv</th>
+                            <th scope="col">Autor</th>
+                            <th scope="col">Moja ocena</th>
+                            <th scope="col">Datum dodavanja</th>
+                        </tr>
+                    </thead>
+                    <tbody class="align-middle">
+                        <tr>
+                            <td><img class="book-img" src="{% static 'images/ana karenjina.jpg' %}" alt="err"></td>
+                            <td>1Q84</td>
+                            <td>Haruki Murakami</td>
+                            <td class="star">
+                                <span class="fa fa-star checked"></span>
+                                <span class="fa fa-star checked"></span>
+                                <span class="fa fa-star checked"></span>
+                                <span class="fa fa-star"></span>
+                                <span class="fa fa-star"></span>
+                            </td>
+                            <td>05.10.2024.</td>
+                            <td>
+                                <button type="button" class="remove-book btn btn-secondary"  data-bs-toggle="modal" data-bs-target="#removeBook">x</button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-sm-1" style="margin-top: 50px;">
+                <button type="button" class="add-list btn btn-dark" data-bs-toggle="modal" data-bs-target="#addList">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="removeBook" tabindex="-1" role="dialog" aria-labelledby="removeBookCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalCenterTitle">Da li ste sigurni?</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="width: 30px; height: 30px; border-radius: 100px;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-footer justify-content-md-center">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ne</button>
+                    <button type="button" class="btn btn-primary">Da</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="addList" tabindex="-1" role="dialog" aria-labelledby="addListCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalCenterTitle">Dodaj Listu</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="width: 30px; height: 30px; border-radius: 100px;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div>
+                        <label for="listName">Naziv Liste:</label>
+                        <br>
+                        <input type="text" name="listName" style="width: 100%;">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Otkaži</button>
+                    <a href="favouriteList.html"><button type="button" class="btn btn-primary">Potvrdi</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
