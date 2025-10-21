@@ -23,14 +23,16 @@
 {% block content %}
     <div class="container-fluid">
         <div class="books-row">
-            {% for knjiga in knjige %}
-                <div class="book">
-                    {% if knjiga.slika %}
-                    <img src="{{ knjiga.slika }}" alt="{{ knjiga.naslov }}">
+            {% for book in books %}
+                <a href="{% url 'book_details' book.id %}" style="text-decoration:none; color:black;">
+                    <div class="book">
+                    {% if book.image %}
+                    <img src="{{ book.image }}" alt="{{ book.title }}">
                     {% endif %}
-                    <h2 class="book_title">{{ knjiga.naslov }}</h2>
-                    <p class="author"><strong>Autor:</strong> {{ knjiga.autor }}</p>
-                </div>
+                    <h2 class="book_title">{{ book.title }}</h2>
+                    <p class="author"><strong>Autor:</strong> {{ book.author }}</p>
+                    </div>
+                </a>
             {% endfor %}
         </div>
     </div>

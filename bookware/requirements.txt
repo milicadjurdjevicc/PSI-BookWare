@@ -2,3 +2,4 @@ django
 requests
 mysqlclient
 Pillow
+beautifulsoup4

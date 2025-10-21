@@ -18,7 +18,8 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
-from .views import index, signin, register, logout, profile, admin_report, admin_request, book_view, lists, forgotten_password
+from .views import (index, signin, register, logout, profile, admin_report, admin_request,
+                    lists, forgotten_password, book_details)
 
 urlpatterns = [
     path('', index, name='index'),
@@ -28,9 +29,9 @@ urlpatterns = [
     path('profile/', profile, name='profile'),
     path('report/', admin_report, name = 'admin_report'),
     path('request/', admin_request, name='admin_request'),
-    path('book/', book_view, name = 'book_view'),
     path('lists/', lists, name = 'lists'),
-    path('forgotten_password/', forgotten_password, name = 'forgotten_password')
+    path('forgotten_password/', forgotten_password, name = 'forgotten_password'),
+    path('book/<str:book_id>/', book_details, name = 'book_details'),
 ]
 
 if settings.DEBUG:
