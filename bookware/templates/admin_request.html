@@ -24,29 +24,48 @@
 
 {% block content %}
     <div class="container">
+    {% for r in requests %}
         <div class="row request">
-            <div class="col-sm-1">
-                 <img class="profilePicture" src="{% static 'images/user.png' %}">
+            <div class="col-sm-12 col-lg-3 d-flex justify-content-center">
+                 {% if r.user.icon %}
+                    <img class="rounded-circle border-dark" id="profile-image" src="{{ request.user.icon.url }}" alt="user_img">
+                {% else %}
+                    <img class="rounded-circle border-dark" id="profile-image" src="{% static 'images/noicon.png' %}" alt="user_img">
+                {% endif %}
             </div>
-            <div class="col-sm-9">
-                <p><strong>Username korisnika</strong>
+            <div class="col-sm-12 col-lg-7 d-flex justify-content-center">
+                <p><strong>{{ r.user.username}}</strong>
                 <br>
-                email korisnika
+                    {{ r.user.email}}
                 <br>
-                nivo: 4
+                    {{ r.user.level}}
                 <br><br>
-                <em>tekst koji je korisnik poslao uz zahtev</em>
+                <em>{{ r.motivation}}</em>
             </p>
 
             </div>
-            <div class="col-sm-2">
-                <button class="btn admin-option-button">
-                    <img src="{% static 'images/hexagon-check.png' %}" alt="" class="icon">
-                </button>
-                <button class="btn admin-option-button">
-                    <img src="{% static 'images/cross.png' %}" alt="" class="icon">
-                </button>
+            <div class="col-sm-12 col-lg-2">
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="approve">
+                    <input type="hidden" name="id" value={{ r.id }}>
+                    <button class="btn admin-option-button" type = "submit">
+                        <img src="{% static 'images/hexagon-check.png' %}" alt="" class="icon">
+                    </button>
+                </form>
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="deny">
+                    <input type="hidden" name="id" value={{ r.id }}>
+                    <button class="btn admin-option-button" type = "submit">
+                        <img src="{% static 'images/cross.png' %}" alt="" class="icon">
+                    </button>
+                </form>
             </div>
         </div>
+    {% endfor %}
+    {% if empty %}
+        <div class = "d-flex justify-content-center row request">{{ empty }}</div>
+    {% endif %}
     </div>
 {% endblock %}

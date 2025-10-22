@@ -286,3 +286,12 @@ form td:nth-child(n+2) input{
     padding-top: 10px;
     margin-top: 10px;
 }
+
+.original-review{
+    max-width:80%;
+    background-color: sandybrown !important;
+    border-radius: 5px;
+    min-width:80%;
+    margin:20px;
+    padding:10px
+}

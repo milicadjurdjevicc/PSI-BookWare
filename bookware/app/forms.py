@@ -8,23 +8,14 @@ class UserCreationForm(UserCreationForm):
 
     class Meta(UserCreationForm.Meta):
         model = User
-        fields = UserCreationForm.Meta.fields + ('email', 'nickname')
+        fields = UserCreationForm.Meta.fields + ('email', 'nickname', 'private_information')
+
 
 class ForgottenPasswordForm(forms.Form):
-    username = forms.CharField(label='Username', max_length='100', required = False,
-                               widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter your username or...'}))
-    email = forms.CharField(label='Email', max_length='100', required = False,
-                            widget=forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'Enter your email'}))
-    recognition_way = forms.ChoiceField(
-        label='Verification way',
-        choices=[('email', 'Email'), ('username', 'Username')],
-        widget=forms.RadioSelect,
-        required=True
-    )
-
-class VerificationCodeForm(forms.Form):
-    code = forms.IntegerField(label = 'Code', required=  True,
-                             widget=forms.NumberInput(attrs={'class': 'form-control', 'placeholder': 'Enter your code'}))
+    username = forms.CharField(label='Username', max_length='100', required=True,
+                               widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter your username'}))
+    private_information = forms.CharField(label='Private information', max_length='100', required=True,
+                               widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter the information you provided while registering'}))
 
 
 class ReviewForm(forms.ModelForm):

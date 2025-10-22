@@ -10,12 +10,14 @@ class User(AbstractUser):
     class UserType(models.IntegerChoices):
         REGULAR = 1
         VIP = 2
-        #Admin = 3
+        ADMIN = 3
 
     nickname = models.CharField(max_length=30, blank=True)
     type = models.IntegerField(choices=UserType.choices, default=UserType.REGULAR, blank=True)
     level = models.IntegerField(default=0, blank=True)
     icon = models.ImageField(null=True, upload_to="profile_icons")
+    private_information = models.CharField(max_length=100, null=False, default="Default")
+
 
 class Book(models.Model):
     site_id = models.CharField(max_length=30, blank=False)

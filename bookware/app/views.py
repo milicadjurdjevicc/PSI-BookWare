@@ -13,7 +13,7 @@ from django.utils.encoding import iri_to_uri
 from django.db.models import Avg
 
 from app import form_labels, default_lists
-from app.forms import UserCreationForm, ForgottenPasswordForm, VerificationCodeForm
+from app.forms import UserCreationForm, ForgottenPasswordForm
 from bs4 import BeautifulSoup
 
 from app.helper_functions import get_book_by_id, get_book_rating, delete_book_if_not_in_use
@@ -24,8 +24,12 @@ from app.models import User, VipRequest, List, InList
 
 # Create your views here.
 
+admin = False
+
 #def index(request):
     #return render(request, 'index.html')
+
+
 def signin(request):
     if request.user.is_authenticated:
         return redirect('index')
@@ -35,11 +39,15 @@ def signin(request):
         if form.is_valid():
             user = form.get_user()
             login(request, user)
+            if user.type == 3:
+                global admin
+                admin = True
             return redirect('index')
     else:
         form = AuthenticationForm()
 
     return render(request, 'signin.html', {'form': form, 'form_labels': form_labels})
+
 
 def register(request):
     if request.method == 'POST':
@@ -59,6 +67,8 @@ def register(request):
 
 
 def logout(request):
+    global admin
+    admin = False
     django.contrib.auth.logout(request)
     return redirect('signin')
 
@@ -79,6 +89,10 @@ def profile(request):
 
 
 def index(request):
+    global admin
+    if admin or (request.user and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
     api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"  #stavila sam moj API
     query = request.GET.get("q", "subject:romance")  # default prikaz knjiga kada nema pretrage
     url = f"https://www.googleapis.com/books/v1/volumes?q={query}&maxResults=12&key={api_key}"
@@ -101,13 +115,42 @@ def index(request):
 
 
 def admin_report(request):
-    #trebace provera da li je admin ulogovan, ako nije da mu se ne da da pristupi ovoj stranici
-    return render(request, 'admin_report.html')
+    empty = ""
+    if not admin:
+        return redirect("index")
+    if request.method == "POST":
+        action = request.POST.get("action")
+        report_id = request.POST.get("id")
+        report = ReviewReport.objects.get(id=report_id)
+        review = report.review
+        if action == "delete":
+            Review.objects.filter(id=review.id).delete()
+            ReviewReport.objects.filter(id=report_id).delete()
+        elif action == "ignore":
+            ReviewReport.objects.filter(id=report_id).delete()
+    reports = ReviewReport.objects.all()
+    if len(reports)==0:
+        empty = "There are no review reports at this time"
+    return render(request, 'admin_report.html', {"reports":reports, "empty":empty})
 
 
 def admin_request(request):
-    # trebace provera da li je admin ulogovan, ako nije da mu se ne da da pristupi ovoj stranici
-    return render(request, 'admin_request.html')
+    empty = ""
+    if not admin:
+        return redirect("index")
+    if request.method == "POST":
+        action = request.POST.get("action")
+        request_id = request.POST.get("id")
+        r = VipRequest.objects.get(id=request_id)
+        user = r.user
+        if action == "approve":
+            user.type = 2
+            user.save()
+        VipRequest.objects.filter(user_id=user.id).delete()
+    requests = VipRequest.objects.all()
+    if len(requests) == 0:
+        empty = "There are no VIP requests"
+    return render(request, 'admin_request.html', {"requests": requests, "empty": empty})
 
 
 def lists(request):
@@ -117,6 +160,7 @@ def lists(request):
             return redirect('index')
         return redirect('lists_view', list_name=current_list.name)
     return redirect('signin')
+
 
 def lists_view(request, list_name):
     if request.user.is_authenticated:
@@ -135,11 +179,29 @@ def lists_view(request, list_name):
 
 
 def forgotten_password(request):
-    if request.method=="POST":
+    error = ""
+    success = ""
+    if request.method == "POST":
+        form = ForgottenPasswordForm(request.POST)
+        if form.is_valid():
+            username = form.cleaned_data["username"]
+            info = form.cleaned_data["private_information"]
+            user = User.objects.filter(username=username)
+            if not user:
+                error = "A user with this username doesn't exist"
+                return render(request, 'forgotten_password.html', {'form': form, "error": error, "success": success})
+            user = User.objects.get(username=username)
+            if user.private_information != info:
+                error = "This information isn't valid for this user"
+                return render(request, 'forgotten_password.html', {'form': form, "error": error, "success": success})
+            code = int(random.random()*89999999+10000000)
+            user.set_password(str(code))
+            user.save()
+            success = "Your new password is " + str(code) + " you can use it to sign in and change your password to a new one."
+            return render(request, 'forgotten_password.html', {'form': form, "error": error, "success": success})
         return 0
     form = ForgottenPasswordForm()
-    verification_form = VerificationCodeForm()
-    return render(request, 'forgotten_password.html', {'form': form, 'verification': verification_form})
+    return render(request, 'forgotten_password.html', {'form': form, "error": error, "success": success})
 
 
 def book_details(request, book_id):

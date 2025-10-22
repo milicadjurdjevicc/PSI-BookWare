@@ -6,6 +6,7 @@ form_labels = {
         "password" : "Password:",
         "password1" : "Password:",
         "password2" : "Confirm password:",
+        "private_information" : "Private information"
     },
     "placeholder" : {
         "username" : "Username",
@@ -14,6 +15,7 @@ form_labels = {
         "password" : "Password",
         "password1" : "Password",
         "password2" : "Confirm password",
+        "private_information" : "Enter a piece of information you will remember if you forget your password"
     }
 }
 

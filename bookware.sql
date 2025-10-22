@@ -1,6 +1,6 @@
 -- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
 --
--- Host: localhost    Database: bookware
+-- Host: 127.0.0.1    Database: bookware
 -- ------------------------------------------------------
 -- Server version	8.0.40
 
@@ -162,7 +162,7 @@ CREATE TABLE `app_list` (
   PRIMARY KEY (`id`),
   KEY `app_list_user_id_b17a74ca_fk_app_user_id` (`user_id`),
   CONSTRAINT `app_list_user_id_b17a74ca_fk_app_user_id` FOREIGN KEY (`user_id`) REFERENCES `app_user` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -171,7 +171,7 @@ CREATE TABLE `app_list` (
 
 LOCK TABLES `app_list` WRITE;
 /*!40000 ALTER TABLE `app_list` DISABLE KEYS */;
-INSERT INTO `app_list` VALUES (5,'Read',5,1),(6,'Reading',5,1),(7,'Want to read',5,1),(11,'Favourite books',5,0);
+INSERT INTO `app_list` VALUES (5,'Read',5,1),(6,'Reading',5,1),(7,'Want to read',5,1),(11,'Favourite books',5,0),(12,'Read',6,1),(13,'Reading',6,1),(14,'Want to read',6,1);
 /*!40000 ALTER TABLE `app_list` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -235,7 +235,7 @@ CREATE TABLE `app_reviewreport` (
 
 LOCK TABLES `app_reviewreport` WRITE;
 /*!40000 ALTER TABLE `app_reviewreport` DISABLE KEYS */;
-INSERT INTO `app_reviewreport` VALUES (1,'Stevo dosadan si mnogo',2,1),(2,'Steva je opet dosadaanannn',1,1),(3,'Steviooooo dosadan siiii',1,1),(4,'stevss dosadan',1,1);
+INSERT INTO `app_reviewreport` VALUES (2,'Steva je opet dosadaanannn',1,1),(3,'Steviooooo dosadan siiii',1,1),(4,'stevss dosadan',1,1);
 /*!40000 ALTER TABLE `app_reviewreport` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -262,9 +262,10 @@ CREATE TABLE `app_user` (
   `type` int NOT NULL,
   `level` int NOT NULL,
   `icon` varchar(100) DEFAULT NULL,
+  `private_information` varchar(100) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -273,7 +274,7 @@ CREATE TABLE `app_user` (
 
 LOCK TABLES `app_user` WRITE;
 /*!40000 ALTER TABLE `app_user` DISABLE KEYS */;
-INSERT INTO `app_user` VALUES (1,'pbkdf2_sha256$1000000$6BeGTsbpeCkFnHb7kva3W1$9ihKNDXHVpq2i69w68uZYGwTkh7otfSob1j+zvqcz28=','2025-10-22 20:15:57.772421',1,'admin','','','admin@yahoo.com',1,1,'2025-10-06 11:26:28.284838','admin',2,0,NULL),(5,'pbkdf2_sha256$1000000$IU2ZHTxqb4VxtVuoJQa49O$0tswyR6mbIFcWt1E/tKdGn28K4mONvycY6WvLLXVPTA=','2025-10-22 19:40:12.440865',0,'stevan','','','steva@gmail.com',0,1,'2025-10-22 17:20:17.612152','Steki',2,0,'profile_icons/testimage_et7NZJS_3JFlokL.png');
+INSERT INTO `app_user` VALUES (1,'pbkdf2_sha256$1000000$6BeGTsbpeCkFnHb7kva3W1$9ihKNDXHVpq2i69w68uZYGwTkh7otfSob1j+zvqcz28=','2025-10-22 20:15:57.772421',1,'admin','','','admin@yahoo.com',1,1,'2025-10-06 11:26:28.284838','admin',2,0,NULL,'Default'),(5,'pbkdf2_sha256$1000000$IU2ZHTxqb4VxtVuoJQa49O$0tswyR6mbIFcWt1E/tKdGn28K4mONvycY6WvLLXVPTA=','2025-10-22 19:40:12.440865',0,'stevan','','','steva@gmail.com',0,1,'2025-10-22 17:20:17.612152','Steki',2,0,'profile_icons/testimage_et7NZJS_3JFlokL.png','Default'),(6,'pbkdf2_sha256$1000000$yX2hr1IkBU3MCBcQMh6C2U$16mPp/Yo00PCaNUDF0M0cut31FWSFpT7RrQBIffhWzg=','2025-10-22 23:09:31.883885',0,'admin1','','','admin@gmail.com',0,1,'2025-10-22 23:08:52.284773','admin',3,0,'','Default');
 /*!40000 ALTER TABLE `app_user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -513,7 +514,7 @@ CREATE TABLE `django_migrations` (
   `name` varchar(255) NOT NULL,
   `applied` datetime(6) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -522,7 +523,7 @@ CREATE TABLE `django_migrations` (
 
 LOCK TABLES `django_migrations` WRITE;
 /*!40000 ALTER TABLE `django_migrations` DISABLE KEYS */;
-INSERT INTO `django_migrations` VALUES (1,'contenttypes','0001_initial','2025-10-06 11:22:28.481726'),(2,'contenttypes','0002_remove_content_type_name','2025-10-06 11:22:28.673423'),(3,'auth','0001_initial','2025-10-06 11:22:29.216887'),(4,'auth','0002_alter_permission_name_max_length','2025-10-06 11:22:29.333766'),(5,'auth','0003_alter_user_email_max_length','2025-10-06 11:22:29.342357'),(6,'auth','0004_alter_user_username_opts','2025-10-06 11:22:29.351316'),(7,'auth','0005_alter_user_last_login_null','2025-10-06 11:22:29.359146'),(8,'auth','0006_require_contenttypes_0002','2025-10-06 11:22:29.369608'),(9,'auth','0007_alter_validators_add_error_messages','2025-10-06 11:22:29.397914'),(10,'auth','0008_alter_user_username_max_length','2025-10-06 11:22:29.423568'),(11,'auth','0009_alter_user_last_name_max_length','2025-10-06 11:22:29.443289'),(12,'auth','0010_alter_group_name_max_length','2025-10-06 11:22:29.477295'),(13,'auth','0011_update_proxy_permissions','2025-10-06 11:22:29.487335'),(14,'auth','0012_alter_user_first_name_max_length','2025-10-06 11:22:29.499294'),(15,'app','0001_initial','2025-10-06 11:22:31.763895'),(16,'admin','0001_initial','2025-10-06 11:22:32.045556'),(17,'admin','0002_logentry_remove_auto_add','2025-10-06 11:22:32.056694'),(18,'admin','0003_logentry_add_action_flag_choices','2025-10-06 11:22:32.071064'),(19,'sessions','0001_initial','2025-10-06 11:22:32.141110'),(20,'app','0002_user_icon','2025-10-14 14:29:51.822286'),(21,'app','0003_alter_book_image_alter_user_icon','2025-10-14 14:43:07.798199'),(22,'app','0004_list_default_list','2025-10-21 18:27:46.795854'),(23,'app','0005_inlist_date_added','2025-10-21 21:48:31.449882'),(24,'app','0006_alter_book_site_id','2025-10-21 23:17:30.250883'),(25,'app','0007_alter_book_image','2025-10-22 00:51:19.854883'),(26,'app','0008_alter_book_image','2025-10-22 00:53:36.972899'),(28,'app','0009_book_categories_book_num_of_pages_book_year','2025-10-22 19:16:49.839396'),(29,'app','0010_remove_book_categories_remove_book_num_of_pages_and_more','2025-10-22 19:16:50.104989'),(30,'app','0011_reviewreport_user','2025-10-22 20:37:19.514579');
+INSERT INTO `django_migrations` VALUES (1,'contenttypes','0001_initial','2025-10-06 11:22:28.481726'),(2,'contenttypes','0002_remove_content_type_name','2025-10-06 11:22:28.673423'),(3,'auth','0001_initial','2025-10-06 11:22:29.216887'),(4,'auth','0002_alter_permission_name_max_length','2025-10-06 11:22:29.333766'),(5,'auth','0003_alter_user_email_max_length','2025-10-06 11:22:29.342357'),(6,'auth','0004_alter_user_username_opts','2025-10-06 11:22:29.351316'),(7,'auth','0005_alter_user_last_login_null','2025-10-06 11:22:29.359146'),(8,'auth','0006_require_contenttypes_0002','2025-10-06 11:22:29.369608'),(9,'auth','0007_alter_validators_add_error_messages','2025-10-06 11:22:29.397914'),(10,'auth','0008_alter_user_username_max_length','2025-10-06 11:22:29.423568'),(11,'auth','0009_alter_user_last_name_max_length','2025-10-06 11:22:29.443289'),(12,'auth','0010_alter_group_name_max_length','2025-10-06 11:22:29.477295'),(13,'auth','0011_update_proxy_permissions','2025-10-06 11:22:29.487335'),(14,'auth','0012_alter_user_first_name_max_length','2025-10-06 11:22:29.499294'),(15,'app','0001_initial','2025-10-06 11:22:31.763895'),(16,'admin','0001_initial','2025-10-06 11:22:32.045556'),(17,'admin','0002_logentry_remove_auto_add','2025-10-06 11:22:32.056694'),(18,'admin','0003_logentry_add_action_flag_choices','2025-10-06 11:22:32.071064'),(19,'sessions','0001_initial','2025-10-06 11:22:32.141110'),(20,'app','0002_user_icon','2025-10-14 14:29:51.822286'),(21,'app','0003_alter_book_image_alter_user_icon','2025-10-14 14:43:07.798199'),(22,'app','0004_list_default_list','2025-10-21 18:27:46.795854'),(23,'app','0005_inlist_date_added','2025-10-21 21:48:31.449882'),(24,'app','0006_alter_book_site_id','2025-10-21 23:17:30.250883'),(25,'app','0007_alter_book_image','2025-10-22 00:51:19.854883'),(26,'app','0008_alter_book_image','2025-10-22 00:53:36.972899'),(28,'app','0009_book_categories_book_num_of_pages_book_year','2025-10-22 19:16:49.839396'),(29,'app','0010_remove_book_categories_remove_book_num_of_pages_and_more','2025-10-22 19:16:50.104989'),(30,'app','0011_reviewreport_user','2025-10-22 20:37:19.514579'),(31,'app','0012_user_private_information_alter_user_type','2025-10-22 23:04:40.057803'),(32,'app','0013_alter_user_private_information','2025-10-22 23:05:22.217784');
 /*!40000 ALTER TABLE `django_migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -548,7 +549,7 @@ CREATE TABLE `django_session` (
 
 LOCK TABLES `django_session` WRITE;
 /*!40000 ALTER TABLE `django_session` DISABLE KEYS */;
-INSERT INTO `django_session` VALUES ('r3z4nprbwgdmjk0u0is7721dy7h76yws','.eJxVjEEOwiAQRe_C2hCEMqBL956BzDCDVA1NSrsy3l2bdKHb_977L5VwXWpau8xpZHVWXh1-N8L8kLYBvmO7TTpPbZlH0puid9r1dWJ5Xnb376Bir9-aouPA1ngBjpEHQlOYijcCyGApn8AYtoUCOAJEweyzAySOEIajU-8PDhM45w:1vBcku:KLv7-UoQ5QMfEuThpqwRuRMVGHW5vpug67SzBLVEBr8','2025-11-05 17:36:12.532264');
+INSERT INTO `django_session` VALUES ('839twl86sn3521vm1m1acrwsi1vnno9z','.eJxVjMsOwiAQRf-FtSEM0NK6dO83kJmBkaqBpI-V8d-1SRe6veec-1IRt7XEbclznJI6q16dfjdCfuS6g3THemuaW13nifSu6IMu-tpSfl4O9--g4FK-dehJ2Jls2LvOknQDmNGio2CTyxSAxQ5ZDBChsE0o0IF4GsFLEmD1_gD1tDjY:1vBhxT:VvDISeuisbPA9ys0wLxpnwu2VkOeh5_SXhURhb6zNXo','2025-11-05 23:09:31.897933'),('r3z4nprbwgdmjk0u0is7721dy7h76yws','.eJxVjEEOwiAQRe_C2hCEMqBL956BzDCDVA1NSrsy3l2bdKHb_977L5VwXWpau8xpZHVWXh1-N8L8kLYBvmO7TTpPbZlH0puid9r1dWJ5Xnb376Bir9-aouPA1ngBjpEHQlOYijcCyGApn8AYtoUCOAJEweyzAySOEIajU-8PDhM45w:1vBcku:KLv7-UoQ5QMfEuThpqwRuRMVGHW5vpug67SzBLVEBr8','2025-11-05 17:36:12.532264');
 /*!40000 ALTER TABLE `django_session` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -561,4 +562,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-10-22 23:11:15
+-- Dump completed on 2025-10-23  1:10:42

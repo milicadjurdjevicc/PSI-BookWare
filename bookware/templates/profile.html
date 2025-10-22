@@ -57,6 +57,11 @@
                             <tr id="first">
                                 <td>Nickname:</td>
                                 <td id = "user-nickname">{{ request.user.nickname }}</td>
+                                {% if request.user.type == 2 %}
+                                    <td>
+                                        <img src="{% static 'images/hexagon-check.png' %}" style = "max-width:50px ">
+                                    </td>
+                                {% endif %}
                             </tr>
                             <tr>
                                 <td>Username:</td>

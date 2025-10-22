@@ -25,30 +25,44 @@
 {% block content %}
 
     <div class="container">
+    {% for r in reports %}
         <div class="row request">
-            <div class="col-sm-1">
-                <img class="profilePicture" src="{% static 'images/user.png' %}">
-            </div>
-            <div class="col-sm-9">
-                <p><strong>Username korisnika</strong>
+            <div class="col-sm-10">
+                <p><strong>{{ r.user.username}}</strong></p>
+                <em>{{ r.description}}</em>
                 <br>
-                email korisnika
-                <br>
-                broj prijava recenzije: 1
-                <br><br>
-                <em>sadrzaj prijavljene recenzije</em>
-            </p>
+                <div class = "d-flex align-content-center">
+                    <div class = "original-review">
+                        <strong>{{ r.review.user.username}}</strong><br>
+                        reported: {{ r.review.num_of_reports }} times <br>
+                        <em>{{ r.review.comment}}</em>
+                    </div>
+                </div>
 
             </div>
             <div class="col-sm-2">
-                <button class="btn admin-option-button">
-                    <img src="{% static 'images/trash.png' %}" alt="" class="icon">
-                </button>
-                <button class="btn admin-option-button">
-                    <img src="{% static 'images/cross.png' %}" alt="" class="icon">
-                </button>
+                <form method = "post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="id" value={{ r.id }}>
+                    <button class="btn admin-option-button" type="submit">
+                        <img src="{% static 'images/trash.png' %}" alt="" class="icon">
+                    </button>
+                </form>
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="ignore">
+                    <input type="hidden" name="id" value={{ r.id }}>
+                    <button class="btn admin-option-button" type = "submit">
+                        <img src="{% static 'images/cross.png' %}" alt="" class="icon">
+                    </button>
+                </form>
             </div>
         </div>
+    {% endfor %}
+    {% if empty %}
+        <div class = "d-flex justify-content-center row request">{{ empty }}</div>
+    {% endif %}
     </div>
 
 
