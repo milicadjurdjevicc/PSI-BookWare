@@ -18,12 +18,15 @@ class User(AbstractUser):
     icon = models.ImageField(null=True, upload_to="profile_icons")
 
 class Book(models.Model):
-    site_id = models.IntegerField()
+    site_id = models.CharField(max_length=30, blank=False)
 
     title = models.CharField(max_length=100)
     author = models.CharField(max_length=100)
     description = models.TextField(blank=True)
-    image = models.ImageField(null=True, upload_to="book_images")
+    # year = models.IntegerField(blank=True)
+    image = models.URLField(null=True, max_length=400)
+    # num_of_pages = models.IntegerField(blank=True)
+    # categories = models.TextField(blank=True)
 
     average_rating = models.FloatField(default=0)
 
@@ -39,12 +42,15 @@ class BookGenre(models.Model):
 class List(models.Model):
     name = models.CharField(max_length=45)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
+    default_list = models.BooleanField(default=False)
 
 class InList(models.Model):
     pk = models.CompositePrimaryKey("book_id", "list_id")
 
     book = models.ForeignKey(Book, on_delete=models.CASCADE)
     list = models.ForeignKey(List, on_delete=models.CASCADE)
+
+    date_added = models.DateField(default=timezone.now)
 
 class Review(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE)

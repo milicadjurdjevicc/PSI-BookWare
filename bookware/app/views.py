@@ -6,9 +6,16 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
 import requests
-from app import translation
+from django.utils.encoding import iri_to_uri
+
+from app import translation, default_lists
 from app.forms import UserCreationForm, ForgottenPasswordForm, VerificationCodeForm
 from bs4 import BeautifulSoup
+
+from app.helper_functions import get_book_by_id, get_book_rating
+from app.models import List, InList, Book, User
+from urllib.parse import quote
+
 
 # Create your views here.
 
@@ -35,6 +42,10 @@ def register(request):
         form = UserCreationForm(request.POST)
         if form.is_valid():
             user = form.save()
+
+            for list_name in default_lists: # kreira podrazumevane liste
+                List.objects.create(name=list_name, user=user, default_list=True)
+
             login(request, user)
             return redirect('index')
     else:
@@ -84,7 +95,27 @@ def admin_request(request):
 
 
 def lists(request):
-    return render(request, 'lists.html')
+    if request.user.is_authenticated:
+        current_list = List.objects.filter(user=request.user).first()
+        if current_list is None:
+            return redirect('index')
+        return redirect('lists_view', list_name=current_list.name)
+    return redirect('signin')
+
+def lists_view(request, list_name):
+    if request.user.is_authenticated:
+        lists = List.objects.filter(user=request.user)
+        if lists is None:
+            return redirect('index')
+
+        current_list = lists.filter(name=list_name).get()
+        if current_list is None:
+            return redirect('index')
+
+        in_list_elements = InList.objects.filter(list=current_list)
+
+        return render(request, 'lists.html', { "lists" : lists, "current_list" : current_list, "in_list_elements": in_list_elements })
+    return redirect('signin')
 
 def forgotten_password(request):
     if request.method=="POST":
@@ -94,27 +125,84 @@ def forgotten_password(request):
     return render(request, 'forgotten_password.html', {'form': form, 'verification': verification_form})
 
 def book_details(request, book_id):
-    api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
-    url = f"https://www.googleapis.com/books/v1/volumes/{book_id}?key={api_key}"
-    response = requests.get(url)
-    data = response.json()
-    volume_info = data.get("volumeInfo", {})
+    data, volume_info, short_description = get_book_by_id(book_id)
 
-    raw_description = volume_info.get("description", "Nema opisa.")
-    soup = BeautifulSoup(raw_description, "html.parser")
-    clean_description = soup.get_text()
-
-    short_description = textwrap.shorten(clean_description, width=500, placeholder="...")
+    book_rating = get_book_rating(volume_info.get("title", "N/A"), volume_info.get("authors", ["Nepoznat"][0]))
 
     book = {
+        "id": data.get("id"),
         "title": volume_info.get("title", "N/A"),
         "author": ", ".join(volume_info.get("authors", ["Nepoznat"])),
         "description": short_description,
         "year": volume_info.get("publishedDate", "Nepoznato"),
-        "rating": volume_info.get("averageRating", "N/A"),
+        "rating": book_rating if book_rating != -1 else "N/A",
         "image": volume_info.get("imageLinks", {}).get("thumbnail", ""),
         "num_of_pages": volume_info.get("pageCount", "Nepoznato"),
         "categories": ", ".join(volume_info.get("categories", [])),
     }
 
-    return render(request, "book_details.html", {"book": book})
+    lists = List.objects.filter(user=request.user)
+
+    return render(request, "book_details.html", {"book": book, "lists": lists})
+
+def add_book_to_list(request):
+    if not request.user.is_authenticated or request.method != "POST":
+        book_id = request.POST.get("book_id", None)
+
+        if book_id is None:
+            return redirect('index')
+        return redirect('book_details', book_id=book_id)
+
+    list_id = request.POST.get('list_id')
+    book_id = request.POST.get('book_id')
+
+    current_list = List.objects.filter(id=list_id).get()
+
+    if InList.objects.filter(list=current_list).filter(book__site_id=book_id).exists():
+        return redirect('book_details', book_id=book_id)
+
+    book = Book.objects.filter(site_id=book_id)
+    if book.exists():
+        book = book.get()
+    else:
+        _, volume_info, short_description = get_book_by_id(book_id)
+
+        book_rating = get_book_rating(volume_info.get("title", "N/A"), volume_info.get("authors", ["Nepoznat"][0]))
+
+        book = Book.objects.create(site_id=book_id,
+                                    title=volume_info.get("title", "N/A"),
+                                    author=", ".join(volume_info.get("authors", ["Nepoznat"])),
+                                    description=short_description,
+                                    image=volume_info.get("imageLinks", {}).get("thumbnail", ""),
+                                    average_rating=book_rating if book_rating != -1 else 0)
+
+    InList.objects.create(list=current_list, book_id=book.id)
+
+    return redirect('lists_view', list_name=current_list.name)
+
+def remove_book_from_list(request):
+    if not request.user.is_authenticated or request.method != "POST":
+        list_id = request.POST.get("list_id", None)
+
+        if list_id is None:
+            return redirect('index')
+        return redirect('lists_view', list_name=List.objects.get(id=list_id).name)
+
+    list_id, book_id = request.POST.get('list_id'), request.POST.get('book_id')
+
+    InList.objects.filter(list_id=list_id).filter(book_id=book_id).delete()
+
+    if not InList.objects.filter(book_id=book_id).exists():
+        Book.objects.filter(id=book_id).delete()
+
+    return redirect('lists_view', list_name=List.objects.filter(id=list_id).get().name)
+
+def add_list(request):
+    if not request.user.is_authenticated or request.method != "POST" or request.user.type == User.UserType.REGULAR:
+        return redirect('lists')
+
+    list_name = request.POST.get('list_name')
+
+    List.objects.create(name=list_name, user_id=request.user.id)
+
+    return redirect('lists_view', list_name=list_name)

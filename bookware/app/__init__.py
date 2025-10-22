@@ -24,3 +24,9 @@ translation = {
         "The two password fields didn’t match." : "Unete lozinke se ne poklapaju."
     }
 }
+
+default_lists = [
+    "Pročitao sam",
+    "Čitam",
+    "Želim da čitam"
+]

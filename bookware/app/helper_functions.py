@@ -1,0 +1,30 @@
+import textwrap
+
+import requests
+from bs4 import BeautifulSoup
+
+from app.models import Book
+
+api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
+
+def get_book_by_id(book_id):
+    url = f"https://www.googleapis.com/books/v1/volumes/{book_id}?key={api_key}"
+    response = requests.get(url)
+    data = response.json()
+    volume_info = data.get("volumeInfo", {})
+
+    raw_description = volume_info.get("description", "Nema opisa.")
+    soup = BeautifulSoup(raw_description, "html.parser")
+    clean_description = soup.get_text()
+
+    short_description = textwrap.shorten(clean_description, width=500, placeholder="...")
+
+    return data, volume_info, short_description
+
+def get_book_rating(title, first_author):
+    book = Book.objects.filter(title=title).filter(author__contains=first_author)
+
+    if book.exists():
+        return book.first().average_rating
+
+    return -1

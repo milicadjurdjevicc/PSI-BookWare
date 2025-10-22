@@ -23,11 +23,15 @@
                     {{ book.title }}
                 &nbsp;
                     {% if request.user.is_authenticated %}
-                        <img
+                        <input
+                            type="image"
                             src="{% static 'images/add.png' %}"
                             alt="Add"
                             style="width: 40px; height: 40px; cursor: pointer;"
+                            data-bs-toggle="modal"
+                            data-bs-target="#addToListMenu"
                         >
+
                     {% endif %}
                 </h1>
                 <p class="author"><strong>Author:</strong> {{ book.author }}</p>
@@ -50,5 +54,27 @@
 
             </div>
         </div>
+    </div>
+
+{#    modal#}
+    <div class="modal fade" id="addToListMenu" tabindex="-1" aria-labelledby="buttonListModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-sm">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="buttonListModalLabel">Choose a list:</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" style="max-height: 350px; overflow-y: auto">
+            <!-- Scrollable list of buttons -->
+            <form method="POST" action="{% url 'add_book_to_list' %}" class="d-flex flex-column gap-2 mx-2">
+                {% csrf_token %}
+                <input type="hidden" name="book_id" value="{{ book.id }}">
+                {% for list in lists %}
+                    <button type="submit" class="btn" name="list_id" value="{{ list.id }}">{{ list.name }}</button>
+                {% endfor %}
+            </form>
+          </div>
+        </div>
+      </div>
     </div>
 {% endblock %}

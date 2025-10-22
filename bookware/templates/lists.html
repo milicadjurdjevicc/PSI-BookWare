@@ -1,92 +1,157 @@
 {% extends 'base.html' %}
-{% load static %}
 
+{% load static %}
+{% load dict %}
+
+{% block title %}
+    My Lists | Bookware
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+{% endblock %}
 
 {% block content %}
-    <div class="row justify-content-md-center">
-            <div class="col-sm-1" style="margin-top: 50px;">
+    <div class="container-fluid">
+        <div class="row justify-content-md-center">
+            <div class="col-2 col-sm-3" style="margin-top: 50px;">
             </div>
-            <div class="col-sm-4 list">
-                <nav class="nav nav-tabs">
-                    <a class="nav-link active" aria-current="page" href="#">Pročitao sam</a>
-{#                    <a class="nav-link" href="readingList.html">Čitam</a>#}
-{#                    <a class="nav-link" href="wantToReadList.html">Želim da čitam</a>#}
-                </nav>
+            <div class="col-8 col-sm-5 list">
+                <ul class="nav nav-tabs">
+                    {% if lists %}
+                        {% for list in lists %}
+                            <li>
+                                <div class="d-flex nav-link {% if list == current_list %}active{% endif %}">
+                                    <a href="{% if list == current_list %}#{% else %}{% url 'lists_view' list.name %}{% endif %}">{{ list.name }}</a>
+                                    {% if not list.default_list %}
+                                        <button type="button" class="remove-list btn btn-secondary">✕</button>
+                                    {% endif %}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    {% endif %}
+                </ul>
 
-                <table class="table table-hover table-responsive">
-                    <thead class="thead-light">
-                        <tr>
-                            <th scope="col"></th>
-                            <th scope="col">Naziv</th>
-                            <th scope="col">Autor</th>
-                            <th scope="col">Moja ocena</th>
-                            <th scope="col">Datum dodavanja</th>
-                        </tr>
-                    </thead>
-                    <tbody class="align-middle">
-                        <tr>
-                            <td><img class="book-img" src="{% static 'images/ana karenjina.jpg' %}" alt="err"></td>
-                            <td>1Q84</td>
-                            <td>Haruki Murakami</td>
-                            <td class="star">
-                                <span class="fa fa-star checked"></span>
-                                <span class="fa fa-star checked"></span>
-                                <span class="fa fa-star checked"></span>
-                                <span class="fa fa-star"></span>
-                                <span class="fa fa-star"></span>
-                            </td>
-                            <td>05.10.2024.</td>
-                            <td>
-                                <button type="button" class="remove-book btn btn-secondary"  data-bs-toggle="modal" data-bs-target="#removeBook">x</button>
-                            </td>
-                        </tr>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="thead-light">
+                            <tr>
+                                <th scope="col"></th>
+                                <th scope="col">Naziv</th>
+                                <th scope="col">Autor</th>
+                                <th scope="col">Moja ocena</th>
+                                <th scope="col">Datum dodavanja</th>
+                            </tr>
+                        </thead>
+                        <tbody class="align-middle">
+                            {% if not in_list_elements %}
+                                <td colspan="5" class="text-center"><h3>Trenutno nemate unetih knjiga!</h3></td>
+                            {% else %}
+                                {% for in_list in in_list_elements %}
+                                    <tr>
+                                        <td><a href="{% url 'book_details' in_list.book.site_id %}"><img class="book-img" src="{{ in_list.book.image }}" alt="book_image"></a></td>
+                                        <td>{{ in_list.book.title }}</td>
+                                        <td>{{ in_list.book.author }}</td>
+                                        <td class="star">
+{#                                              !!!#}
+{#                                            Ovo ce biti potrebno ispraviti#}
+{#                                              !!!#}
+                                            {% get_review_rating request.user in_list.book as rating %}
 
-                    </tbody>
-                </table>
+{#                                            {% with in_list.book.average_rating|floatformat:"0" as rounded_average %}#}
+                                            {% in_range rating as range %}
+                                            {% for i in range %}
+                                                <span class="fa fa-star checked"></span>
+                                            {% endfor %}
+
+                                            {% in_range "5"|sub:rating as range %}
+                                            {% for i in range %}
+                                                <span class="fa fa-star"></span>
+                                            {% endfor %}
+{#                                            {% endwith %}#}
+                                        </td>
+                                        <td>{{ in_list.date_added }}</td>
+                                        <td>
+                                            <button type="button" class="remove-book btn btn-secondary"  data-bs-toggle="modal" data-bs-target="#removeBook" data-book-id="{{ in_list.book.id }}" data-book-title="{{ in_list.book.title }}">✕</button>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
             </div>
-            <div class="col-sm-1" style="margin-top: 50px;">
-                <button type="button" class="add-list btn btn-dark" data-bs-toggle="modal" data-bs-target="#addList">+</button>
+            <div class="col-2 col-sm-3" style="margin-top: 50px;">
+                {% is_regular_user request.user as is_regular %}
+                {% if not is_regular %}
+                    <button type="button" class="add-list btn btn-dark" data-bs-toggle="modal" data-bs-target="#addList">+</button>
+                {% endif %}
             </div>
         </div>
     </div>
 
-    <div class="modal fade" id="removeBook" tabindex="-1" role="dialog" aria-labelledby="removeBookCenterTitle" aria-hidden="true">
+    <div class="modal fade" id="removeBook" tabindex="-1" role="dialog" aria-labelledby="#removeBookCenterTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalCenterTitle">Da li ste sigurni?</h5>
+                    <h5 class="modal-title" id="removeBookCenterTitle">Da li ste sigurni? Brišete:<br><strong id="bookTitle"></strong></h5>
                     <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="width: 30px; height: 30px; border-radius: 100px;">
-                        <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">✕</span>
                     </button>
                 </div>
                 <div class="modal-footer justify-content-md-center">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ne</button>
-                    <button type="button" class="btn btn-primary">Da</button>
+                    <form method="POST" action="{% url 'remove_book_from_list' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="list_id" value="{{ current_list.id }}">
+                        <input type="hidden" name="book_id" id="book_id">
+
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ne</button>
+                        <button type="submit" class="btn btn-primary">Da</button>
+                    </form>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="modal fade" id="addList" tabindex="-1" role="dialog" aria-labelledby="addListCenterTitle" aria-hidden="true">
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          const modal = document.getElementById('removeBook');
+          const bookTitleElement = document.getElementById('bookTitle');
+
+          modal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget; // Button that triggered the modal
+
+            document.getElementById("book_id").value = button.getAttribute('data-book-id');
+
+            bookTitleElement.textContent = button.getAttribute('data-book-title');
+          });
+        });
+    </script>
+
+    <div class="modal fade" id="addList" tabindex="-1" role="dialog" aria-labelledby="#addListCenterTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalCenterTitle">Dodaj Listu</h5>
+                    <h5 class="modal-title" id="addListCenterTitle">Dodaj Listu</h5>
                     <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="width: 30px; height: 30px; border-radius: 100px;">
-                        <span aria-hidden="true">&times;</span>
+                        <span aria-hidden="true">✕</span>
                     </button>
                 </div>
-                <div class="modal-body">
-                    <div>
-                        <label for="listName">Naziv Liste:</label>
-                        <br>
-                        <input type="text" name="listName" style="width: 100%;">
+                <form method="POST" action="{% url 'add_list' %}">
+                    {% csrf_token %}
+                    <div class="modal-body">
+                        <div>
+                            <label for="list_name">Naziv Liste:
+                                <input type="text" name="list_name" style="width: 100%;">
+                            </label>
+                        </div>
                     </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Otkaži</button>
-                    <a href="favouriteList.html"><button type="button" class="btn btn-primary">Potvrdi</button></a>
-                </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Otkaži</button>
+                        <button type="submit" class="btn btn-primary">Potvrdi</button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
