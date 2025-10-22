@@ -10,13 +10,14 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 import requests
 from django.utils.encoding import iri_to_uri
+from django.db.models import Avg
 
 from app import form_labels, default_lists
 from app.forms import UserCreationForm, ForgottenPasswordForm, VerificationCodeForm
 from bs4 import BeautifulSoup
 
 from app.helper_functions import get_book_by_id, get_book_rating, delete_book_if_not_in_use
-from app.models import List, InList, Book, User, Review
+from app.models import List, InList, Book, User, Review, ReviewReport
 from urllib.parse import quote
 from app.models import User, VipRequest, List, InList
 
@@ -123,10 +124,10 @@ def lists_view(request, list_name):
         if lists is None:
             return redirect('index')
 
-        current_list = lists.filter(name=list_name).get()
+        current_list = lists.filter(name=list_name)
         if current_list is None:
             return redirect('index')
-
+        current_list=current_list.get()
         in_list_elements = InList.objects.filter(list=current_list)
 
         return render(request, 'lists.html', { "lists" : lists, "current_list" : current_list, "in_list_elements": in_list_elements })
@@ -144,7 +145,14 @@ def forgotten_password(request):
 def book_details(request, book_id):
     data, volume_info, short_description = get_book_by_id(book_id)
 
-    book_rating = get_book_rating(volume_info.get("title", "N/A"), volume_info.get("authors", ["Unknown"][0]))
+    book_obj = Book.objects.filter(site_id=book_id).first()
+    reviews = []
+    book_rating = -1
+    if book_obj:
+        reviews = Review.objects.filter(book=book_obj).select_related("user").order_by("-id")
+        if book_obj and Review.objects.filter(book=book_obj).exists():
+            book_rating = Review.objects.filter(book=book_obj).aggregate(avg=Avg("rating"))["avg"]
+            book_rating = round(book_rating, 2)
 
     book = {
         "id": data.get("id"),
@@ -158,9 +166,12 @@ def book_details(request, book_id):
         "categories": ", ".join(volume_info.get("categories", [])),
     }
 
-    lists = List.objects.filter(user=request.user)
+    if request.user.is_authenticated:
+        lists=List.objects.filter(user=request.user)
+    else:
+        lists=[]
 
-    return render(request, "book_details.html", {"book": book, "lists": lists})
+    return render(request, "book_details.html", {"book": book, "lists": lists, "reviews": reviews})
 
 def add_book_to_list(request):
     if not request.user.is_authenticated or request.method != "POST":
@@ -313,3 +324,72 @@ def vip_request(request):
         request.save()
         return JsonResponse({"success":""})
     return None
+
+def add_review(request, book_id):
+    if request.method != "POST":
+        return redirect("book_details", book_id=book_id)
+
+    rating = request.POST.get("rating")
+    comment = request.POST.get("comment", "").strip()
+
+    if not rating:
+        return JsonResponse({"error": "Rating is required."}, status=400)
+
+    book = Book.objects.filter(site_id=book_id).first()
+    if not book:
+        try:
+            data, volume_info, short_description = get_book_by_id(book_id)
+            book_rating = get_book_rating(
+                volume_info.get("title", "N/A"),
+                volume_info.get("authors", ["Unknown"])[0]
+            )
+
+            book = Book.objects.create(
+                site_id=data.get("id"),
+                title=volume_info.get("title", "N/A"),
+                author=", ".join(volume_info.get("authors", ["Unknown"])),
+                description=short_description,
+                image=volume_info.get("imageLinks", {}).get("thumbnail", ""),
+                average_rating=book_rating if book_rating != -1 else 0,
+            )
+        except Exception as e:
+            return JsonResponse({"error": f"Failed to fetch book info: {str(e)}"}, status=500)
+
+    existing_review = Review.objects.filter(user=request.user, book=book).first()
+    if existing_review:
+        existing_review.rating = rating
+        existing_review.comment = comment
+        existing_review.save()
+    else:
+        Review.objects.create(
+            user=request.user,
+            book=book,
+            rating=rating,
+            comment=comment
+        )
+
+    avg_rating = Review.objects.filter(book=book).aggregate(avg=Avg("rating"))["avg"] or 0
+    book.average_rating = round(avg_rating, 2)
+    book.save()
+
+    return redirect("book_details", book_id=book_id)
+
+def report_review(request, review_id):
+    review = Review.objects.get(id=review_id)
+
+    if request.method == "POST":
+        description = request.POST.get("description", "").strip()
+
+        if not description:
+            return JsonResponse({"error": "Description is required."}, status=400)
+
+        ReviewReport.objects.create(
+            user=request.user,
+            review=review,
+            description=description
+        )
+
+        return redirect("book_details", book_id=review.book.site_id)
+    return redirect("book_details", book_id=review.book.site_id)
+
+

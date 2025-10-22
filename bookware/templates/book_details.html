@@ -1,16 +1,16 @@
-{% extends 'base.html' %}
-{% load static %}
+    {% extends 'base.html' %}
+    {% load static %}
 
-{% block title %}
-    {{ book.title }}
-{% endblock %}
+    {% block title %}
+        {{ book.title }}
+    {% endblock %}
 
-{% block css %}
-    {{ block.super }}
-    <link rel="stylesheet" href="{% static 'styles/bookReviewStyles.css' %}">
-{% endblock %}
+    {% block css %}
+        {{ block.super }}
+        <link rel="stylesheet" href="{% static 'styles/bookReviewStyles.css' %}">
+    {% endblock %}
 
-{% block content %}
+    {% block content %}
     <div class="container mt-10">
         <div class="row">
             <div class="col-md-4 text-center">
@@ -18,45 +18,160 @@
                     <img class="book-image img-fluid rounded shadow" src="{{ book.image }}" alt="{{ book.title }}">
                 {% endif %}
             </div>
+
             <div class="col-md-8">
-                <h1 class="book-title d-flex align-items-center ">
+                <h1 class="book-title d-flex align-items-center">
                     {{ book.title }}
-                &nbsp;
+                    &nbsp;
                     {% if request.user.is_authenticated %}
-                        <input
-                            type="image"
+                        <input type="image"
                             src="{% static 'images/add.png' %}"
                             alt="Add"
                             style="width: 40px; height: 40px; cursor: pointer;"
                             data-bs-toggle="modal"
-                            data-bs-target="#addToListMenu"
-                        >
-
+                            data-bs-target="#addToListMenu">
                     {% endif %}
                 </h1>
-                <p class="author"><strong>Author:</strong> {{ book.author }}</p>
-                <p class="year"><strong>Year:</strong> {{ book.year }}</p>
-                <p class="rating"><strong>Rating:</strong> {{ book.rating }}</p>
-                <p class="pages"><strong>Number of pages:</strong> {{ book.num_of_pages }}</p>
-                <p class="categories"><strong>Categories:</strong> {{ book.categories }}</p>
+
+                <p><strong>Author:</strong> {{ book.author }}</p>
+                <p><strong>Year:</strong> {{ book.year }}</p>
+                <p>
+                    <strong>Rating:</strong>
+                    {% if book.rating == "N/A" %}
+                        N/A
+                    {% else %}
+                        {{ book.rating }} / 5
+                        <span class="rating-stars">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= book.rating %}
+                                    ★
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </span>
+                    {% endif %}
+                </p>
+                <p><strong>Pages:</strong> {{ book.num_of_pages }}</p>
+                <p><strong>Categories:</strong> {{ book.categories }}</p>
 
                 <hr>
-
                 <div class="description">
                     <p>{{ book.description }}</p>
                 </div>
 
                 {% if request.user.is_authenticated %}
-                    <button class="btn mt-3 mb-5">
-                        Write a review
-                    </button>
+                    <div class="review-form mt-5 mb-5 p-4 border rounded shadow-sm">
+                        <h3>Write a Review</h3>
+                        <form method="POST" action="{% url 'add_review' book.id %}">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="rating" class="form-label"><strong>Rating:</strong></label>
+                                <select name="rating" id="rating" class="form-select" required>
+                                    <option value="">-- Select rating --</option>
+                                    <option value="1">★☆☆☆☆</option>
+                                    <option value="2">★★☆☆☆</option>
+                                    <option value="3">★★★☆☆</option>
+                                    <option value="4">★★★★☆</option>
+                                    <option value="5">★★★★★</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="comment" class="form-label"><strong>Comment:</strong></label>
+                                <textarea name="comment" id="comment" rows="4" class="form-control"
+                                          placeholder="Write your thoughts about this book..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn">Submit Review</button>
+                        </form>
+                    </div>
+                {% else %}
+                    <p class="text-muted mt-4">
+                        <a href="{% url 'signin' %}">Sign in</a> to write a review.
+                    </p>
                 {% endif %}
 
+                <!-- Prikaz recenzija -->
+                <div class="reviews mt-5">
+                    <h3 class="mb-4">Reviews</h3>
+                    {% if reviews %}
+                        {% for review in reviews %}
+                            <div class="review-card">
+                                <div class="review-header">
+                                    <div class="review-user">
+                                        {% if review.user.icon %}
+                                            <img src="{{ review.user.icon.url }}" alt="icon" class="user-icon" height="40px" width="40px">
+                                        {% else %}
+                                            <img src="{% static 'images/noicon.png' %}" alt="user" class="user-icon" height="40px" width="40px">
+                                        {% endif %}
+                                        <strong>{{ review.user.nickname|default:review.user.username }}</strong><br>
+                                        <div>
+                                            <span class="review-date" style="font-size: small">{{ review.date }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="rating-stars">
+                                        {% for i in "12345" %}
+                                            {% if forloop.counter <= review.rating %}
+                                                ★
+                                            {% else %}
+                                                ☆
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="review-comment">
+                                    {% if review.comment %}
+                                        <span class="fst-italic">{{ review.comment }}</span>
+                                    {% else %}
+                                        <span class="text-muted fst-italic">No comment.</span>
+                                    {% endif %}
+                                </div>
+                            
+                            {% if request.user.is_authenticated %}
+                                <div class="mt-2 text-end">
+                                    <button class="btn btn-outline-danger btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#reportModal{{ review.id }}">
+                                        Report
+                                    </button>
+                                </div>
+                        
+                                <!-- Modal -->
+                                <div class="modal fade" id="reportModal{{ review.id }}" tabindex="-1" aria-labelledby="reportModalLabel{{ review.id }}" aria-hidden="true">
+                                  <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+                                      <form method="POST" action="{% url 'report_review' review.id %}">
+                                        {% csrf_token %}
+                                        <div class="modal-header">
+                                          <h5 class="modal-title" id="reportModalLabel{{ review.id }}">Report Review</h5>
+                                          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                          <label for="description{{ review.id }}" class="form-label">Reason for reporting:</label>
+                                          <textarea name="description" id="description{{ review.id }}" rows="3" class="form-control" placeholder="Explain why this review should be reported..." required></textarea>
+                                        </div>
+                                        <div class="modal-footer">
+                                          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                          <button type="submit" class="btn btn-danger">Submit Report</button>
+                                        </div>
+                                      </form>
+                                    </div>
+                                  </div>
+                                </div>
+                            {% endif %}
+                            </div>
+                            <hr>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">No reviews yet. Be the first to write one!</p>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </div>
 
-{#    modal#}
+
     <div class="modal fade" id="addToListMenu" tabindex="-1" aria-labelledby="buttonListModalLabel" aria-hidden="true">
       <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-sm">
         <div class="modal-content">
@@ -65,7 +180,6 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body" style="max-height: 350px; overflow-y: auto">
-            <!-- Scrollable list of buttons -->
             <form method="POST" action="{% url 'add_book_to_list' %}" class="d-flex flex-column gap-2 mx-2">
                 {% csrf_token %}
                 <input type="hidden" name="book_id" value="{{ book.id }}">
@@ -77,4 +191,4 @@
         </div>
       </div>
     </div>
-{% endblock %}
+    {% endblock %}

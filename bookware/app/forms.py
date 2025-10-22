@@ -1,7 +1,8 @@
 from django.contrib.auth.forms import UserCreationForm
 from django import forms
 
-from app.models import User
+from app.models import User, Review
+
 
 class UserCreationForm(UserCreationForm):
 
@@ -24,3 +25,26 @@ class ForgottenPasswordForm(forms.Form):
 class VerificationCodeForm(forms.Form):
     code = forms.IntegerField(label = 'Code', required=  True,
                              widget=forms.NumberInput(attrs={'class': 'form-control', 'placeholder': 'Enter your code'}))
+
+
+class ReviewForm(forms.ModelForm):
+    class Meta:
+        model = Review
+        fields=['rating', 'comment']
+        widgets = {
+            'rating' : forms.Select(
+                attrs = {'class': 'form-select'},
+                choices = [
+                    (1, '★☆☆☆☆'),
+                    (2, '★★☆☆☆'),
+                    (3, '★★★☆☆'),
+                    (4, '★★★★☆'),
+                    (5, '★★★★★')
+                ],
+            ),
+            'comment' : forms.Textarea(attrs = {
+                'class': 'form-control',
+                'rows': 4,
+                'placeholder': 'Write your review here'
+            })
+        }

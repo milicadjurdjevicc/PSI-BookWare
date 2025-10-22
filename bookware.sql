@@ -1,8 +1,8 @@
--- MySQL dump 10.13  Distrib 8.0.43, for Win64 (x86_64)
+-- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
 --
 -- Host: localhost    Database: bookware
 -- ------------------------------------------------------
--- Server version	8.0.43
+-- Server version	8.0.40
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -31,7 +31,7 @@ CREATE TABLE `app_book` (
   `image` varchar(400) DEFAULT NULL,
   `average_rating` double NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -40,7 +40,7 @@ CREATE TABLE `app_book` (
 
 LOCK TABLES `app_book` WRITE;
 /*!40000 ALTER TABLE `app_book` DISABLE KEYS */;
-INSERT INTO `app_book` VALUES (1,'sC5mAAAAMAAJ','The Wind-up Bird Chronicle','Haruki Murakami','Japan\'s most highly regarded novelist now vaults into the first ranks of international fiction writers with this heroically imaginative novel, which is at once a detective story, an account of a disintegrating marriage, and an excavation of the buried secrets of World War II. In a Tokyo suburb a young man named Toru Okada searches for his wife\'s missing cat. Soon he finds himself looking for his wife as well in a netherworld that lies beneath the placid surface of Tokyo. As these searches...','http://books.google.com/books/content?id=sC5mAAAAMAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72HhyU84HDVtguW3eD5EIQedeDQfuDzUAfxg1vdoKC3oXpxVBaZWL_BPwaSHAro3ZjtCD0yO7T8XNCH3uO3k4MI8CXeWLw5LZri3kZUoBddJl4bb0EP4VytoxaEK9ILfmTf1sf9&source=gbs_api',0),(4,'fH3bz1NdTQEC','Villette','Charlotte Brontë','Charlotte Brontë’s contemporary George Eliot wrote of Villette, “There is something almost preternatural in its power.” The deceptive stillness and security of a girls’ school provide the setting for this 1853 novel, Brontë’s last. Modelled on Brontë’s own experiences as a student and teacher in Brussels, Villette is the sombre but engrossing story of Lucy Snowe, an unmarried Englishwoman making her way in a culture deeply foreign to her. The heroine’s relationships with the fiery professor...','http://books.google.com/books/content?id=fH3bz1NdTQEC&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE70EUUbD4rtdW6wcIwMcUZMcQ09DRnM_U0P9FA7VSHXUv8uI8n-G0aLgtT-enXAr2DNKSgVtkZ42LAXsBVm0JHRshDrcBen4DfOUUl1Trry4aRS5CyLUSaUBV2yrsLPgTqPvWFoj&source=gbs_api',0),(8,'wq__EAAAQBAJ','Wuthering Heights',' Emily Bronte','At the centre of this novel is the passionate love between Catherine Earnshaw and Heathcliff - recounted with such emotional intensity that a plain tale of the Yorkshire moors acquires the depth and simplicity of ancient tragedy.This best-selling Norton Critical Edition is based on the 1847 first edition of the novel. For the Fourth Edition, the editor has collated the 1847 text with several modern editions and has corrected a number of variants, including accidentals. The text is accompanied...','http://books.google.com/books/publisher/content?id=wq__EAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE713djg_sg6fGdwM_tKMWo1mhasjBOlzU6VO7JhRZOJi0ojXvo0SHc6Qu57fw4c6NUAWzuIMq2-Kbe18opFUyQXstbozxAIIobZjBW1x1xtzGjSlDJ33UXi7e6qcenWEaE7rO_YU&source=gbs_api',0),(10,'g_B4dBvcC3MC','1Q84','Haruki Murakami','The year is 1984. Aomame sits in a taxi on the expressway in Tokyo. Her work is not the kind which can be discussed in public but she is in a hurry to carry out an assignment and, with the traffic at a stand-still, the driver proposes a solution. She agrees, but as a result of her actions starts to feel increasingly detached from the real world. She has been on a top-secret mission, and her next job will lead her to encounter the apparently superhuman founder of a religious cult. Meanwhile,...','http://books.google.com/books/content?id=g_B4dBvcC3MC&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72Iwzimp8IHi2qmgNZyxP1pXA1qPh6i4tuS7GuuB4YhNLjWzywbY5R8Fir15Yd95P-Anfoz0m5ytmt9phAWDtkmQMWWO0KUF0TdimlhODiS5lglIsi9Hp9mlnjXpGh7DwYMzg73&source=gbs_api',0),(13,'qbY7PgAACAAJ','The Plague','Albert Camus','Cut off from the rest of the world, living in fear, they each respond in their own way to the grim challenge of the deadly bacillus. Among them is Dr.Rieux, a humanitarian and healer, and it is through his eyes that we witness the devastating course of the epidemic. Written in 1947, just after the Nazi occupation of France, Camu\'s magnificent novel is also a story of courage and determination against the arbitrariness and seeming absurdity of human existence.','http://books.google.com/books/content?id=qbY7PgAACAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72dx6mCNqiL19egAFoGx6RLVy2mMEUM7TYKXisu-xBaB3UQBl0oSqXmaHFxGVxImQ4Nes6mLzSIUm9NJh7H8oK2yC8w_GliX7BVFxSkh5JEHiTGa7PxmSndEmr5kdFIuN2X789Z&source=gbs_api',0);
+INSERT INTO `app_book` VALUES (1,'sC5mAAAAMAAJ','The Wind-up Bird Chronicle','Haruki Murakami','Japan\'s most highly regarded novelist now vaults into the first ranks of international fiction writers with this heroically imaginative novel, which is at once a detective story, an account of a disintegrating marriage, and an excavation of the buried secrets of World War II. In a Tokyo suburb a young man named Toru Okada searches for his wife\'s missing cat. Soon he finds himself looking for his wife as well in a netherworld that lies beneath the placid surface of Tokyo. As these searches...','http://books.google.com/books/content?id=sC5mAAAAMAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72HhyU84HDVtguW3eD5EIQedeDQfuDzUAfxg1vdoKC3oXpxVBaZWL_BPwaSHAro3ZjtCD0yO7T8XNCH3uO3k4MI8CXeWLw5LZri3kZUoBddJl4bb0EP4VytoxaEK9ILfmTf1sf9&source=gbs_api',0),(4,'fH3bz1NdTQEC','Villette','Charlotte Brontë','Charlotte Brontë’s contemporary George Eliot wrote of Villette, “There is something almost preternatural in its power.” The deceptive stillness and security of a girls’ school provide the setting for this 1853 novel, Brontë’s last. Modelled on Brontë’s own experiences as a student and teacher in Brussels, Villette is the sombre but engrossing story of Lucy Snowe, an unmarried Englishwoman making her way in a culture deeply foreign to her. The heroine’s relationships with the fiery professor...','http://books.google.com/books/content?id=fH3bz1NdTQEC&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE70EUUbD4rtdW6wcIwMcUZMcQ09DRnM_U0P9FA7VSHXUv8uI8n-G0aLgtT-enXAr2DNKSgVtkZ42LAXsBVm0JHRshDrcBen4DfOUUl1Trry4aRS5CyLUSaUBV2yrsLPgTqPvWFoj&source=gbs_api',0),(8,'wq__EAAAQBAJ','Wuthering Heights',' Emily Bronte','At the centre of this novel is the passionate love between Catherine Earnshaw and Heathcliff - recounted with such emotional intensity that a plain tale of the Yorkshire moors acquires the depth and simplicity of ancient tragedy.This best-selling Norton Critical Edition is based on the 1847 first edition of the novel. For the Fourth Edition, the editor has collated the 1847 text with several modern editions and has corrected a number of variants, including accidentals. The text is accompanied...','http://books.google.com/books/publisher/content?id=wq__EAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE713djg_sg6fGdwM_tKMWo1mhasjBOlzU6VO7JhRZOJi0ojXvo0SHc6Qu57fw4c6NUAWzuIMq2-Kbe18opFUyQXstbozxAIIobZjBW1x1xtzGjSlDJ33UXi7e6qcenWEaE7rO_YU&source=gbs_api',0),(10,'g_B4dBvcC3MC','1Q84','Haruki Murakami','The year is 1984. Aomame sits in a taxi on the expressway in Tokyo. Her work is not the kind which can be discussed in public but she is in a hurry to carry out an assignment and, with the traffic at a stand-still, the driver proposes a solution. She agrees, but as a result of her actions starts to feel increasingly detached from the real world. She has been on a top-secret mission, and her next job will lead her to encounter the apparently superhuman founder of a religious cult. Meanwhile,...','http://books.google.com/books/content?id=g_B4dBvcC3MC&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72Iwzimp8IHi2qmgNZyxP1pXA1qPh6i4tuS7GuuB4YhNLjWzywbY5R8Fir15Yd95P-Anfoz0m5ytmt9phAWDtkmQMWWO0KUF0TdimlhODiS5lglIsi9Hp9mlnjXpGh7DwYMzg73&source=gbs_api',0),(13,'qbY7PgAACAAJ','The Plague','Albert Camus','Cut off from the rest of the world, living in fear, they each respond in their own way to the grim challenge of the deadly bacillus. Among them is Dr.Rieux, a humanitarian and healer, and it is through his eyes that we witness the devastating course of the epidemic. Written in 1947, just after the Nazi occupation of France, Camu\'s magnificent novel is also a story of courage and determination against the arbitrariness and seeming absurdity of human existence.','http://books.google.com/books/content?id=qbY7PgAACAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72dx6mCNqiL19egAFoGx6RLVy2mMEUM7TYKXisu-xBaB3UQBl0oSqXmaHFxGVxImQ4Nes6mLzSIUm9NJh7H8oK2yC8w_GliX7BVFxSkh5JEHiTGa7PxmSndEmr5kdFIuN2X789Z&source=gbs_api',0),(14,'XHHgXwAACAAJ','Sex and the city','Candace Bushnell','Wie viel Sex am Tag ist normal? Kann frau einen Mann ändern? Muss ich mit 30 verheiratet sein? Diese und andere Fragen stellt Candace Bushnell in ihren Kolumnen, auf denen die Kult-Serie \"Sex and the City\" basiert - jetzt auch auf der Kinoleinwand. irina von Bentheim, die deutsche Stimme von Sarah Jessica Parker alias Carrie Bradshaw, liest eine Auswahl der besten Kolumnen.','http://books.google.com/books/content?id=XHHgXwAACAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72_sfknW9DO7ZJnDOndbxdbNm38OCn97vFcjUuX_8lWLkemWOjPXWmKs0Xmv7Cfi2Sb6zZrLvnqM5lfIyAFoY3x8Wf_-vJCiWovRDHq3PZQ73-4Q3pI62g2KhAHWdzscacF1iZP&source=gbs_api',0),(15,'mHnlEO5x3PcC','Feminist International Relations','Christine Sylvester','In this book, Christine Sylvester examines the history of feminists\' efforts to include gender relations in the study of international relations. Tracing the author\'s own \'journey\' through the subject, as well as the work of the other leading feminist scholars, the book examines theories, methods, people and locations which have been neglected by conventional scholarship. It will be of interest to scholars and students of International Relations, women\'s and gender studies, and postcolonial...','http://books.google.com/books/content?id=mHnlEO5x3PcC&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE70uf9FaiPYvqBaJWhyVQeKbYm0f-L8469N_eKedgUwLcwCBgkjQ3Ffx-Chugi3h_K_mIxmOO-TrfpdFKlf8Vh1qWqntWmAd2lG7n22Kt50cRUTdBDA_G-u4uR8bBeL0P4UBOZF7&source=gbs_api',0),(16,'EvqJCGeqKhsC','Pride and Prejudice','Jane Austen','This is Jane Austen\'s best-loved and most intimately known novel. From its famous opening sentence, the story of the Bennet family and of the novel\'s two protagonists, Elizabeth and Darcy, told with a wit that its author feared might prove \'rather too light and bright, and sparkling\', delights its most familiar readers as thoroughly as it does those who encounter it for the first time. And while she entertains us, she teaches us the wisdom of balance, the folly of \'pride\' and \'prejudice\'.','http://books.google.com/books/content?id=EvqJCGeqKhsC&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72TpdE5VRZ_s1PKfTNtOMcT25fsGAHiQp2iTWkb2DzfRtZKw8ljMYgXwDSfsARiMJReWDJcrcET4czdZMIo4kcIY4UTFUKA7WbMMjfyuCZyuXPHLc4p-60tZ5pyk4bhnwuDCJnL&source=gbs_api',3.5),(17,'MbbkFOnP7OkC','A Holiday of Love','Jude Deveraux, Arnette Lamb, Jill Barnett, Judith McNaught','When the weather outside is frightful, what better way to warm up than with four magnificent tales of love and adventure? Slip into a bubble bath or curl up in front of a roaring fire—and let New York Times bestselling romance authors Jude Deveraux, Judith McNaught, Arnette Lamb, and Jill Barnett whisk you away!In New York City in the late 1800s, a beautiful but clumsy angel turns a lonely man’s life around…In medieval Scotland, the intrigues of a Christmas Mass imperil two Highland lovers…In...','http://books.google.com/books/content?id=MbbkFOnP7OkC&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE72ArNJoVWpiybmcjHxsqyEBz7pEKT_tFT-25adLXhEIpZcb3LAO3nx3Fp3N0uNhco7JLvro_zlMnCoAplf5KsV-UUnd5rcBOlWRzwQD0FRAqymaWXF-OqqeYjRQXJ1U9DuqQY-e&source=gbs_api',3),(18,'LUVbAAAAMAAJ','Sunset in St. Tropez','Danielle Steel','In her 55th bestselling novel, Danielle Steel explores the seasons of an extraordinary friendship, weaving the story of three couples, lifelong friends, for whom a month\'s holiday in St. Tropez becomes a summer of change, revelation, secrets, surprises, and new beginnings . . . As Diana Morrison laid the table for six at her elegant Central Park apartment, there was no warning of what was to come. Spending New Year\'s Eve together was a sacred tradition for Diana, her husband of thirty-two...','http://books.google.com/books/content?id=LUVbAAAAMAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE70xnSlUVkNvNKB8nyBuJLur8M-eHWNlQZh-Qeo13Z9G4RCpvDmGlbc5y6-i1yxPRcnhLo51KgQqnWAMSlae3n2SMc_5Ji4vUFdyGyE9vpB6sWhVaKmYDep4etUiEjeTl2mgcaZc&source=gbs_api',4);
 /*!40000 ALTER TABLE `app_book` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -117,7 +117,7 @@ CREATE TABLE `app_inlist` (
 
 LOCK TABLES `app_inlist` WRITE;
 /*!40000 ALTER TABLE `app_inlist` DISABLE KEYS */;
-INSERT INTO `app_inlist` VALUES (1,5,'2025-10-22'),(4,7,'2025-10-22'),(8,5,'2025-10-22'),(10,6,'2025-10-22'),(13,11,'2025-10-22');
+INSERT INTO `app_inlist` VALUES (1,5,'2025-10-22'),(4,7,'2025-10-22'),(8,5,'2025-10-22'),(10,6,'2025-10-22'),(13,11,'2025-10-22'),(14,11,'2025-10-22'),(15,11,'2025-10-22');
 /*!40000 ALTER TABLE `app_inlist` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -190,12 +190,13 @@ CREATE TABLE `app_review` (
   `num_of_reports` int NOT NULL,
   `book_id` bigint NOT NULL,
   `user_id` bigint NOT NULL,
+  `comment` longtext,
   PRIMARY KEY (`id`),
   KEY `app_review_book_id_378fe186_fk_app_book_id` (`book_id`),
   KEY `app_review_user_id_54c922e0_fk_app_user_id` (`user_id`),
   CONSTRAINT `app_review_book_id_378fe186_fk_app_book_id` FOREIGN KEY (`book_id`) REFERENCES `app_book` (`id`),
   CONSTRAINT `app_review_user_id_54c922e0_fk_app_user_id` FOREIGN KEY (`user_id`) REFERENCES `app_user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -204,6 +205,7 @@ CREATE TABLE `app_review` (
 
 LOCK TABLES `app_review` WRITE;
 /*!40000 ALTER TABLE `app_review` DISABLE KEYS */;
+INSERT INTO `app_review` VALUES (1,3,'2025-10-22',0,0,16,5,'Meni je mid iskreno opet steva'),(2,4,'2025-10-22',0,0,16,1,'ftfuguyf'),(3,3,'2025-10-22',0,0,17,1,'aaaaaaaa'),(4,4,'2025-10-22',0,0,18,1,'Super knjigaa');
 /*!40000 ALTER TABLE `app_review` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -218,10 +220,13 @@ CREATE TABLE `app_reviewreport` (
   `id` bigint NOT NULL AUTO_INCREMENT,
   `description` longtext NOT NULL,
   `review_id` bigint NOT NULL,
+  `user_id` bigint DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `app_reviewreport_review_id_afe5340c_fk_app_review_id` (`review_id`),
-  CONSTRAINT `app_reviewreport_review_id_afe5340c_fk_app_review_id` FOREIGN KEY (`review_id`) REFERENCES `app_review` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+  KEY `app_reviewreport_user_id_4c319390_fk_app_user_id` (`user_id`),
+  CONSTRAINT `app_reviewreport_review_id_afe5340c_fk_app_review_id` FOREIGN KEY (`review_id`) REFERENCES `app_review` (`id`),
+  CONSTRAINT `app_reviewreport_user_id_4c319390_fk_app_user_id` FOREIGN KEY (`user_id`) REFERENCES `app_user` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -230,6 +235,7 @@ CREATE TABLE `app_reviewreport` (
 
 LOCK TABLES `app_reviewreport` WRITE;
 /*!40000 ALTER TABLE `app_reviewreport` DISABLE KEYS */;
+INSERT INTO `app_reviewreport` VALUES (1,'Stevo dosadan si mnogo',2,1),(2,'Steva je opet dosadaanannn',1,1),(3,'Steviooooo dosadan siiii',1,1),(4,'stevss dosadan',1,1);
 /*!40000 ALTER TABLE `app_reviewreport` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -267,7 +273,7 @@ CREATE TABLE `app_user` (
 
 LOCK TABLES `app_user` WRITE;
 /*!40000 ALTER TABLE `app_user` DISABLE KEYS */;
-INSERT INTO `app_user` VALUES (1,'pbkdf2_sha256$1000000$6BeGTsbpeCkFnHb7kva3W1$9ihKNDXHVpq2i69w68uZYGwTkh7otfSob1j+zvqcz28=','2025-10-22 17:30:09.256652',1,'admin','','','admin@yahoo.com',1,1,'2025-10-06 11:26:28.284838','admin',2,0,NULL),(5,'pbkdf2_sha256$1000000$IU2ZHTxqb4VxtVuoJQa49O$0tswyR6mbIFcWt1E/tKdGn28K4mONvycY6WvLLXVPTA=','2025-10-22 17:36:12.523865',0,'stevan','','','steva@gmail.com',0,1,'2025-10-22 17:20:17.612152','Steki',2,0,'profile_icons/testimage_et7NZJS_3JFlokL.png');
+INSERT INTO `app_user` VALUES (1,'pbkdf2_sha256$1000000$6BeGTsbpeCkFnHb7kva3W1$9ihKNDXHVpq2i69w68uZYGwTkh7otfSob1j+zvqcz28=','2025-10-22 20:15:57.772421',1,'admin','','','admin@yahoo.com',1,1,'2025-10-06 11:26:28.284838','admin',2,0,NULL),(5,'pbkdf2_sha256$1000000$IU2ZHTxqb4VxtVuoJQa49O$0tswyR6mbIFcWt1E/tKdGn28K4mONvycY6WvLLXVPTA=','2025-10-22 19:40:12.440865',0,'stevan','','','steva@gmail.com',0,1,'2025-10-22 17:20:17.612152','Steki',2,0,'profile_icons/testimage_et7NZJS_3JFlokL.png');
 /*!40000 ALTER TABLE `app_user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -507,7 +513,7 @@ CREATE TABLE `django_migrations` (
   `name` varchar(255) NOT NULL,
   `applied` datetime(6) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -516,7 +522,7 @@ CREATE TABLE `django_migrations` (
 
 LOCK TABLES `django_migrations` WRITE;
 /*!40000 ALTER TABLE `django_migrations` DISABLE KEYS */;
-INSERT INTO `django_migrations` VALUES (1,'contenttypes','0001_initial','2025-10-06 11:22:28.481726'),(2,'contenttypes','0002_remove_content_type_name','2025-10-06 11:22:28.673423'),(3,'auth','0001_initial','2025-10-06 11:22:29.216887'),(4,'auth','0002_alter_permission_name_max_length','2025-10-06 11:22:29.333766'),(5,'auth','0003_alter_user_email_max_length','2025-10-06 11:22:29.342357'),(6,'auth','0004_alter_user_username_opts','2025-10-06 11:22:29.351316'),(7,'auth','0005_alter_user_last_login_null','2025-10-06 11:22:29.359146'),(8,'auth','0006_require_contenttypes_0002','2025-10-06 11:22:29.369608'),(9,'auth','0007_alter_validators_add_error_messages','2025-10-06 11:22:29.397914'),(10,'auth','0008_alter_user_username_max_length','2025-10-06 11:22:29.423568'),(11,'auth','0009_alter_user_last_name_max_length','2025-10-06 11:22:29.443289'),(12,'auth','0010_alter_group_name_max_length','2025-10-06 11:22:29.477295'),(13,'auth','0011_update_proxy_permissions','2025-10-06 11:22:29.487335'),(14,'auth','0012_alter_user_first_name_max_length','2025-10-06 11:22:29.499294'),(15,'app','0001_initial','2025-10-06 11:22:31.763895'),(16,'admin','0001_initial','2025-10-06 11:22:32.045556'),(17,'admin','0002_logentry_remove_auto_add','2025-10-06 11:22:32.056694'),(18,'admin','0003_logentry_add_action_flag_choices','2025-10-06 11:22:32.071064'),(19,'sessions','0001_initial','2025-10-06 11:22:32.141110'),(20,'app','0002_user_icon','2025-10-14 14:29:51.822286'),(21,'app','0003_alter_book_image_alter_user_icon','2025-10-14 14:43:07.798199'),(22,'app','0004_list_default_list','2025-10-21 18:27:46.795854'),(23,'app','0005_inlist_date_added','2025-10-21 21:48:31.449882'),(24,'app','0006_alter_book_site_id','2025-10-21 23:17:30.250883'),(25,'app','0007_alter_book_image','2025-10-22 00:51:19.854883'),(26,'app','0008_alter_book_image','2025-10-22 00:53:36.972899');
+INSERT INTO `django_migrations` VALUES (1,'contenttypes','0001_initial','2025-10-06 11:22:28.481726'),(2,'contenttypes','0002_remove_content_type_name','2025-10-06 11:22:28.673423'),(3,'auth','0001_initial','2025-10-06 11:22:29.216887'),(4,'auth','0002_alter_permission_name_max_length','2025-10-06 11:22:29.333766'),(5,'auth','0003_alter_user_email_max_length','2025-10-06 11:22:29.342357'),(6,'auth','0004_alter_user_username_opts','2025-10-06 11:22:29.351316'),(7,'auth','0005_alter_user_last_login_null','2025-10-06 11:22:29.359146'),(8,'auth','0006_require_contenttypes_0002','2025-10-06 11:22:29.369608'),(9,'auth','0007_alter_validators_add_error_messages','2025-10-06 11:22:29.397914'),(10,'auth','0008_alter_user_username_max_length','2025-10-06 11:22:29.423568'),(11,'auth','0009_alter_user_last_name_max_length','2025-10-06 11:22:29.443289'),(12,'auth','0010_alter_group_name_max_length','2025-10-06 11:22:29.477295'),(13,'auth','0011_update_proxy_permissions','2025-10-06 11:22:29.487335'),(14,'auth','0012_alter_user_first_name_max_length','2025-10-06 11:22:29.499294'),(15,'app','0001_initial','2025-10-06 11:22:31.763895'),(16,'admin','0001_initial','2025-10-06 11:22:32.045556'),(17,'admin','0002_logentry_remove_auto_add','2025-10-06 11:22:32.056694'),(18,'admin','0003_logentry_add_action_flag_choices','2025-10-06 11:22:32.071064'),(19,'sessions','0001_initial','2025-10-06 11:22:32.141110'),(20,'app','0002_user_icon','2025-10-14 14:29:51.822286'),(21,'app','0003_alter_book_image_alter_user_icon','2025-10-14 14:43:07.798199'),(22,'app','0004_list_default_list','2025-10-21 18:27:46.795854'),(23,'app','0005_inlist_date_added','2025-10-21 21:48:31.449882'),(24,'app','0006_alter_book_site_id','2025-10-21 23:17:30.250883'),(25,'app','0007_alter_book_image','2025-10-22 00:51:19.854883'),(26,'app','0008_alter_book_image','2025-10-22 00:53:36.972899'),(28,'app','0009_book_categories_book_num_of_pages_book_year','2025-10-22 19:16:49.839396'),(29,'app','0010_remove_book_categories_remove_book_num_of_pages_and_more','2025-10-22 19:16:50.104989'),(30,'app','0011_reviewreport_user','2025-10-22 20:37:19.514579');
 /*!40000 ALTER TABLE `django_migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -555,4 +561,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-10-22 20:11:12
+-- Dump completed on 2025-10-22 23:11:15

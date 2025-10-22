@@ -219,3 +219,73 @@ body {
     height: 35px;
     margin-top:5px;
 }
+
+
+
+/*dodati stilovi ne znam je l rade*/
+.star {
+    color: #ffd700;
+    font-size: 1.2rem;
+}
+
+.review-card {
+    background-color: #ffffff;
+    border: 2px solid #ddd;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.review-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #bbb;
+    object-fit: cover;
+}
+
+.rating-stars {
+    color: #ffb400;
+    font-size: 1.2rem;
+}
+
+.review-comment {
+    margin-top: 12px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: #333;
+}
+
+.review-form {
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.review-form h3 {
+    color: #2c3e50;
+}
+
+.book-image {
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}

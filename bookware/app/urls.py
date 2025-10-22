@@ -20,8 +20,8 @@ from django.contrib import admin
 from django.urls import path
 from .views import (index, signin, register, logout, profile, admin_report, admin_request,
                     lists, forgotten_password, book_details, lists_view, add_book_to_list, remove_book_from_list,
-                    add_list,
-                    update_user, change_password, vip_request, remove_list)
+                    add_list, add_review,
+                    update_user, change_password, vip_request, remove_list, report_review)
 
 urlpatterns = [
     path('', index, name='index'),
@@ -41,7 +41,9 @@ urlpatterns = [
     path('remove_list/', remove_list, name='remove_list'),
     path('update_user/', update_user, name = 'udate_user'),
     path('change_password/', change_password, name = 'change_password'),
-    path('vip_request/', vip_request, name = "vip_request")
+    path('vip_request/', vip_request, name = "vip_request"),
+    path("book/<str:book_id>/add_review/", add_review, name="add_review"),
+    path("report_review/<int:review_id>", report_review, name="report_review"),
 ]
 
 if settings.DEBUG:

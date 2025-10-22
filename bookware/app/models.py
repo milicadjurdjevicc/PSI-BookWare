@@ -65,6 +65,7 @@ class Review(models.Model):
         ],
         validators=[MinValueValidator(1), MaxValueValidator(5)],
     )
+    comment = models.TextField(blank=True, null=True)
     date = models.DateField(default=timezone.now)
     num_of_likes = models.IntegerField(default=0)
     num_of_reports = models.IntegerField(default=0)
@@ -77,6 +78,7 @@ class Like(models.Model):
 
 class ReviewReport(models.Model):
     review = models.ForeignKey(Review, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null = True)
     description = models.TextField()
 
 class VipRequest(models.Model):

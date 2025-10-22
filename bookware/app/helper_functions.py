@@ -21,6 +21,8 @@ def get_book_by_id(book_id):
 
     return data, volume_info, short_description
 
+
+
 def get_book_rating(title, first_author):
     book = Book.objects.filter(title=title).filter(author__contains=first_author)
 
