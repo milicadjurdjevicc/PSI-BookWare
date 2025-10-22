@@ -1,9 +1,12 @@
 import random
 import textwrap
 import django.contrib.auth
-from django.contrib.auth import login
+from django.contrib.auth import login, authenticate
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
-from django.http import HttpResponse
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
 import requests
 from django.utils.encoding import iri_to_uri
@@ -15,13 +18,13 @@ from bs4 import BeautifulSoup
 from app.helper_functions import get_book_by_id, get_book_rating
 from app.models import List, InList, Book, User
 from urllib.parse import quote
+from app.models import User, VipRequest, List, InList
 
 
 # Create your views here.
 
 #def index(request):
     #return render(request, 'index.html')
-
 def signin(request):
     if request.user.is_authenticated:
         return redirect('index')
@@ -53,13 +56,20 @@ def register(request):
 
     return render(request, 'register.html', {'form': form, 'translation': translation})
 
+
 def logout(request):
     django.contrib.auth.logout(request)
     return redirect('signin')
 
+
 def profile(request):
     if request.user.is_authenticated:
-        return render(request, 'profile.html')
+        percentage = 0
+        user_lists = List.objects.filter(user_id=request.user.id).get(name='Čitam')
+        user_read_books = InList.objects.filter(list_id = user_lists.id)
+        if request.user.level > 0:
+            percentage = len(user_read_books)/(request.user.level * 5)
+        return render(request, 'profile.html', {"percentage": percentage})
     return redirect('signin')
 
 
@@ -89,6 +99,7 @@ def admin_report(request):
     #trebace provera da li je admin ulogovan, ako nije da mu se ne da da pristupi ovoj stranici
     return render(request, 'admin_report.html')
 
+
 def admin_request(request):
     # trebace provera da li je admin ulogovan, ako nije da mu se ne da da pristupi ovoj stranici
     return render(request, 'admin_request.html')
@@ -117,12 +128,14 @@ def lists_view(request, list_name):
         return render(request, 'lists.html', { "lists" : lists, "current_list" : current_list, "in_list_elements": in_list_elements })
     return redirect('signin')
 
+
 def forgotten_password(request):
     if request.method=="POST":
         return 0
     form = ForgottenPasswordForm()
     verification_form = VerificationCodeForm()
     return render(request, 'forgotten_password.html', {'form': form, 'verification': verification_form})
+
 
 def book_details(request, book_id):
     data, volume_info, short_description = get_book_by_id(book_id)
@@ -206,3 +219,75 @@ def add_list(request):
     List.objects.create(name=list_name, user_id=request.user.id)
 
     return redirect('lists_view', list_name=list_name)
+
+
+def update_user(request):
+    if request.method == "POST":
+        username = request.POST.get("username")
+        nickname = request.POST.get("nickname")
+        email = request.POST.get("email")
+        icon = request.FILES.get("icon")
+
+        if (username):
+            #proveri da li vec postoji u bazi
+            existing = User.objects.filter(username=username)
+            if (existing):
+                #vrati poruku o tome da je neuspesno
+                return JsonResponse({"error": "This username is already taken."}, status=400)
+        if (nickname):
+            #proveri da li vec postoji u bazi
+            existing = User.objects.filter(nickname = nickname)
+            if (existing):
+                return JsonResponse({"error": "This nickname is already taken."}, status=400)
+
+        #ovde izvrsi izmene za sve sto je navedeno
+        user = request.user
+        if (username): user.username = username
+        if (nickname): user.nickname = nickname
+        if (email): user.email = email
+        if (icon): user.icon = icon
+        user.save()
+
+        return JsonResponse({"success":""})
+    return None
+
+
+def change_password(request):
+    if (request.method == "POST"):
+        current = request.POST.get("current")
+        new1 = request.POST.get("new1")
+        new2 = request.POST.get("new2")
+
+        if not current or not new1 or not new2:
+            return JsonResponse({"error": "All fields are mandatory."}, status=400)
+
+        user = authenticate(username=request.user.username, password=current)
+
+        if not user:
+            return JsonResponse({"error": "Current password is invalid."}, status=400)
+
+        if new1 != new2:
+            return JsonResponse({"error": "New passwords don't match."}, status=400)
+
+        if new1 == current:
+            return JsonResponse({"error": "New password can't be the same as the current."}, status=400)
+
+        try:
+            validate_password(new1, user=request.user)
+        except ValidationError as e:
+            return JsonResponse({"error": e.messages[0]}, status=400)
+
+        user.set_password(new1)
+        user.save()
+
+        return JsonResponse({"success":""})
+    return None
+
+
+def vip_request(request):
+    if request.method == "POST":
+        msg = request.POST.get("message")
+        request = VipRequest.objects.create(motivation = msg, user = request.user)
+        request.save()
+        return JsonResponse({"success":""})
+    return None
