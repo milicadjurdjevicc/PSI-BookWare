@@ -14,7 +14,7 @@
 
                     {% for field in form %}
                         <label for="{{ field.id_for_label }}" class="form-label">
-                            {{ translation.label|get_item:field.name }}
+                            {{ form_labels.label|get_item:field.name }}
                         </label>
 
                         <input
@@ -28,35 +28,35 @@
                             class="form-control"
                             id="{{ field.id_for_label }}"
                             name="{{ field.html_name }}"
-                            placeholder="{{ translation.placeholder|get_item:field.name }}"
+                            placeholder="{{ form_labels.placeholder|get_item:field.name }}"
                             required>
                     {% endfor %}
 
                     {% if form.errors %}
 {#                        {{ form.errors.as_text }}#}
                         <div class="error">
-                            Podaci koje ste uneli nisu validni!
+                            The data you entered is not valid!
                             <br>
 
                             {% for key, errors in form.errors.items %}
                                 {% if key == "password2" %}
-                                    {{ translation.label.password }}
+                                    {{ form_labels.label.password }}
                                 {% else %}
-                                    {{ translation.label|get_item:key }}
+                                    {{ form_labels.label|get_item:key }}
                                 {% endif %}
 
                                 <ul>
                                     {% for error in errors %}
                                         <li>
-                                            {{ translation.error|get_item:error }}
+                                            {{ error }}
                                         </li>
                                     {% endfor %}
                                 </ul>
                             {% endfor %}
                         </div>
                     {% endif %}
-
-                    <button type="submit" class="btn" id="register-button">Registrujte se!</button>
+                    <br>
+                    <button type="submit" class="btn" id="register-button">Register</button>
                 </form>
             </div>
         </div>

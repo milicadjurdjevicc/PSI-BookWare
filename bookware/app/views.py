@@ -11,12 +11,12 @@ from django.shortcuts import render, redirect
 import requests
 from django.utils.encoding import iri_to_uri
 
-from app import translation, default_lists
+from app import form_labels, default_lists
 from app.forms import UserCreationForm, ForgottenPasswordForm, VerificationCodeForm
 from bs4 import BeautifulSoup
 
-from app.helper_functions import get_book_by_id, get_book_rating
-from app.models import List, InList, Book, User
+from app.helper_functions import get_book_by_id, get_book_rating, delete_book_if_not_in_use
+from app.models import List, InList, Book, User, Review
 from urllib.parse import quote
 from app.models import User, VipRequest, List, InList
 
@@ -38,7 +38,7 @@ def signin(request):
     else:
         form = AuthenticationForm()
 
-    return render(request, 'signin.html', {'form': form, 'translation': translation})
+    return render(request, 'signin.html', {'form': form, 'form_labels': form_labels})
 
 def register(request):
     if request.method == 'POST':
@@ -54,7 +54,7 @@ def register(request):
     else:
         form = UserCreationForm()
 
-    return render(request, 'register.html', {'form': form, 'translation': translation})
+    return render(request, 'register.html', {'form': form, 'form_labels': form_labels})
 
 
 def logout(request):
@@ -65,10 +65,14 @@ def logout(request):
 def profile(request):
     if request.user.is_authenticated:
         percentage = 0
-        user_lists = List.objects.filter(user_id=request.user.id).get(name='Čitam')
-        user_read_books = InList.objects.filter(list_id = user_lists.id)
-        if request.user.level > 0:
-            percentage = len(user_read_books)/(request.user.level * 5)
+        user_lists = List.objects.filter(user_id=request.user.id).filter(name='Read')
+
+        if user_lists:
+            user_lists = user_lists.get()
+            user_read_books = InList.objects.filter(list_id = user_lists.id)
+            if request.user.level > 0:
+                percentage = len(user_read_books)/(request.user.level * 5)
+
         return render(request, 'profile.html', {"percentage": percentage})
     return redirect('signin')
 
@@ -140,17 +144,17 @@ def forgotten_password(request):
 def book_details(request, book_id):
     data, volume_info, short_description = get_book_by_id(book_id)
 
-    book_rating = get_book_rating(volume_info.get("title", "N/A"), volume_info.get("authors", ["Nepoznat"][0]))
+    book_rating = get_book_rating(volume_info.get("title", "N/A"), volume_info.get("authors", ["Unknown"][0]))
 
     book = {
         "id": data.get("id"),
         "title": volume_info.get("title", "N/A"),
-        "author": ", ".join(volume_info.get("authors", ["Nepoznat"])),
+        "author": ", ".join(volume_info.get("authors", ["Unknown"])),
         "description": short_description,
-        "year": volume_info.get("publishedDate", "Nepoznato"),
+        "year": volume_info.get("publishedDate", "Unknown"),
         "rating": book_rating if book_rating != -1 else "N/A",
         "image": volume_info.get("imageLinks", {}).get("thumbnail", ""),
-        "num_of_pages": volume_info.get("pageCount", "Nepoznato"),
+        "num_of_pages": volume_info.get("pageCount", "Unknown"),
         "categories": ", ".join(volume_info.get("categories", [])),
     }
 
@@ -172,7 +176,7 @@ def add_book_to_list(request):
     current_list = List.objects.filter(id=list_id).get()
 
     if InList.objects.filter(list=current_list).filter(book__site_id=book_id).exists():
-        return redirect('book_details', book_id=book_id)
+        return redirect('lists_view', list_name=current_list.name)
 
     book = Book.objects.filter(site_id=book_id)
     if book.exists():
@@ -205,8 +209,7 @@ def remove_book_from_list(request):
 
     InList.objects.filter(list_id=list_id).filter(book_id=book_id).delete()
 
-    if not InList.objects.filter(book_id=book_id).exists():
-        Book.objects.filter(id=book_id).delete()
+    delete_book_if_not_in_use(book_id)
 
     return redirect('lists_view', list_name=List.objects.filter(id=list_id).get().name)
 
@@ -219,6 +222,25 @@ def add_list(request):
     List.objects.create(name=list_name, user_id=request.user.id)
 
     return redirect('lists_view', list_name=list_name)
+
+def remove_list(request):
+    if not request.user.is_authenticated or request.method != "POST":
+        return redirect('lists')
+
+    list_id = request.POST.get('list_id')
+
+    for entry in InList.objects.filter(list_id=list_id):
+        book_id = entry.book_id
+        entry.delete()
+        delete_book_if_not_in_use(book_id)
+
+    List.objects.filter(id=list_id).delete()
+
+    current_list_id = request.POST.get('current_list_id')
+
+    if current_list_id == list_id:
+        return redirect('lists')
+    return redirect('lists_view', list_name=List.objects.get(id=current_list_id).name)
 
 
 def update_user(request):

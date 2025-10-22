@@ -25,7 +25,9 @@
                                 <div class="d-flex nav-link {% if list == current_list %}active{% endif %}">
                                     <a href="{% if list == current_list %}#{% else %}{% url 'lists_view' list.name %}{% endif %}">{{ list.name }}</a>
                                     {% if not list.default_list %}
-                                        <button type="button" class="remove-list btn btn-secondary">✕</button>
+                                        <form method="POST" action="{% url 'remove_list' %}">
+                                            <button type="button" class="remove-list btn btn-secondary"  data-bs-toggle="modal" data-bs-target="#removeList" data-list-id="{{ list.id }}" data-list-name="{{ list.name }}">✕</button>
+                                        </form>
                                     {% endif %}
                                 </div>
                             </li>
@@ -38,15 +40,15 @@
                         <thead class="thead-light">
                             <tr>
                                 <th scope="col"></th>
-                                <th scope="col">Naziv</th>
-                                <th scope="col">Autor</th>
-                                <th scope="col">Moja ocena</th>
-                                <th scope="col">Datum dodavanja</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Author</th>
+                                <th scope="col">My rating</th>
+                                <th scope="col">Date added</th>
                             </tr>
                         </thead>
                         <tbody class="align-middle">
                             {% if not in_list_elements %}
-                                <td colspan="5" class="text-center"><h3>Trenutno nemate unetih knjiga!</h3></td>
+                                <td colspan="5" class="text-center"><h3>This list is empty!</h3></td>
                             {% else %}
                                 {% for in_list in in_list_elements %}
                                     <tr>
@@ -91,11 +93,49 @@
         </div>
     </div>
 
+    <div class="modal fade" id="removeList" tabindex="-1" role="dialog" aria-labelledby="#removeListCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="removeListCenterTitle">Are you sure? Deleting list:<br><strong id="listName"></strong></h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="width: 30px; height: 30px; border-radius: 100px;">
+                        <span aria-hidden="true">✕</span>
+                    </button>
+                </div>
+                <div class="modal-footer justify-content-md-center">
+                    <form method="POST" action="{% url 'remove_list' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="list_id" id="list_id">
+                        <input type="hidden" name="current_list_id" value="{{ current_list.id }}">
+
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                        <button type="submit" class="btn btn-primary">Yes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          const modal = document.getElementById('removeList');
+          const bookTitleElement = document.getElementById('listName');
+
+          modal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+
+            document.getElementById("list_id").value = button.getAttribute('data-list-id');
+
+            bookTitleElement.textContent = button.getAttribute('data-list-name');
+          });
+        });
+    </script>
+
     <div class="modal fade" id="removeBook" tabindex="-1" role="dialog" aria-labelledby="#removeBookCenterTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="removeBookCenterTitle">Da li ste sigurni? Brišete:<br><strong id="bookTitle"></strong></h5>
+                    <h5 class="modal-title" id="removeBookCenterTitle">Are you sure? Removing:<br><strong id="bookTitle"></strong></h5>
                     <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="width: 30px; height: 30px; border-radius: 100px;">
                         <span aria-hidden="true">✕</span>
                     </button>
@@ -106,8 +146,8 @@
                         <input type="hidden" name="list_id" value="{{ current_list.id }}">
                         <input type="hidden" name="book_id" id="book_id">
 
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ne</button>
-                        <button type="submit" class="btn btn-primary">Da</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                        <button type="submit" class="btn btn-primary">Yes</button>
                     </form>
                 </div>
             </div>
@@ -120,7 +160,7 @@
           const bookTitleElement = document.getElementById('bookTitle');
 
           modal.addEventListener('show.bs.modal', function (event) {
-            const button = event.relatedTarget; // Button that triggered the modal
+            const button = event.relatedTarget;
 
             document.getElementById("book_id").value = button.getAttribute('data-book-id');
 
@@ -133,7 +173,7 @@
         <div class="modal-dialog modal-dialog-centered modal-sm" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="addListCenterTitle">Dodaj Listu</h5>
+                    <h5 class="modal-title" id="addListCenterTitle">Add List</h5>
                     <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" style="width: 30px; height: 30px; border-radius: 100px;">
                         <span aria-hidden="true">✕</span>
                     </button>
@@ -142,14 +182,14 @@
                     {% csrf_token %}
                     <div class="modal-body">
                         <div>
-                            <label for="list_name">Naziv Liste:
+                            <label for="list_name">List Name:
                                 <input type="text" name="list_name" style="width: 100%;">
                             </label>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Otkaži</button>
-                        <button type="submit" class="btn btn-primary">Potvrdi</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Confirm</button>
                     </div>
                 </form>
             </div>

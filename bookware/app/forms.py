@@ -23,4 +23,4 @@ class ForgottenPasswordForm(forms.Form):
 
 class VerificationCodeForm(forms.Form):
     code = forms.IntegerField(label = 'Code', required=  True,
-                             widget=forms.NumberInput(attrs={'class': 'form-control', 'placeholder': 'Unesite dobijeni kod'}))
+                             widget=forms.NumberInput(attrs={'class': 'form-control', 'placeholder': 'Enter your code'}))

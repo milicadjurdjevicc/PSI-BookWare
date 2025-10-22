@@ -3,7 +3,7 @@ import textwrap
 import requests
 from bs4 import BeautifulSoup
 
-from app.models import Book
+from app.models import Book, InList, Review
 
 api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
 
@@ -13,7 +13,7 @@ def get_book_by_id(book_id):
     data = response.json()
     volume_info = data.get("volumeInfo", {})
 
-    raw_description = volume_info.get("description", "Nema opisa.")
+    raw_description = volume_info.get("description", "No description.")
     soup = BeautifulSoup(raw_description, "html.parser")
     clean_description = soup.get_text()
 
@@ -28,3 +28,7 @@ def get_book_rating(title, first_author):
         return book.first().average_rating
 
     return -1
+
+def delete_book_if_not_in_use(book_id):
+    if not InList.objects.filter(book_id=book_id).exists() and not Review.objects.filter(book_id=book_id).exists():
+        Book.objects.filter(id=book_id).delete()

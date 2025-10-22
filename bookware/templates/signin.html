@@ -14,7 +14,7 @@
 
                     {% for field in form %}
                         <label for="{{ field.id_for_label }}" class="form-label">
-                            {{ translation.label|get_item:field.name }}
+                            {{ form_labels.label|get_item:field.name }}
                         </label>
 
                         <input
@@ -26,13 +26,13 @@
                            class="form-control"
                            id="{{ field.id_for_label }}"
                            name="{{ field.html_name }}"
-                           placeholder="{{ translation.placeholder|get_item:field.name }}"
+                           placeholder="{{ form_labels.placeholder|get_item:field.name }}"
                            required>
                     {% endfor %}
 
                     <div>
                         <a href="{% url 'forgotten_password' %}">
-                            Zaboravili ste lozinku?
+                            Forgotten password?
                         </a>
                     </div>
 
@@ -40,9 +40,10 @@
                         <div class="error">Podaci koje ste uneli nisu validni!</div>
                     {% endif %}
 
-                    <button type="submit" class="btn" id="sign-in-button">Prijavite se!</button>
                     <br>
-                    Nemate nalog? <a href="{% url 'register' %}">Registrujte se!</a>
+                    <button type="submit" class="btn" id="sign-in-button">Sign in</button>
+                    <br>
+                    Don't have an account? <a href="{% url 'register' %}">Register now!</a>
                 </form>
             </div>
         </div>

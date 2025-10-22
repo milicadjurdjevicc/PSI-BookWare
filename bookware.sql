@@ -31,7 +31,7 @@ CREATE TABLE `app_book` (
   `image` varchar(400) DEFAULT NULL,
   `average_rating` double NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -40,7 +40,7 @@ CREATE TABLE `app_book` (
 
 LOCK TABLES `app_book` WRITE;
 /*!40000 ALTER TABLE `app_book` DISABLE KEYS */;
-INSERT INTO `app_book` VALUES (1,'sC5mAAAAMAAJ','The Wind-up Bird Chronicle','Haruki Murakami','Japan\'s most highly regarded novelist now vaults into the first ranks of international fiction writers with this heroically imaginative novel, which is at once a detective story, an account of a disintegrating marriage, and an excavation of the buried secrets of World War II. In a Tokyo suburb a young man named Toru Okada searches for his wife\'s missing cat. Soon he finds himself looking for his wife as well in a netherworld that lies beneath the placid surface of Tokyo. As these searches...','http://books.google.com/books/content?id=sC5mAAAAMAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72HhyU84HDVtguW3eD5EIQedeDQfuDzUAfxg1vdoKC3oXpxVBaZWL_BPwaSHAro3ZjtCD0yO7T8XNCH3uO3k4MI8CXeWLw5LZri3kZUoBddJl4bb0EP4VytoxaEK9ILfmTf1sf9&source=gbs_api',0),(3,'g_B4dBvcC3MC','1Q84','Haruki Murakami','The year is 1984. Aomame sits in a taxi on the expressway in Tokyo. Her work is not the kind which can be discussed in public but she is in a hurry to carry out an assignment and, with the traffic at a stand-still, the driver proposes a solution. She agrees, but as a result of her actions starts to feel increasingly detached from the real world. She has been on a top-secret mission, and her next job will lead her to encounter the apparently superhuman founder of a religious cult. Meanwhile,...','http://books.google.com/books/content?id=g_B4dBvcC3MC&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE70dBJfmiCzB40SPOLbwzLB5O57UzfU9PNZ_PJOUmDrond9CRHOpQkRgupGCqJWVaH4yWjn_6vJ9RUuEg2MO-r_ksER6tMzftH8dxUmbDV9wxkYYNPCiMbSfM1x_J56RBoqtdGe4&source=gbs_api',0),(4,'fH3bz1NdTQEC','Villette','Charlotte Brontë','Charlotte Brontë’s contemporary George Eliot wrote of Villette, “There is something almost preternatural in its power.” The deceptive stillness and security of a girls’ school provide the setting for this 1853 novel, Brontë’s last. Modelled on Brontë’s own experiences as a student and teacher in Brussels, Villette is the sombre but engrossing story of Lucy Snowe, an unmarried Englishwoman making her way in a culture deeply foreign to her. The heroine’s relationships with the fiery professor...','http://books.google.com/books/content?id=fH3bz1NdTQEC&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE70EUUbD4rtdW6wcIwMcUZMcQ09DRnM_U0P9FA7VSHXUv8uI8n-G0aLgtT-enXAr2DNKSgVtkZ42LAXsBVm0JHRshDrcBen4DfOUUl1Trry4aRS5CyLUSaUBV2yrsLPgTqPvWFoj&source=gbs_api',0),(8,'wq__EAAAQBAJ','Wuthering Heights',' Emily Bronte','At the centre of this novel is the passionate love between Catherine Earnshaw and Heathcliff - recounted with such emotional intensity that a plain tale of the Yorkshire moors acquires the depth and simplicity of ancient tragedy.This best-selling Norton Critical Edition is based on the 1847 first edition of the novel. For the Fourth Edition, the editor has collated the 1847 text with several modern editions and has corrected a number of variants, including accidentals. The text is accompanied...','http://books.google.com/books/publisher/content?id=wq__EAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE713djg_sg6fGdwM_tKMWo1mhasjBOlzU6VO7JhRZOJi0ojXvo0SHc6Qu57fw4c6NUAWzuIMq2-Kbe18opFUyQXstbozxAIIobZjBW1x1xtzGjSlDJ33UXi7e6qcenWEaE7rO_YU&source=gbs_api',0),(9,'73j1EAAAQBAJ','1984','George Orwell','\"1984\" by George Orwell is a dystopian masterpiece that paints a chilling vision of a totalitarian future. Set in a world where Big Brother watches your every move, the novel follows Winston Smith, a low-ranking member of the ruling Party who begins to question the oppressive regime.Orwell\'s portrayal of a surveillance state, thought control, and the erasure of truth is eerily relevant in today\'s digital age. The novel introduces the concept of \"Newspeak,\" a language designed to eliminate...','http://books.google.com/books/publisher/content?id=73j1EAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE70koOSHTmiKqFRK-3NGeBJoggXnzMB6EfU3hNFsj21fh2itlvmTAFHUcl-GcgETKQ5mF38RdnesPjprurNslrvYeBIOTtfH72L9N2oxIGQGLRX3Uadm6A453VoBWP4Zrn2t26ir&source=gbs_api',0);
+INSERT INTO `app_book` VALUES (1,'sC5mAAAAMAAJ','The Wind-up Bird Chronicle','Haruki Murakami','Japan\'s most highly regarded novelist now vaults into the first ranks of international fiction writers with this heroically imaginative novel, which is at once a detective story, an account of a disintegrating marriage, and an excavation of the buried secrets of World War II. In a Tokyo suburb a young man named Toru Okada searches for his wife\'s missing cat. Soon he finds himself looking for his wife as well in a netherworld that lies beneath the placid surface of Tokyo. As these searches...','http://books.google.com/books/content?id=sC5mAAAAMAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72HhyU84HDVtguW3eD5EIQedeDQfuDzUAfxg1vdoKC3oXpxVBaZWL_BPwaSHAro3ZjtCD0yO7T8XNCH3uO3k4MI8CXeWLw5LZri3kZUoBddJl4bb0EP4VytoxaEK9ILfmTf1sf9&source=gbs_api',0),(4,'fH3bz1NdTQEC','Villette','Charlotte Brontë','Charlotte Brontë’s contemporary George Eliot wrote of Villette, “There is something almost preternatural in its power.” The deceptive stillness and security of a girls’ school provide the setting for this 1853 novel, Brontë’s last. Modelled on Brontë’s own experiences as a student and teacher in Brussels, Villette is the sombre but engrossing story of Lucy Snowe, an unmarried Englishwoman making her way in a culture deeply foreign to her. The heroine’s relationships with the fiery professor...','http://books.google.com/books/content?id=fH3bz1NdTQEC&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE70EUUbD4rtdW6wcIwMcUZMcQ09DRnM_U0P9FA7VSHXUv8uI8n-G0aLgtT-enXAr2DNKSgVtkZ42LAXsBVm0JHRshDrcBen4DfOUUl1Trry4aRS5CyLUSaUBV2yrsLPgTqPvWFoj&source=gbs_api',0),(8,'wq__EAAAQBAJ','Wuthering Heights',' Emily Bronte','At the centre of this novel is the passionate love between Catherine Earnshaw and Heathcliff - recounted with such emotional intensity that a plain tale of the Yorkshire moors acquires the depth and simplicity of ancient tragedy.This best-selling Norton Critical Edition is based on the 1847 first edition of the novel. For the Fourth Edition, the editor has collated the 1847 text with several modern editions and has corrected a number of variants, including accidentals. The text is accompanied...','http://books.google.com/books/publisher/content?id=wq__EAAAQBAJ&printsec=frontcover&img=1&zoom=1&edge=curl&imgtk=AFLRE713djg_sg6fGdwM_tKMWo1mhasjBOlzU6VO7JhRZOJi0ojXvo0SHc6Qu57fw4c6NUAWzuIMq2-Kbe18opFUyQXstbozxAIIobZjBW1x1xtzGjSlDJ33UXi7e6qcenWEaE7rO_YU&source=gbs_api',0),(10,'g_B4dBvcC3MC','1Q84','Haruki Murakami','The year is 1984. Aomame sits in a taxi on the expressway in Tokyo. Her work is not the kind which can be discussed in public but she is in a hurry to carry out an assignment and, with the traffic at a stand-still, the driver proposes a solution. She agrees, but as a result of her actions starts to feel increasingly detached from the real world. She has been on a top-secret mission, and her next job will lead her to encounter the apparently superhuman founder of a religious cult. Meanwhile,...','http://books.google.com/books/content?id=g_B4dBvcC3MC&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72Iwzimp8IHi2qmgNZyxP1pXA1qPh6i4tuS7GuuB4YhNLjWzywbY5R8Fir15Yd95P-Anfoz0m5ytmt9phAWDtkmQMWWO0KUF0TdimlhODiS5lglIsi9Hp9mlnjXpGh7DwYMzg73&source=gbs_api',0),(13,'qbY7PgAACAAJ','The Plague','Albert Camus','Cut off from the rest of the world, living in fear, they each respond in their own way to the grim challenge of the deadly bacillus. Among them is Dr.Rieux, a humanitarian and healer, and it is through his eyes that we witness the devastating course of the epidemic. Written in 1947, just after the Nazi occupation of France, Camu\'s magnificent novel is also a story of courage and determination against the arbitrariness and seeming absurdity of human existence.','http://books.google.com/books/content?id=qbY7PgAACAAJ&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE72dx6mCNqiL19egAFoGx6RLVy2mMEUM7TYKXisu-xBaB3UQBl0oSqXmaHFxGVxImQ4Nes6mLzSIUm9NJh7H8oK2yC8w_GliX7BVFxSkh5JEHiTGa7PxmSndEmr5kdFIuN2X789Z&source=gbs_api',0);
 /*!40000 ALTER TABLE `app_book` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -117,7 +117,7 @@ CREATE TABLE `app_inlist` (
 
 LOCK TABLES `app_inlist` WRITE;
 /*!40000 ALTER TABLE `app_inlist` DISABLE KEYS */;
-INSERT INTO `app_inlist` VALUES (1,1,'2025-10-22'),(3,2,'2025-10-22'),(4,3,'2025-10-22'),(8,1,'2025-10-22'),(9,4,'2025-10-22');
+INSERT INTO `app_inlist` VALUES (1,5,'2025-10-22'),(4,7,'2025-10-22'),(8,5,'2025-10-22'),(10,6,'2025-10-22'),(13,11,'2025-10-22');
 /*!40000 ALTER TABLE `app_inlist` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -162,7 +162,7 @@ CREATE TABLE `app_list` (
   PRIMARY KEY (`id`),
   KEY `app_list_user_id_b17a74ca_fk_app_user_id` (`user_id`),
   CONSTRAINT `app_list_user_id_b17a74ca_fk_app_user_id` FOREIGN KEY (`user_id`) REFERENCES `app_user` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -171,7 +171,7 @@ CREATE TABLE `app_list` (
 
 LOCK TABLES `app_list` WRITE;
 /*!40000 ALTER TABLE `app_list` DISABLE KEYS */;
-INSERT INTO `app_list` VALUES (1,'Pročitao sam',4,1),(2,'Čitam',4,1),(3,'Želim da čitam',4,1),(4,'Omiljene knjige',4,0);
+INSERT INTO `app_list` VALUES (5,'Read',5,1),(6,'Reading',5,1),(7,'Want to read',5,1),(11,'Favourite books',5,0);
 /*!40000 ALTER TABLE `app_list` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -258,7 +258,7 @@ CREATE TABLE `app_user` (
   `icon` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -267,7 +267,7 @@ CREATE TABLE `app_user` (
 
 LOCK TABLES `app_user` WRITE;
 /*!40000 ALTER TABLE `app_user` DISABLE KEYS */;
-INSERT INTO `app_user` VALUES (1,'pbkdf2_sha256$1000000$6BeGTsbpeCkFnHb7kva3W1$9ihKNDXHVpq2i69w68uZYGwTkh7otfSob1j+zvqcz28=','2025-10-22 14:00:06.516543',1,'admin','','','admin@yahoo.com',1,1,'2025-10-06 11:26:28.284838','admin',2,0,NULL),(4,'pbkdf2_sha256$1000000$hmNYaQQxeevEJkSBvSd0Je$TN8zwdEtbPqM2qwaulocZ8WQA7r4QM1VdMIYGOnVeXU=','2025-10-22 14:01:09.375394',0,'stevan','','','steva@gmail.com',0,1,'2025-10-21 19:42:28.540334','Steki',2,0,'profile_icons/testimage_et7NZJS.png');
+INSERT INTO `app_user` VALUES (1,'pbkdf2_sha256$1000000$6BeGTsbpeCkFnHb7kva3W1$9ihKNDXHVpq2i69w68uZYGwTkh7otfSob1j+zvqcz28=','2025-10-22 17:30:09.256652',1,'admin','','','admin@yahoo.com',1,1,'2025-10-06 11:26:28.284838','admin',2,0,NULL),(5,'pbkdf2_sha256$1000000$IU2ZHTxqb4VxtVuoJQa49O$0tswyR6mbIFcWt1E/tKdGn28K4mONvycY6WvLLXVPTA=','2025-10-22 17:36:12.523865',0,'stevan','','','steva@gmail.com',0,1,'2025-10-22 17:20:17.612152','Steki',2,0,'profile_icons/testimage_et7NZJS_3JFlokL.png');
 /*!40000 ALTER TABLE `app_user` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -455,7 +455,7 @@ CREATE TABLE `django_admin_log` (
   CONSTRAINT `django_admin_log_content_type_id_c4bce8eb_fk_django_co` FOREIGN KEY (`content_type_id`) REFERENCES `django_content_type` (`id`),
   CONSTRAINT `django_admin_log_user_id_c564eba6_fk_app_user_id` FOREIGN KEY (`user_id`) REFERENCES `app_user` (`id`),
   CONSTRAINT `django_admin_log_chk_1` CHECK ((`action_flag` >= 0))
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -464,7 +464,7 @@ CREATE TABLE `django_admin_log` (
 
 LOCK TABLES `django_admin_log` WRITE;
 /*!40000 ALTER TABLE `django_admin_log` DISABLE KEYS */;
-INSERT INTO `django_admin_log` VALUES (1,'2025-10-14 13:31:20.006324','1','admin',2,'[{\"changed\": {\"fields\": [\"Type\", \"Nickname\"]}}]',8,1),(2,'2025-10-14 13:32:01.794055','1','admin',2,'[{\"changed\": {\"fields\": [\"Email address\"]}}]',8,1),(3,'2025-10-14 14:37:42.100634','2','stevan',2,'[{\"changed\": {\"fields\": [\"Icon\"]}}]',8,1),(4,'2025-10-14 14:43:36.797776','2','stevan',2,'[{\"changed\": {\"fields\": [\"Icon\"]}}]',8,1),(5,'2025-10-14 14:50:23.910576','2','stevan',2,'[{\"changed\": {\"fields\": [\"Nickname\"]}}]',8,1),(6,'2025-10-15 17:57:26.623812','3','brisime',3,'',8,1),(7,'2025-10-21 19:42:06.243906','2','stevan',3,'',8,1),(8,'2025-10-22 14:00:51.339620','4','stevan',2,'[{\"changed\": {\"fields\": [\"Type\", \"Icon\"]}}]',8,1);
+INSERT INTO `django_admin_log` VALUES (1,'2025-10-14 13:31:20.006324','1','admin',2,'[{\"changed\": {\"fields\": [\"Type\", \"Nickname\"]}}]',8,1),(2,'2025-10-14 13:32:01.794055','1','admin',2,'[{\"changed\": {\"fields\": [\"Email address\"]}}]',8,1),(3,'2025-10-14 14:37:42.100634','2','stevan',2,'[{\"changed\": {\"fields\": [\"Icon\"]}}]',8,1),(4,'2025-10-14 14:43:36.797776','2','stevan',2,'[{\"changed\": {\"fields\": [\"Icon\"]}}]',8,1),(5,'2025-10-14 14:50:23.910576','2','stevan',2,'[{\"changed\": {\"fields\": [\"Nickname\"]}}]',8,1),(6,'2025-10-15 17:57:26.623812','3','brisime',3,'',8,1),(7,'2025-10-21 19:42:06.243906','2','stevan',3,'',8,1),(8,'2025-10-22 14:00:51.339620','4','stevan',2,'[{\"changed\": {\"fields\": [\"Type\", \"Icon\"]}}]',8,1),(9,'2025-10-22 17:03:47.638805','4','stevan',3,'',8,1),(10,'2025-10-22 17:30:43.896128','5','stevan',2,'[{\"changed\": {\"fields\": [\"Type\", \"Icon\"]}}]',8,1);
 /*!40000 ALTER TABLE `django_admin_log` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -542,7 +542,7 @@ CREATE TABLE `django_session` (
 
 LOCK TABLES `django_session` WRITE;
 /*!40000 ALTER TABLE `django_session` DISABLE KEYS */;
-INSERT INTO `django_session` VALUES ('u89jgyjsrn29ymarkr8c58jctt24f1ew','.eJxVjDsOwjAQBe_iGllr4y8lfc5g7fqDA8iW4qRC3B0ipYD2zcx7sYDbWsM28hLmxC5MsdPvRhgfue0g3bHdOo-9rctMfFf4QQefesrP6-H-HVQc9VtrpyCSJiUBkyWLkHK22ZUioqGz1I6sE0J4UkK4CCAlJOMLKu-KNJq9P-WYN2s:1vBZOn:e4H21zhfqaT2WbE2N-CwIkMljstBeoDlIr8-fF16M0g','2025-11-05 14:01:09.381523');
+INSERT INTO `django_session` VALUES ('r3z4nprbwgdmjk0u0is7721dy7h76yws','.eJxVjEEOwiAQRe_C2hCEMqBL956BzDCDVA1NSrsy3l2bdKHb_977L5VwXWpau8xpZHVWXh1-N8L8kLYBvmO7TTpPbZlH0puid9r1dWJ5Xnb376Bir9-aouPA1ngBjpEHQlOYijcCyGApn8AYtoUCOAJEweyzAySOEIajU-8PDhM45w:1vBcku:KLv7-UoQ5QMfEuThpqwRuRMVGHW5vpug67SzBLVEBr8','2025-11-05 17:36:12.532264');
 /*!40000 ALTER TABLE `django_session` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -555,4 +555,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-10-22 16:13:22
+-- Dump completed on 2025-10-22 20:11:12
