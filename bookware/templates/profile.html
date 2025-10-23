@@ -34,7 +34,7 @@
                     <div class="col-xxl-5 col-xl-12 col-sm-12 col-12 text-center" style="margin: 30px 0px 40px 0px;">
                         <h3>Level: {% user_level request.user %}</h3>
                         <div class="progress" id="level-progress">
-                            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:{% user_percentage_progress request.user %}%;">
+                            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:{% user_percentage_progress request.user %}%; background-color: #8C3F32">
                                 {% user_percentage_progress request.user %}%
                             </div>
                         </div>
@@ -150,7 +150,7 @@
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button id = "edit-button" type="button" class="btn btn-primary">Confirm</button>
+                        <button id = "edit-button" type="button" class="btn">Confirm</button>
                     </div>
                 </form>
             </div>
@@ -186,7 +186,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button id = "password-button" type="button" class="btn btn-primary">Confirm</button>
+                    <button id = "password-button" type="button" class="btn">Confirm</button>
                 </div>
             </form>
             </div>
@@ -210,7 +210,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-primary" id = "vip-button">Send</button>
+                    <button type="button" class="btn" id = "vip-button">Send</button>
                 </div>
             </div>
         </div>

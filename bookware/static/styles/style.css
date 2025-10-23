@@ -258,7 +258,7 @@ table{
     padding: 12px;
     border-top: none;
     border-bottom: none;
-    background-color: #eef5ff;
+    background-color: #EBDADE;
 }
 
 .table td:first-child {
@@ -276,7 +276,7 @@ table{
 }
 
 .table-responsive {
-    background-color: #e9f1ff;
+    background-color: #EBDABE;
     padding: 4px 20px;
     border-bottom-left-radius: 12px;
     border-bottom-right-radius: 12px;
@@ -287,7 +287,7 @@ table{
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background-color: teal;
+    background-color: #3d0303;
 }
 
 .book-img{
@@ -376,6 +376,26 @@ form td:nth-child(n+2) input{
     padding:10px
 }
 
-.lists{
-    overflow-x: hidden;
+.nav-tabs .list-nav-link.active{
+    background-color: #8C3F32!important;
+}
+
+.nav-tabs .list-nav-link.active a{
+    color: beige !important;
+}
+
+.list-nav-link a{
+    color: #3d0303 !important;
+}
+
+.list-nav-link:hover{
+    background-color: #8C3F32 !important;
+}
+
+.nav-tabs, .showing-list{
+    background-color: #EBDABE !important;
+}
+
+.book-listed{
+    background-color: #3d0303 !important;
 }
