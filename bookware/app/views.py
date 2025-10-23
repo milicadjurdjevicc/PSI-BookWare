@@ -91,7 +91,8 @@ def profile(request):
     Pogled za pregled profila korisnika. Može pregledati i izmeniti svoje podatke, kao i otvoriti pregled svojih listi.
     """
     if request.user.is_authenticated:
-        return render(request, 'profile.html')
+        already_sent = VipRequest.objects.filter(user_id=request.user.id)
+        return render(request, 'profile.html', {"already_sent": already_sent})
     return redirect('signin')
 
 def index(request):

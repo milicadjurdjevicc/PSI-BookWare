@@ -3,7 +3,7 @@ body{
     scrollbar-width: none;
     max-width: 100%;
     /*color: #EBDABE;*/
-    font-family: "Gill Sans MT", sans-serif;
+    font-family: "Lexend", sans-serif;
 }
 
 html{
@@ -374,4 +374,8 @@ form td:nth-child(n+2) input{
     min-width:80%;
     margin:20px;
     padding:10px
+}
+
+.lists{
+    overflow-x: hidden;
 }
