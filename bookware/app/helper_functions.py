@@ -4,6 +4,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from app.models import Book, InList, Review
+from django.db.models import Avg
 
 api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
 
@@ -25,11 +26,21 @@ def get_book_by_id(book_id):
 
 def get_book_rating(title, first_author):
     book = Book.objects.filter(title=title).filter(author__contains=first_author)
-
     if book.exists():
         return book.first().average_rating
-
     return -1
+
+
+def get_book_reviews(title, first_author):
+    books = Book.objects.filter(title=title, author__contains=first_author)
+    reviews = Review.objects.filter(book__in=books).select_related("user").order_by("-id")
+    return reviews
+
+def set_book_rating(title, author, average_rating):
+    books = Book.objects.filter(title=title).filter(author__contains=author)
+    for book in books:
+        book.average_rating = average_rating
+        book.save()
 
 def delete_book_if_not_in_use(book_id):
     if not InList.objects.filter(book_id=book_id).exists() and not Review.objects.filter(book_id=book_id).exists():
