@@ -29,10 +29,6 @@ from app.models import User, VipRequest, List, InList
 
 admin = False
 
-#def index(request):
-    #return render(request, 'index.html')
-
-
 def signin(request):
     if request.user.is_authenticated:
         return redirect('index')
@@ -81,31 +77,63 @@ def profile(request):
         return render(request, 'profile.html')
     return redirect('signin')
 
-
 def index(request):
     global admin
     if admin or (request.user.is_authenticated and request.user.type == 3):
         admin = True
         return redirect("admin_request")
-    api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"  #stavila sam moj API
-    query = request.GET.get("q", "subject:romance")  # default prikaz knjiga kada nema pretrage
-    url = f"https://www.googleapis.com/books/v1/volumes?q={query}&maxResults=12&key={api_key}"
 
-    response = requests.get(url)
-    data = response.json()
+    api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
 
-    books = []
-    for item in data.get("items", []):
-        volume_info = item.get("volumeInfo", {})
-        books.append({
-            "id": item.get("id"),
-            "title": volume_info.get("title", "N/A"),
-            "author": ", ".join(volume_info.get("authors", ["Nepoznat"])),
-            "description": volume_info.get("description", "")[:200] + "...",
-            "image": volume_info.get("imageLinks", {}).get("thumbnail", ""),
-        })
+    query = request.GET.get("q")
 
-    return render(request, "index.html", {"books": books, "query": query})
+    # ako korisnik nije pretrazio – prikazi 5 zanrova
+    if not query:
+        genres = ["romance", "classics", "horror", "science", "fantasy"]
+        genre_books = {}
+
+        for genre in genres:
+            url = f"https://www.googleapis.com/books/v1/volumes?q=subject:{genre}&maxResults=12&key={api_key}"
+            response = requests.get(url)
+            data = response.json()
+
+            books = []
+            for item in data.get("items", []):
+                volume_info = item.get("volumeInfo", {})
+                books.append({
+                    "id": item.get("id"),
+                    "title": volume_info.get("title", "N/A"),
+                    "author": ", ".join(volume_info.get("authors", ["Nepoznat"])[:2]),
+                    "description": volume_info.get("description", "")[:200] + "...",
+                    "image": volume_info.get("imageLinks", {}).get("thumbnail", ""),
+                })
+            genre_books[genre] = books
+
+        return render(request, "index.html", {"genre_books": genre_books, "query": ""})
+
+    # ako korisnik jeste pretrazivao – ponasaj se kao ranije
+    else:
+        url = f"https://www.googleapis.com/books/v1/volumes?q={query}&maxResults=12&key={api_key}"
+        response = requests.get(url)
+        data = response.json()
+
+        books = []
+        for item in data.get("items", []):
+            volume_info = item.get("volumeInfo", {})
+            image = volume_info.get("imageLinks", {}).get("thumbnail", "")
+
+            if not image:
+                continue
+
+            books.append({
+                "id": item.get("id"),
+                "title": volume_info.get("title", "N/A"),
+                #uzimamo dva autora zbog preglednosti
+                "author": ", ".join(volume_info.get("authors", ["Nepoznat"])[:2]),
+                "description": volume_info.get("description", "")[:200] + "...",
+                "image": volume_info.get("imageLinks", {}).get("thumbnail", ""),
+            })
+        return render(request, "index.html", {"books": books, "query": query})
 
 
 def admin_report(request):
@@ -488,10 +516,10 @@ def like_review(request, review_id):
     except Review.DoesNotExist:
         return JsonResponse({"error": "Review not found."}, status=404)
 
-        # Proveri da li je korisnik već lajkovao
+    # Proveri da li je korisnik već lajkovao
     existing_like = Like.objects.filter(review=review, user=request.user).first()
     if existing_like:
-        # Ako već postoji lajk — ukloni ga (toggle)
+        # Ako već postoji lajk — ukloni ga
         existing_like.delete()
         review.num_of_likes -= 1
         review.save()

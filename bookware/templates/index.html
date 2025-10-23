@@ -21,19 +21,40 @@
 {% endblock %}
 
 {% block content %}
-    <div class="container-fluid">
+<div class="container-fluid">
+
+    {% if genre_books %}
+        {% for genre, books in genre_books.items %}
+            <h2 class="genre-title"><em>{{ genre|capfirst }}</em></h2>
+            <div class="books-row">
+                {% for book in books %}
+                    <a href="{% url 'book_details' book.id %}" style="text-decoration:none; color:black;">
+                        <div class="book">
+                            {% if book.image %}
+                                <img src="{{ book.image }}" alt="{{ book.title }}">
+                            {% endif %}
+                            <h3 class="book_title">{{ book.title }}</h3>
+                            <p class="author"><strong>Autor:</strong> {{ book.author }}</p>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    {% else %}
         <div class="books-row">
             {% for book in books %}
                 <a href="{% url 'book_details' book.id %}" style="text-decoration:none; color:black;">
                     <div class="book">
-                    {% if book.image %}
-                    <img src="{{ book.image }}" alt="{{ book.title }}">
-                    {% endif %}
-                    <h2 class="book_title">{{ book.title }}</h2>
-                    <p class="author"><strong>Autor:</strong> {{ book.author }}</p>
+                        {% if book.image %}
+                            <img src="{{ book.image }}" alt="{{ book.title }}">
+                        {% endif %}
+                        <h3 class="book_title">{{ book.title }}</h3>
+                        <p class="author"><strong>Autor:</strong> {{ book.author }}</p>
                     </div>
                 </a>
             {% endfor %}
         </div>
-    </div>
+    {% endif %}
+
+</div>
 {% endblock %}
