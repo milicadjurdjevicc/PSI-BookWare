@@ -1,3 +1,6 @@
+# Stevan Vugdelija  -   0096/22
+# Teodora Lazarević -   0136/22
+
 from math import floor
 
 from django import template
@@ -9,18 +12,38 @@ register = template.Library()
 
 @register.filter
 def get_item(dict, key):
+    """
+    **Opis:**
+
+    Vraća vrednost iz rečnika.
+    """
     return dict.get(key, "err")
 
 @register.filter
 def sub(val1, val2):
+    """
+    **Opis:**
+
+    Oduzima dve vrednosti, date kao string parametri, i vraća rezultat.
+    """
     return int(val1) - int(val2)
 
 @register.simple_tag
 def in_range(end):
+    """
+    **Opis:**
+
+    Vraća ``Iterable`` za vrednost parametra.
+    """
     return range(end)
 
 @register.simple_tag
 def get_review_rating(user, book):
+    """
+    **Opis:**
+
+    Dohvata ocenu knjige od strane korisnika, ako je ocenio bilo koje izdanje te knjige.
+    """
     review = get_book_reviews(book.title, book.author.split(", ")[0]).filter(user=user)
     if review.exists():
         return review.get().rating
@@ -28,12 +51,27 @@ def get_review_rating(user, book):
 
 @register.simple_tag
 def is_regular_user(user):
+    """
+    **Opis:**
+
+    Provera da li je tip korisnika regularan i vraća rezultat.
+    """
     return user.type == User.UserType.REGULAR
 
 @register.simple_tag
 def user_level(user):
+    """
+    **Opis:**
+
+    Vraća nivo korisnika, izračunat koristeći broj pročitanih knjiga.
+    """
     return floor(user.read_books / 3)
 
 @register.simple_tag
 def user_percentage_progress(user):
+    """
+    **Opis:**
+
+    Vraća napredak ka sledećem nivou, izražen u procentima.
+    """
     return round((user.read_books % 3) * 100 / 3)

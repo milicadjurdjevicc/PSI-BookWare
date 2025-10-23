@@ -1,3 +1,7 @@
+# Milica Đurđević   -   0049/22
+# Stevan Vugdelija  -   0096/22
+# Teodora Lazarević -   0136/22
+
 from django.contrib.auth.forms import UserCreationForm
 from django import forms
 
@@ -5,6 +9,11 @@ from app.models import User, Review
 
 
 class UserCreationForm(UserCreationForm):
+    """
+    **Opis:**
+
+    Forma koja se koristi za registraciju korisnika.
+    """
 
     class Meta(UserCreationForm.Meta):
         model = User
@@ -12,6 +21,11 @@ class UserCreationForm(UserCreationForm):
 
 
 class ForgottenPasswordForm(forms.Form):
+    """
+    **Opis:**
+
+    Forma koja se koristi za povratak zaboravljene lozinke korisnika.
+    """
     username = forms.CharField(label='Username', max_length='100', required=True,
                                widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Enter your username'}))
     private_information = forms.CharField(label='Private information', max_length='100', required=True,
@@ -19,6 +33,12 @@ class ForgottenPasswordForm(forms.Form):
 
 
 class ReviewForm(forms.ModelForm):
+    """
+    **Opis:**
+
+    Forma koja se koristi za ocenjivanje knjige.
+    """
+
     class Meta:
         model = Review
         fields=['rating', 'comment']

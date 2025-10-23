@@ -1,28 +1,25 @@
+# Milica Đurđević   -   0049/22
+# Stevan Vugdelija  -   0096/22
+# Teodora Lazarević -   0136/22
+
 import random
-import textwrap
 import django.contrib.auth
 from django.contrib.auth import login, authenticate
-from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
-from django.http import HttpResponse, JsonResponse
+from django.http import JsonResponse
 from django.shortcuts import render, redirect
-from django.contrib import messages
 import requests
-from django.utils.encoding import iri_to_uri
 from django.db.models import Avg
 from django.views.decorators.csrf import csrf_exempt
 
 from app import form_labels, default_lists, read_books_list
 from app.forms import UserCreationForm, ForgottenPasswordForm
-from bs4 import BeautifulSoup
 
-from app.helper_functions import get_book_by_id, get_book_rating, delete_book_if_not_in_use, set_book_rating, \
+from app.helper_functions import get_book_by_id, get_book_rating, delete_book_if_not_in_use, \
     get_book_reviews
-from app.models import List, InList, Book, User, Review, ReviewReport, Like
-from urllib.parse import quote
-from app.models import User, VipRequest, List, InList
+from app.models import Book, Review, ReviewReport, Like, User, VipRequest, List, InList
 
 
 # Create your views here.
@@ -30,6 +27,11 @@ from app.models import User, VipRequest, List, InList
 admin = False
 
 def signin(request):
+    """
+    **Opis:**
+
+    Pogled za prijavu korisnika. Ako je korisnik već prijavljen ili se uspešno prijavio, preusmerava ga na početnu stranicu. Pored toga, korisnik može odabrati opciju za zaboravljenu lozinku ili registraciju.
+    """
     if request.user.is_authenticated:
         return redirect('index')
 
@@ -49,6 +51,11 @@ def signin(request):
 
 
 def register(request):
+    """
+    **Opis:**
+
+    Pogled za registraciju korisnika. Korisnik se nakon registracije preusmerava na početnu stranicu.
+    """
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
         if form.is_valid():
@@ -66,6 +73,11 @@ def register(request):
 
 
 def logout(request):
+    """
+    **Opis:**
+
+    Pogled za odjavu korisnika. Korisnik se preusmerava na stranicu za prijavu.
+    """
     global admin
     admin = False
     django.contrib.auth.logout(request)
@@ -73,11 +85,21 @@ def logout(request):
 
 
 def profile(request):
+    """
+    **Opis:**
+
+    Pogled za pregled profila korisnika. Može pregledati i izmeniti svoje podatke, kao i otvoriti pregled svojih listi.
+    """
     if request.user.is_authenticated:
         return render(request, 'profile.html')
     return redirect('signin')
 
 def index(request):
+    """
+    **Opis:**
+
+    Pogled za početnu stranicu. Prikazuje izbor knjiga iz više različitih žanrova. Korisnik može koristiti pretragu da nađe željenu knjigu.
+    """
     global admin
     if admin or (request.user.is_authenticated and request.user.type == 3):
         admin = True
@@ -137,6 +159,11 @@ def index(request):
 
 
 def admin_report(request):
+    """
+    **Opis:**
+
+    Pogled za pregled prijava recenzija. Dostupan samo administratorima. Administrator može obrisati ili ignorisati prijavljene recenzije.
+    """
     empty = ""
     if not admin:
         return redirect("index")
@@ -157,6 +184,11 @@ def admin_report(request):
 
 
 def admin_request(request):
+    """
+    **Opis:**
+
+    Pogled za pregled zahteva za unapređenjem naloga. Dostupan samo administratorima. Administrator može odobriti ili odbiti unapređenje.
+    """
     empty = ""
     if not admin:
         return redirect("index")
@@ -176,6 +208,11 @@ def admin_request(request):
 
 
 def lists(request):
+    """
+    **Opis:**
+
+    Pogled za pregled listi korisnika. Ako korisnik nije prijavljen, preusmerava ga na prijavu. Inače, prikazuje liste koje korisnik ima.
+    """
     if request.user.is_authenticated:
         current_list = List.objects.filter(user=request.user).first()
         if current_list is None:
@@ -185,6 +222,11 @@ def lists(request):
 
 
 def lists_view(request, list_name):
+    """
+    **Opis:**
+
+    Pogled za prikaz određene liste korisnika. Ako korisnik nije prijavljen, preusmerava ga na prijavu. Ako lista sa traženim imenom postoji, prikazuje se njen sadržaj. Korisnik može uklanjati knjige iz liste, i dodati novu listu.
+    """
     if request.user.is_authenticated:
         lists = List.objects.filter(user=request.user)
         if lists is None:
@@ -201,6 +243,11 @@ def lists_view(request, list_name):
 
 
 def forgotten_password(request):
+    """
+    **Opis:**
+
+    Pogled za povratak zaboravljene lozinke. Ako korisnik unese validnu tajnu reč, sistem će mu dodeliti novu lozinku koju može koristiti za pristup nalogu.
+    """
     error = ""
     success = ""
     if request.method == "POST":
@@ -226,6 +273,11 @@ def forgotten_password(request):
     return render(request, 'forgotten_password.html', {'form': form, "error": error, "success": success})
 
 def book_details(request, book_id):
+    """
+    **Opis:**
+
+    Pogled za pregled knjige. Koristi id koji nudi Google Book API kao parametar funkcije. Mogu se videti podaci o knjizi, ocene drugih korisnika i može se dodati u neku od listi korisnika, ako je korisnik prijavljen.
+    """
     data, volume_info, short_description = get_book_by_id(book_id)
 
     #book_obj = Book.objects.filter(site_id=book_id).first()
@@ -254,6 +306,11 @@ def book_details(request, book_id):
     return render(request, "book_details.html", {"book": book, "lists": lists, "reviews": reviews})
 
 def add_book_to_list(request):
+    """
+    **Opis:**
+
+    Pogled za dodavanje knjige u listu. Iz post zahteva uzima listu i knjigu koja se dodaje. Ne može dodati već postojeće izdanje u listu.
+    """
     if not request.user.is_authenticated or request.method != "POST":
         book_id = request.POST.get("book_id", None)
 
@@ -293,6 +350,12 @@ def add_book_to_list(request):
     return redirect('lists_view', list_name=current_list.name)
 
 def remove_book_from_list(request):
+    """
+    **Opis:**
+
+
+    Pogled za dodavanje knjige u listu. Iz post zahteva uzima listu i knjigu koja se uklanja. Ako knjiga više nije u upotrebi, uklanja je iz sistema.
+    """
     if not request.user.is_authenticated or request.method != "POST":
         list_id = request.POST.get("list_id", None)
 
@@ -313,6 +376,11 @@ def remove_book_from_list(request):
     return redirect('lists_view', list_name=List.objects.filter(id=list_id).get().name)
 
 def add_list(request):
+    """
+    **Opis:**
+
+    Pogled za kreiranje liste. Iz post zahteva uzima naziv liste koja se kreira. Ako već ima listu sa datim imenom, korisnik se preusmerava na postojeću listu.
+    """
     if not request.user.is_authenticated or request.method != "POST" or request.user.type == User.UserType.REGULAR:
         return redirect('lists')
 
@@ -324,6 +392,11 @@ def add_list(request):
     return redirect('lists_view', list_name=list_name)
 
 def remove_list(request):
+    """
+    **Opis:**
+
+    Pogled za uklanjanje liste. Iz post zahteva uzima lista koja se uklanja.
+    """
     if not request.user.is_authenticated or request.method != "POST":
         return redirect('lists')
 
@@ -344,6 +417,11 @@ def remove_list(request):
 
 
 def update_user(request):
+    """
+    **Opis:**
+
+    Pogled za izmenu podataka korisnika. Iz post zahteva uzima podatke, i za uneta polja menja odgovarajuće podatke korisnika.
+    """
     if request.method == "POST":
         username = request.POST.get("username")
         nickname = request.POST.get("nickname")
@@ -375,6 +453,11 @@ def update_user(request):
 
 
 def change_password(request):
+    """
+    **Opis:**
+
+    Pogled za izmenu lozinke korisnika. Iz post zahteva uzima trenutnu i novu lozinku. Ako je nova lozinka validna, postaje nova lozinka korisnika.
+    """
     if (request.method == "POST"):
         current = request.POST.get("current")
         new1 = request.POST.get("new1")
@@ -407,6 +490,11 @@ def change_password(request):
 
 
 def vip_request(request):
+    """
+    **Opis:**
+
+    Pogled za slanje zahteva za unapređenje naloga. Korisnik unosi poruku koja je namenjena administratoru sistema.
+    """
     if request.method == "POST":
         msg = request.POST.get("message")
         request = VipRequest.objects.create(motivation = msg, user = request.user)
@@ -415,6 +503,11 @@ def vip_request(request):
     return redirect('profile')
 
 def add_review(request, book_id):
+    """
+    **Opis:**
+
+    Pogled za dodavanje recenzije knjige. Korisnik je popunio formu i objavio recenziju. Ako već ima ocenu za datu knjigu, ta ocena se menja.
+    """
     if request.method != "POST":
         return redirect("book_details", book_id=book_id)
 
@@ -482,6 +575,11 @@ def add_review(request, book_id):
     return redirect("book_details", book_id=book_id)
 
 def report_review(request, review_id):
+    """
+    **Opis:**
+
+    Pogled za prijavu recenzije. Korisnik je prijavio recenziju iz pregleda knjiga. Čuva se i uneti komentar korisnika.
+    """
     review = Review.objects.get(id=review_id)
 
     if request.method == "POST":
@@ -505,6 +603,11 @@ def report_review(request, review_id):
 
 @csrf_exempt
 def like_review(request, review_id):
+    """
+    **Opis:**
+
+    Pogled za funkcionalnost sviđanja recenzije. Korisnik je pritisnuo dugme za sviđanje. Mora biti prijavljen za uspešno izvršavanje operacije. Ako je već označio da mu se recenzija sviđa, onda mu se sviđanje uklanja, inače označava da mu se recenzija sviđa.
+    """
     if not request.user.is_authenticated:
         return JsonResponse({"error": "You must be logged in to like a review."}, status=403)
 

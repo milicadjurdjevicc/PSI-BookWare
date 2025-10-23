@@ -1,3 +1,6 @@
+# Milica Đurđević   -   0049/22
+# Stevan Vugdelija  -   0096/22
+
 form_labels = {
     "label" : {
         "username" : "Username:",
