@@ -8,9 +8,11 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render, redirect
+from django.contrib import messages
 import requests
 from django.utils.encoding import iri_to_uri
 from django.db.models import Avg
+from django.views.decorators.csrf import csrf_exempt
 
 from app import form_labels, default_lists, read_books_list
 from app.forms import UserCreationForm, ForgottenPasswordForm
@@ -18,7 +20,7 @@ from bs4 import BeautifulSoup
 
 from app.helper_functions import get_book_by_id, get_book_rating, delete_book_if_not_in_use, set_book_rating, \
     get_book_reviews
-from app.models import List, InList, Book, User, Review, ReviewReport
+from app.models import List, InList, Book, User, Review, ReviewReport, Like
 from urllib.parse import quote
 from app.models import User, VipRequest, List, InList
 
@@ -422,13 +424,26 @@ def add_review(request, book_id):
         existing_review.comment = comment
         existing_review.save()
     else:
-        #ako nije, novi review
-        Review.objects.create(
-            user=request.user,
-            book=book,
-            rating=rating,
-            comment=comment
-        )
+        #da li je ocenio neko drugo izdanje, ista knjiga
+        first_author = book.author.split(", ")[0]
+        review_other_editions = Review.objects.filter(
+            user = request.user,
+            book__title = book.title,
+            book__author__icontains = first_author,
+        ).first()
+
+        if review_other_editions:
+            review_other_editions.rating = rating
+            review_other_editions.comment = comment
+            review_other_editions.save()
+        else:
+            #ako nije, novi review
+            Review.objects.create(
+                user=request.user,
+                book=book,
+                rating=rating,
+                comment=comment
+            )
 
     first_author = book.author.split(", ")[0]
     all_books = Book.objects.filter(title=book.title, author__contains=first_author)
@@ -453,7 +468,40 @@ def report_review(request, review_id):
             description=description
         )
 
+        review_reported = Review.objects.get(id=review_id)
+        review_reported.num_of_reports+=1
+        review_reported.save()
+
         return redirect("book_details", book_id=review.book.site_id)
     return redirect("book_details", book_id=review.book.site_id)
+
+@csrf_exempt
+def like_review(request, review_id):
+    if not request.user.is_authenticated:
+        return JsonResponse({"error": "You must be logged in to like a review."}, status=403)
+
+    if request.method != "POST":
+        return JsonResponse({"error": "Invalid request."}, status=400)
+
+    try:
+        review = Review.objects.get(id=review_id)
+    except Review.DoesNotExist:
+        return JsonResponse({"error": "Review not found."}, status=404)
+
+        # Proveri da li je korisnik već lajkovao
+    existing_like = Like.objects.filter(review=review, user=request.user).first()
+    if existing_like:
+        # Ako već postoji lajk — ukloni ga (toggle)
+        existing_like.delete()
+        review.num_of_likes -= 1
+        review.save()
+        return JsonResponse({"success": "Like removed."})
+
+    # Ako nije lajkovao, dodaj
+    Like.objects.create(review=review, user=request.user)
+    review.num_of_likes += 1
+    review.save()
+
+    return JsonResponse({"success": "Liked successfully."})
 
 

@@ -21,7 +21,8 @@ from django.urls import path
 from .views import (index, signin, register, logout, profile, admin_report, admin_request,
                     lists, forgotten_password, book_details, lists_view, add_book_to_list, remove_book_from_list,
                     add_list, add_review,
-                    update_user, change_password, vip_request, remove_list, report_review)
+                    update_user, change_password, vip_request, remove_list, report_review,
+                    like_review)
 
 urlpatterns = [
     path('', index, name='index'),
@@ -44,6 +45,7 @@ urlpatterns = [
     path('vip_request/', vip_request, name = "vip_request"),
     path("book/<str:book_id>/add_review/", add_review, name="add_review"),
     path("report_review/<int:review_id>", report_review, name="report_review"),
+    path("like_review/<int:review_id>/", like_review, name="like_review"),
 ]
 
 if settings.DEBUG:
