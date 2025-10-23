@@ -44,6 +44,7 @@
                                 <th scope="col">Author</th>
                                 <th scope="col">My rating</th>
                                 <th scope="col">Date added</th>
+                                <th scope="col"></th>
                             </tr>
                         </thead>
                         <tbody class="align-middle">
@@ -56,13 +57,11 @@
                                         <td>{{ in_list.book.title }}</td>
                                         <td>{{ in_list.book.author }}</td>
                                         <td class="star">
-{#                                              !!!#}
-{#                                            Ovo ce biti potrebno ispraviti#}
-{#                                              !!!#}
                                             {% get_review_rating request.user in_list.book as rating %}
 
 {#                                            {% with in_list.book.average_rating|floatformat:"0" as rounded_average %}#}
                                             {% in_range rating as range %}
+
                                             {% for i in range %}
                                                 <span class="fa fa-star checked"></span>
                                             {% endfor %}
@@ -73,7 +72,7 @@
                                             {% endfor %}
 {#                                            {% endwith %}#}
                                         </td>
-                                        <td>{{ in_list.date_added }}</td>
+                                        <td style="white-space: nowrap;">{{ in_list.date_added }}</td>
                                         <td>
                                             <button type="button" class="remove-book btn btn-secondary"  data-bs-toggle="modal" data-bs-target="#removeBook" data-book-id="{{ in_list.book.id }}" data-book-title="{{ in_list.book.title }}">✕</button>
                                         </td>

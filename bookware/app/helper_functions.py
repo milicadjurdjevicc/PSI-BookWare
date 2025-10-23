@@ -25,11 +25,10 @@ def get_book_by_id(book_id):
 
 
 def get_book_rating(title, first_author):
-    book = Book.objects.filter(title=title).filter(author__contains=first_author)
-    if book.exists():
-        return book.first().average_rating
+    books = Book.objects.filter(title=title).filter(author__contains=first_author)
+    if books.exists():
+        return books.first().average_rating
     return -1
-
 
 def get_book_reviews(title, first_author):
     books = Book.objects.filter(title=title, author__contains=first_author)

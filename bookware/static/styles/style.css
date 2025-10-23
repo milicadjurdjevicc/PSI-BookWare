@@ -30,14 +30,11 @@ html{
     padding-bottom: 30px;
 }
 
-#registration, #sign-in{
+#registration, #sign-in, #forgoten-password-form{
     margin-top:50px;
     margin-left: 150px;
-    margin-right: 0px;
-    padding-top: 50px;
-    padding-right: 50px;
-    padding-left: 50px;
-    padding-bottom: 50px;
+    margin-right: 0;
+    padding: 50px;
     background-color:#EBDABE;
     border-radius: 10px;
 }
@@ -49,18 +46,6 @@ label{
 .error{
     color: red;
     margin-top: 15px;
-}
-
-#forgoten-password-form{
-    margin-top:50px;
-    margin-left: 150px;
-    margin-right: 0px;
-    padding-top: 50px;
-    padding-right: 50px;
-    padding-left: 50px;
-    padding-bottom: 50px;
-    background-color:#EBDABE;
-    border-radius: 10px;
 }
 
 .btn{
@@ -102,14 +87,13 @@ a:hover{
 }
 
 .profile-section{
-    padding: 30px 0px;
+    padding: 30px 0;
     border: 2px solid black;
     border-radius: 20px;
     background-color: #f1edd9;
     min-width: fit-content;
 
     background-image: url('../images/profile-background.jpg');
-    background-repeat: repeat;
     background-repeat: repeat;
     background-size: 20%;
 }
@@ -124,8 +108,7 @@ a:hover{
     font-size: 1em;
     border-radius: 10px;
     /* margin: auto; */
-    margin: 20px 20px 0px 20px
-
+    margin: 20px 20px 0 20px
 }
 
 #list-button{
@@ -142,7 +125,7 @@ td{
 }
 
 tr#first td{
-    padding-top: 0px;
+    padding-top: 0;
 }
 
 table{
@@ -151,14 +134,15 @@ table{
 }
 
 .list{
-    margin-top: 50px;
-    border: 2px solid black;
-    border-radius: 5px;
-    padding: 0px
+    margin: 50px 0;
+    /*border: 2px solid black;*/
+    /*border-radius: 5px;*/
+    padding: 0
 }
 
 .nav-link{
     height: 100%;
+    font-weight: 500;
 }
 
 .nav-link>a{
@@ -171,35 +155,138 @@ table{
 }
 
 .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active{
-    background-color: rgb(51, 87, 187);
-    color : white;
-    border: 0px solid black;
+    font-weight: 500;
+    font-size: 15px;
+    color: #3c6ff7;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    background-color: #ffffff;
+    padding: 8px 20px;
+    transition: all 0.2s ease;
 }
 
-.nav-tabs{    
-    background-color: #6fc9f3;
-    border-color: #3030cf;
+.nav-tabs{
+    font-family: "Lexend", sans-serif;
 
     overflow-x: auto;
     overflow-y: hidden;
     display: -webkit-box;
     display: -moz-box;
+    min-width: 100%;
+    border-radius: 12px 12px 0 0;
+    background-color: #e9f1ff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    gap: 4px;
 }
 
-.nav-tabs .nav-link{
-    border-color: #3030cf;
+.nav-tabs .nav-link:hover {
+    background-color: #d8e6ff;
+    color: #1e4dc3;
+}
+
+.nav-tabs .nav-link.active {
+    background-color: #3c6ff7;
+    color: white;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.star {
+    white-space: nowrap;
+}
+
+.star span {
+    font-size: 16px;
+    margin: 0 2px;
+}
+
+.star .checked {
+    color: orange;
 }
 
 .table{
-    background-color: rgb(172, 208, 255);
-    color: black;
-    margin: 0px
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    background-color: transparent;
+    color: #222;
+    font-family: "Lexend", sans-serif;
+    font-size: 15px;
+}
+
+.table thead {
+    background-color: rgba(0, 0, 0, 0.90);
+    color: white;
+    font-weight: 600;
+    /*letter-spacing: 1px;*/
+}
+
+.table thead th {
+    text-align: center;
+    padding: 14px 12px;
+}
+
+.table thead th:first-child{
+    border-bottom-left-radius: 8px;
+    border-top-left-radius: 8px;
+}
+
+.table thead th:last-child{
+    border-bottom-right-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.table td:has(.book-img){
+    text-align: center;
+}
+
+.table tbody tr {
+    background-color: #f9fbff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.table tbody tr:hover {
+    transform: scale(1.01);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    background-color: #eef5ff;
+}
+
+.table td {
+    vertical-align: middle;
+    text-align: center;
+    padding: 12px;
+    border-top: none;
+    border-bottom: none;
+    background-color: #eef5ff;
+}
+
+.table td:first-child {
+    text-align: center;
+}
+
+.table td:nth-child(2) {
+    font-weight: 600;
+    color: #2b2b2b;
+}
+
+.table td:nth-child(3) {
+    color: #555;
+    font-style: italic;
+}
+
+.table-responsive {
+    background-color: #e9f1ff;
+    padding: 4px 20px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .add-list{
-    width: 40px; 
+    width: 40px;
     height: 40px;
-    border-radius: 100px;
+    border-radius: 50%;
     background-color: teal;
 }
 
@@ -207,24 +294,6 @@ table{
     height: 140px;
     width: auto;
     padding-left: 30px;
-}
-
-.table td:has(.book-img){
-    text-align: center;
-}
-
-.table tbody{
-    background-color: rgb(199, 219, 245);
-    border-color : black;
-    font-size: 14px;
-}
-
-.checked {
-  color: orange;
-}
-
-.star{
-    white-space: nowrap;
 }
 
 form td:nth-child(n+2){
@@ -241,24 +310,31 @@ form td:nth-child(n+2) input{
     font-size: 20px;
 }
 
-.remove-book, .remove-list{
+.remove-book, .remove-list {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 28px;
     height: 28px;
-    border-radius: 100px;
-    background-color: black;
+    border-radius: 50%;
     font-size: 10px;
-    margin-left: 10px;
     text-align: center;
+    margin-left: 10px;
+    transition: all 0.2s ease;
+    background-color: black;
+    border: none;
 }
 
-.remove-list{
-    width: 26px;
-    height: 26px;
-    font-size: 8px;
+.remove-book {
+    background-color: #dc3545;
+    font-size: 12px;
+    width: 30px;
+    height: 30px;
+}
+
+.remove-book:hover {
+    background-color: #a71d2a;
+    transform: scale(1.1);
 }
 
 .request{

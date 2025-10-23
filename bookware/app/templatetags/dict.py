@@ -2,6 +2,7 @@ from math import floor
 
 from django import template
 
+from app.helper_functions import get_book_reviews
 from app.models import Review, User
 
 register = template.Library()
@@ -20,7 +21,7 @@ def in_range(end):
 
 @register.simple_tag
 def get_review_rating(user, book):
-    review = Review.objects.filter(user=user, book=book)
+    review = get_book_reviews(book.title, book.author.split(", ")[0]).filter(user=user)
     if review.exists():
         return review.get().rating
     return 0
