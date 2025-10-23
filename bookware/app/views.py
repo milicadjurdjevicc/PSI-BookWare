@@ -281,8 +281,6 @@ def book_details(request, book_id):
     """
     data, volume_info, short_description = get_book_by_id(book_id)
 
-    #book_obj = Book.objects.filter(site_id=book_id).first()
-
     first_author = volume_info.get("authors", ["Unknown"])[0]
     reviews = get_book_reviews(volume_info.get("title", "N/A"), first_author)
 
@@ -303,8 +301,17 @@ def book_details(request, book_id):
     }
 
     lists = List.objects.filter(user=request.user) if request.user.is_authenticated else []
+    reviews_with_levels = []
+    for review in reviews:
+        reviews_with_levels.append({"review": review, "level": review.user.read_books/3})
 
-    return render(request, "book_details.html", {"book": book, "lists": lists, "reviews": reviews})
+    sort_option = request.GET.get("sort")
+    if sort_option == "level":
+        reviews_with_levels.sort(key=lambda r: r["level"], reverse=True)
+    elif sort_option == "likes":
+        reviews_with_levels.sort(key=lambda r: r["review"].num_of_likes, reverse=True)
+
+    return render(request, "book_details.html", {"book": book, "lists": lists, "reviews": reviews_with_levels})
 
 def add_book_to_list(request):
     """
