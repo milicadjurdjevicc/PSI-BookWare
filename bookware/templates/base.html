@@ -28,7 +28,7 @@
             <div class="container-fluid">
                 <div class="row" id="header">
                     <div class="col-sm-12">
-                        <nav class="navbar navbar-expand-sm nav-light">
+                        <nav class="navbar navbar-expand-sm nav-light px-1">
                             <ul class="navbar-nav">
                                 {% block default-header-content-left %}
                                     <li class="nav-item">
@@ -42,7 +42,7 @@
                                 {% endblock %}
                             </ul>
 
-                            <ul class="navbar-nav ms-auto">
+                            <ul class="navbar-nav ms-auto px-1">
                                 {% block default-header-content-right %}
                                     {% if request.user.is_authenticated %}
                                         <li class="nav-item">
@@ -72,13 +72,14 @@
                 </div>
             </div>
         {% endblock %}
-        
-        {% block content %}
-        {% endblock %}
+
+        <div id="content">
+            {% block content %}
+            {% endblock %}
+        </div>
 
 
         {% block footer %}
-            <div class="row"><br><br></div>
             <div class="container-fluid">
                 <div class="row footer" >
                     <div class="col-sm-2">

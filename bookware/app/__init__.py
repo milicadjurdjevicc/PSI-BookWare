@@ -24,3 +24,5 @@ default_lists = [
     "Reading",
     "Want to read"
 ]
+
+read_books_list = default_lists[0]

@@ -14,9 +14,9 @@ class User(AbstractUser):
 
     nickname = models.CharField(max_length=30, blank=True)
     type = models.IntegerField(choices=UserType.choices, default=UserType.REGULAR, blank=True)
-    level = models.IntegerField(default=0, blank=True)
     icon = models.ImageField(null=True, upload_to="profile_icons")
     private_information = models.CharField(max_length=100, null=False, default="Default")
+    read_books = models.IntegerField(default=0)
 
 
 class Book(models.Model):

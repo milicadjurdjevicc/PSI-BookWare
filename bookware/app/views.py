@@ -12,7 +12,7 @@ import requests
 from django.utils.encoding import iri_to_uri
 from django.db.models import Avg
 
-from app import form_labels, default_lists
+from app import form_labels, default_lists, read_books_list
 from app.forms import UserCreationForm, ForgottenPasswordForm
 from bs4 import BeautifulSoup
 
@@ -76,16 +76,7 @@ def logout(request):
 
 def profile(request):
     if request.user.is_authenticated:
-        percentage = 0
-        user_lists = List.objects.filter(user_id=request.user.id).filter(name='Read')
-
-        if user_lists:
-            user_lists = user_lists.get()
-            user_read_books = InList.objects.filter(list_id = user_lists.id)
-            if request.user.level > 0:
-                percentage = len(user_read_books)/(request.user.level * 5)
-
-        return render(request, 'profile.html', {"percentage": percentage})
+        return render(request, 'profile.html')
     return redirect('signin')
 
 
@@ -265,6 +256,10 @@ def add_book_to_list(request):
 
     InList.objects.create(list=current_list, book_id=book.id)
 
+    if current_list.name == read_books_list:
+        request.user.read_books += 1
+        request.user.save()
+
     return redirect('lists_view', list_name=current_list.name)
 
 def remove_book_from_list(request):
@@ -279,6 +274,10 @@ def remove_book_from_list(request):
 
     InList.objects.filter(list_id=list_id).filter(book_id=book_id).delete()
 
+    if List.objects.get(id=list_id).name == read_books_list:
+        request.user.read_books -= 1
+        request.user.save()
+
     delete_book_if_not_in_use(book_id)
 
     return redirect('lists_view', list_name=List.objects.filter(id=list_id).get().name)
@@ -289,7 +288,8 @@ def add_list(request):
 
     list_name = request.POST.get('list_name')
 
-    List.objects.create(name=list_name, user_id=request.user.id)
+    if not List.objects.filter(user_id=request.user.id).filter(name=list_name).exists():
+        List.objects.create(name=list_name, user_id=request.user.id)
 
     return redirect('lists_view', list_name=list_name)
 
@@ -341,7 +341,7 @@ def update_user(request):
         user.save()
 
         return JsonResponse({"success":""})
-    return None
+    return redirect('profile')
 
 
 def change_password(request):
@@ -373,7 +373,7 @@ def change_password(request):
         user.save()
 
         return JsonResponse({"success":""})
-    return None
+    return redirect('profile')
 
 
 def vip_request(request):
@@ -382,7 +382,7 @@ def vip_request(request):
         request = VipRequest.objects.create(motivation = msg, user = request.user)
         request.save()
         return JsonResponse({"success":""})
-    return None
+    return redirect('profile')
 
 def add_review(request, book_id):
     if request.method != "POST":

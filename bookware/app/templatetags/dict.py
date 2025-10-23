@@ -1,3 +1,5 @@
+from math import floor
+
 from django import template
 
 from app.models import Review, User
@@ -26,3 +28,11 @@ def get_review_rating(user, book):
 @register.simple_tag
 def is_regular_user(user):
     return user.type == User.UserType.REGULAR
+
+@register.simple_tag
+def user_level(user):
+    return floor(user.read_books / 3)
+
+@register.simple_tag
+def user_percentage_progress(user):
+    return round((user.read_books % 3) * 100 / 3)

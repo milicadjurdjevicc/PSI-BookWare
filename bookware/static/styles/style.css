@@ -21,6 +21,10 @@ html{
     position: fixed; */
 }
 
+#content{
+    min-height: calc(100vh - 60px - 100px - 25px);
+}
+
 .icon{
     height: 50px;
     padding-bottom: 30px;
