@@ -31,6 +31,11 @@ def signin(request):
     **Opis:**
 
     Pogled za prijavu korisnika. Ako je korisnik već prijavljen ili se uspešno prijavio, preusmerava ga na početnu stranicu. Pored toga, korisnik može odabrati opciju za zaboravljenu lozinku ili registraciju.
+
+    **Template**
+
+    :template: `../../../signin`
+
     """
     if request.user.is_authenticated:
         return redirect('index')
@@ -55,6 +60,11 @@ def register(request):
     **Opis:**
 
     Pogled za registraciju korisnika. Korisnik se nakon registracije preusmerava na početnu stranicu.
+
+     **Template**
+
+    :template: `../../../register`
+
     """
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
@@ -89,6 +99,11 @@ def profile(request):
     **Opis:**
 
     Pogled za pregled profila korisnika. Može pregledati i izmeniti svoje podatke, kao i otvoriti pregled svojih listi.
+
+     **Template**
+
+    :template: `../../../profile`
+
     """
     if request.user.is_authenticated:
         already_sent = VipRequest.objects.filter(user_id=request.user.id)
@@ -100,6 +115,11 @@ def index(request):
     **Opis:**
 
     Pogled za početnu stranicu. Prikazuje izbor knjiga iz više različitih žanrova. Korisnik može koristiti pretragu da nađe željenu knjigu.
+
+     **Template**
+
+    :template: `../../..//`
+
     """
     global admin
     if admin or (request.user.is_authenticated and request.user.type == 3):
@@ -164,9 +184,14 @@ def admin_report(request):
     **Opis:**
 
     Pogled za pregled prijava recenzija. Dostupan samo administratorima. Administrator može obrisati ili ignorisati prijavljene recenzije.
+
+     **Template**
+
+    :template: `../../../report`
+
     """
     empty = ""
-    if not admin:
+    if not admin and not request.user.is_staff:
         return redirect("index")
     if request.method == "POST":
         action = request.POST.get("action")
@@ -189,9 +214,14 @@ def admin_request(request):
     **Opis:**
 
     Pogled za pregled zahteva za unapređenjem naloga. Dostupan samo administratorima. Administrator može odobriti ili odbiti unapređenje.
+
+    **Template**
+
+    :template: `../../../request`
+
     """
     empty = ""
-    if not admin:
+    if not admin and not request.user.is_staff:
         return redirect("index")
     if request.method == "POST":
         action = request.POST.get("action")
@@ -213,6 +243,11 @@ def lists(request):
     **Opis:**
 
     Pogled za pregled listi korisnika. Ako korisnik nije prijavljen, preusmerava ga na prijavu. Inače, prikazuje liste koje korisnik ima.
+
+    **Template**
+
+    :template: `../../../lists`
+
     """
     if request.user.is_authenticated:
         current_list = List.objects.filter(user=request.user).first()
@@ -227,6 +262,11 @@ def lists_view(request, list_name):
     **Opis:**
 
     Pogled za prikaz određene liste korisnika. Ako korisnik nije prijavljen, preusmerava ga na prijavu. Ako lista sa traženim imenom postoji, prikazuje se njen sadržaj. Korisnik može uklanjati knjige iz liste, i dodati novu listu.
+
+    **Template**
+
+    :template: `../../../lists`
+
     """
     if request.user.is_authenticated:
         lists = List.objects.filter(user=request.user)
@@ -248,6 +288,11 @@ def forgotten_password(request):
     **Opis:**
 
     Pogled za povratak zaboravljene lozinke. Ako korisnik unese validnu tajnu reč, sistem će mu dodeliti novu lozinku koju može koristiti za pristup nalogu.
+
+    **Template**
+
+    :template: `../../../forgotten_password`
+
     """
     error = ""
     success = ""
@@ -278,6 +323,11 @@ def book_details(request, book_id):
     **Opis:**
 
     Pogled za pregled knjige. Koristi id koji nudi Google Book API kao parametar funkcije. Mogu se videti podaci o knjizi, ocene drugih korisnika i može se dodati u neku od listi korisnika, ako je korisnik prijavljen.
+
+    **Template**
+
+    :template: `../../../book/1`
+
     """
     data, volume_info, short_description = get_book_by_id(book_id)
 

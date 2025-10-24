@@ -34,6 +34,7 @@ html{
     margin-top:50px;
     margin-left: 150px;
     margin-right: 0;
+    margin-bottom: 50px;
     padding: 50px;
     background-color:#EBDABE;
     border-radius: 10px;
@@ -92,7 +93,6 @@ a:hover{
     border-radius: 20px;
     background-color: #f1edd9;
     min-width: fit-content;
-
     background-image: url('../images/profile-background.jpg');
     background-repeat: repeat;
     background-size: 20%;
@@ -146,7 +146,6 @@ table{
 }
 
 .nav-link>a{
-    color: #0d6efd;
     text-decoration: none;
 }
 
@@ -157,7 +156,6 @@ table{
 .nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active{
     font-weight: 500;
     font-size: 15px;
-    color: #3c6ff7;
     border: none;
     border-radius: 8px 8px 0 0;
     background-color: #ffffff;
@@ -167,7 +165,6 @@ table{
 
 .nav-tabs{
     font-family: "Lexend", sans-serif;
-
     overflow-x: auto;
     overflow-y: hidden;
     display: -webkit-box;
@@ -179,13 +176,7 @@ table{
     gap: 4px;
 }
 
-.nav-tabs .nav-link:hover {
-    background-color: #d8e6ff;
-    color: #1e4dc3;
-}
-
 .nav-tabs .nav-link.active {
-    background-color: #3c6ff7;
     color: white;
     box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
 }
