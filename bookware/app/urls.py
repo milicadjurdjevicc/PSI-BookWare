@@ -27,7 +27,7 @@ from .views import (index, signin, register, logout, profile, admin_report, admi
                     lists, forgotten_password, book_details, lists_view, add_book_to_list, remove_book_from_list,
                     add_list, add_review,
                     update_user, change_password, vip_request, remove_list, report_review,
-                    like_review)
+                    like_review, move_book)
 
 urlpatterns = [
     path('', index, name='index'),
@@ -43,6 +43,7 @@ urlpatterns = [
     path('book/<str:book_id>/', book_details, name = 'book_details'),
     path('add_book_to_list/', add_book_to_list, name = 'add_book_to_list'),
     path('remove_book_from_list/', remove_book_from_list, name = 'remove_book_from_list'),
+    path('move_book/', move_book, name = 'move_book'),
     path('add_list/', add_list, name='add_list'),
     path('remove_list/', remove_list, name='remove_list'),
     path('update_user/', update_user, name = 'udate_user'),

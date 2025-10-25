@@ -5,6 +5,7 @@ from math import floor
 
 from django import template
 
+from app import want_to_read_books_list, reading_books_list
 from app.helper_functions import get_book_reviews
 from app.models import Review, User
 
@@ -75,3 +76,7 @@ def user_percentage_progress(user):
     Vraća napredak ka sledećem nivou, izražen u procentima.
     """
     return round((user.read_books % 3) * 100 / 3)
+
+@register.simple_tag
+def can_move(current_list):
+    return current_list.name == reading_books_list or current_list.name == want_to_read_books_list

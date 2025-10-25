@@ -14,7 +14,7 @@ import requests
 from django.db.models import Avg
 from django.views.decorators.csrf import csrf_exempt
 
-from app import form_labels, default_lists, read_books_list
+from app import form_labels, default_lists, read_books_list, want_to_read_books_list, reading_books_list
 from app.forms import UserCreationForm, ForgottenPasswordForm
 
 from app.helper_functions import get_book_by_id, get_book_rating, delete_book_if_not_in_use, \
@@ -126,7 +126,7 @@ def index(request):
         admin = True
         return redirect("admin_request")
 
-    api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
+    api_key = "AIzaSyDbDnGWtRHBCDvLU_RFZtR0-bVDLQt6xHM"
 
     query = request.GET.get("q")
 
@@ -432,6 +432,36 @@ def remove_book_from_list(request):
     delete_book_if_not_in_use(book_id)
 
     return redirect('lists_view', list_name=List.objects.filter(id=list_id).get().name)
+
+def move_book(request):
+    """
+    **Opis:**
+
+
+    Pogled za premeštanje knjige između podrazumevanih listi. Iz post zahteva uzima knjigu, i listu iz koje se prebacuje.
+    """
+    if not request.user.is_authenticated or request.method != "POST":
+        list_id = request.POST.get("list_id", None)
+
+        if list_id is None:
+            return redirect('index')
+        return redirect('lists_view', list_name=List.objects.get(id=list_id).name)
+
+    src_list_id = request.POST.get('list_id')
+    book_id = request.POST.get('book_id')
+
+    if List.objects.get(id=src_list_id).name == want_to_read_books_list:
+        dst_list_id = List.objects.filter(user_id=request.user.id, name=reading_books_list).get().id
+    else:
+        dst_list_id = List.objects.filter(user_id=request.user.id, name=read_books_list).get().id
+
+    if InList.objects.filter(list_id=dst_list_id, book_id=book_id).exists():
+        InList.objects.filter(list_id=dst_list_id, book_id=book_id).delete()
+
+    InList.objects.create(list_id=dst_list_id, book_id=book_id)
+    InList.objects.filter(list_id=src_list_id, book_id=book_id).delete()
+
+    return redirect('lists_view', list_name=List.objects.get(id=dst_list_id).name)
 
 def add_list(request):
     """

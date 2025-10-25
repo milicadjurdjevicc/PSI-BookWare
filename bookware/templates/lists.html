@@ -46,6 +46,10 @@
                                 <th scope="col">Author</th>
                                 <th scope="col">My rating</th>
                                 <th scope="col">Date added</th>
+                                {% can_move current_list as movable %}
+                                {% if movable %}
+                                    <th scope="col"></th>
+                                {% endif %}
                                 <th scope="col"></th>
                             </tr>
                         </thead>
@@ -75,6 +79,22 @@
 {#                                            {% endwith %}#}
                                         </td>
                                         <td style="white-space: nowrap;">{{ in_list.date_added }}</td>
+                                        {% if movable %}
+                                            <td>
+                                                <form method="POST" action="{% url 'move_book' %}">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="list_id" value="{{ current_list.id }}">
+                                                    <input type="hidden" name="book_id" value="{{ in_list.book.id }}">
+                                                    <button type="submit" class="btn btn-secondary">
+                                                        {% if current_list.name == "Want to read" %}
+                                                            Reading
+                                                        {% else %}
+                                                            Read
+                                                        {% endif %}
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        {% endif %}
                                         <td>
                                             <button type="button" class="remove-book btn btn-secondary"  data-bs-toggle="modal" data-bs-target="#removeBook" data-book-id="{{ in_list.book.id }}" data-book-title="{{ in_list.book.title }}">✕</button>
                                         </td>
