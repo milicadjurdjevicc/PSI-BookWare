@@ -46,6 +46,7 @@ class Book(models.Model):
 
     average_rating = models.FloatField(default=0)
 
+
 class List(models.Model):
     """
     **Opis:**
@@ -68,6 +69,7 @@ class InList(models.Model):
     list = models.ForeignKey(List, on_delete=models.CASCADE)
 
     date_added = models.DateField(default=timezone.now)
+
 
 class Review(models.Model):
     """
@@ -92,6 +94,7 @@ class Review(models.Model):
     num_of_likes = models.IntegerField(default=0)
     num_of_reports = models.IntegerField(default=0)
 
+
 class Like(models.Model):
     """
     **Opis:**
@@ -103,6 +106,7 @@ class Like(models.Model):
     review = models.ForeignKey(Review, on_delete=models.CASCADE)
     user = models.ForeignKey(User, on_delete=models.CASCADE)
 
+
 class ReviewReport(models.Model):
     """
     **Opis:**
@@ -110,8 +114,9 @@ class ReviewReport(models.Model):
     Korisnici mogu prijaviti recenziju ako smatraju da je neprikladna. Opcija za prijavu se nalazi na samoj recenziji. Admin ima mogućnost da ukloni recenziju.
     """
     review = models.ForeignKey(Review, on_delete=models.CASCADE)
-    user = models.ForeignKey(User, on_delete=models.CASCADE, null = True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, null=True)
     description = models.TextField()
+
 
 class VipRequest(models.Model):
     """

@@ -110,6 +110,7 @@ def profile(request):
         return render(request, 'profile.html', {"already_sent": already_sent})
     return redirect('signin')
 
+
 def index(request):
     """
     **Opis:**
@@ -318,6 +319,7 @@ def forgotten_password(request):
     form = ForgottenPasswordForm()
     return render(request, 'forgotten_password.html', {'form': form, "error": error, "success": success})
 
+
 def book_details(request, book_id):
     """
     **Opis:**
@@ -363,6 +365,7 @@ def book_details(request, book_id):
 
     return render(request, "book_details.html", {"book": book, "lists": lists, "reviews": reviews_with_levels})
 
+
 def add_book_to_list(request):
     """
     **Opis:**
@@ -407,6 +410,7 @@ def add_book_to_list(request):
 
     return redirect('lists_view', list_name=current_list.name)
 
+
 def remove_book_from_list(request):
     """
     **Opis:**
@@ -432,6 +436,7 @@ def remove_book_from_list(request):
     delete_book_if_not_in_use(book_id)
 
     return redirect('lists_view', list_name=List.objects.filter(id=list_id).get().name)
+
 
 def move_book(request):
     """
@@ -463,6 +468,7 @@ def move_book(request):
 
     return redirect('lists_view', list_name=List.objects.get(id=dst_list_id).name)
 
+
 def add_list(request):
     """
     **Opis:**
@@ -478,6 +484,7 @@ def add_list(request):
         List.objects.create(name=list_name, user_id=request.user.id)
 
     return redirect('lists_view', list_name=list_name)
+
 
 def remove_list(request):
     """
@@ -590,6 +597,7 @@ def vip_request(request):
         return JsonResponse({"success":""})
     return redirect('profile')
 
+
 def add_review(request, book_id):
     """
     **Opis:**
@@ -662,6 +670,7 @@ def add_review(request, book_id):
 
     return redirect("book_details", book_id=book_id)
 
+
 def report_review(request, review_id):
     """
     **Opis:**
@@ -688,6 +697,7 @@ def report_review(request, review_id):
 
         return redirect("book_details", book_id=review.book.site_id)
     return redirect("book_details", book_id=review.book.site_id)
+
 
 @csrf_exempt
 def like_review(request, review_id):
