@@ -127,7 +127,7 @@ def index(request):
         admin = True
         return redirect("admin_request")
 
-    api_key = "AIzaSyDbDnGWtRHBCDvLU_RFZtR0-bVDLQt6xHM"
+    api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
 
     query = request.GET.get("q")
 
@@ -466,6 +466,10 @@ def move_book(request):
     InList.objects.create(list_id=dst_list_id, book_id=book_id)
     InList.objects.filter(list_id=src_list_id, book_id=book_id).delete()
 
+    if List.objects.get(id=dst_list_id).name == read_books_list:
+        request.user.read_books = InList.objects.filter(list_id=dst_list_id).count()
+        request.user.save()
+
     return redirect('lists_view', list_name=List.objects.get(id=dst_list_id).name)
 
 
@@ -529,11 +533,6 @@ def update_user(request):
             if (existing):
                 #vrati poruku o tome da je neuspesno
                 return JsonResponse({"error": "This username is already taken."}, status=400)
-        if (nickname):
-            #proveri da li vec postoji u bazi
-            existing = User.objects.filter(nickname = nickname)
-            if (existing):
-                return JsonResponse({"error": "This nickname is already taken."}, status=400)
 
         #ovde izvrsi izmene za sve sto je navedeno
         user = request.user

@@ -3,3 +3,4 @@ requests
 mysqlclient
 Pillow
 beautifulsoup4
+selenium
