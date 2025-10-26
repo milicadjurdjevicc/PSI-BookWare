@@ -1,0 +1,697 @@
+{
+  "id": "6c2f2bef-2945-4798-96bd-a2e48a0b9ad6",
+  "version": "2.0",
+  "name": "bookware stevan",
+  "url": "http://127.0.0.1:8000",
+  "tests": [{
+    "id": "fc716a18-9fcf-4e59-a349-cca695a38f59",
+    "name": "test_vip_request_condition",
+    "commands": [{
+      "id": "b82a6eda-c078-4a52-bb93-dd20a4e62414",
+      "comment": "",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "1ba80e5e-2c20-4f4c-8f1a-de87c42cbed1",
+      "comment": "",
+      "command": "click",
+      "target": "css=.nav-link > .icon",
+      "targets": [
+        ["css=.nav-link > .icon", "css:finder"],
+        ["xpath=//div[@id='header']/div/nav/ul[2]/li/a/img", "xpath:idRelative"],
+        ["xpath=//a/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1899fc20-f29b-4188-a521-8707a2038aff",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_username",
+      "targets": [
+        ["id=id_username", "id"],
+        ["name=username", "name"],
+        ["css=#id_username", "css:finder"],
+        ["xpath=//input[@id='id_username']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "33203edd-efa9-4467-be20-0d0db8ccc351",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_username",
+      "targets": [
+        ["id=id_username", "id"],
+        ["name=username", "name"],
+        ["css=#id_username", "css:finder"],
+        ["xpath=//input[@id='id_username']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": "hocuvip"
+    }, {
+      "id": "3fafb793-fca9-4a0b-bc17-ba2119e2591d",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_password",
+      "targets": [
+        ["id=id_password", "id"],
+        ["name=password", "name"],
+        ["css=#id_password", "css:finder"],
+        ["xpath=//input[@id='id_password']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[3]", "xpath:idRelative"],
+        ["xpath=//input[3]", "xpath:position"]
+      ],
+      "value": "lozinkanajjaca"
+    }, {
+      "id": "ff293250-f889-41c0-9b39-960f1120a5b2",
+      "comment": "",
+      "command": "click",
+      "target": "id=sign-in-button",
+      "targets": [
+        ["id=sign-in-button", "id"],
+        ["css=#sign-in-button", "css:finder"],
+        ["xpath=//button[@id='sign-in-button']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Sign in')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "b7fdbb08-fd2d-4d08-b52e-28a9f3e4d9e2",
+      "comment": "",
+      "command": "click",
+      "target": "css=.nav-item:nth-child(1) .icon",
+      "targets": [
+        ["css=.nav-item:nth-child(1) .icon", "css:finder"],
+        ["xpath=//div[@id='header']/div/nav/ul[2]/li/a/img", "xpath:idRelative"],
+        ["xpath=//a/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "97179f18-f27e-426d-94a8-ed6e5f5c8619",
+      "comment": "",
+      "command": "assertElementNotPresent",
+      "target": "css=.justify-content-md-center > .col-sm-6 > #button",
+      "targets": [],
+      "value": "5000"
+    }, {
+      "id": "791a4bb8-9497-4e40-b2ad-1d1714afa1fa",
+      "comment": "",
+      "command": "click",
+      "target": "id=list-button",
+      "targets": [
+        ["id=list-button", "id"],
+        ["css=#list-button", "css:finder"],
+        ["xpath=//button[@id='list-button']", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div/div/div[2]/a/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'My lists')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "b87bdd20-5ea2-47bb-b3a8-8268193a5c8f",
+      "comment": "",
+      "command": "click",
+      "target": "linkText=Reading",
+      "targets": [
+        ["linkText=Reading", "linkText"],
+        ["css=li:nth-child(2) > .d-flex > a", "css:finder"],
+        ["xpath=//a[contains(text(),'Reading')]", "xpath:link"],
+        ["xpath=//div[@id='content']/div/div/div[2]/ul/li[2]/div/a", "xpath:idRelative"],
+        ["xpath=//a[contains(@href, '/lists/Reading/')]", "xpath:href"],
+        ["xpath=//li[2]/div/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Reading')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "961076ce-295f-4068-b731-1205a73b4a38",
+      "comment": "",
+      "command": "click",
+      "target": "css=tr:nth-child(1) .book-img",
+      "targets": [
+        ["css=tr:nth-child(1) .book-img", "css:finder"],
+        ["xpath=//img[@alt='book_image']", "xpath:img"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div/table/tbody/tr/td/a/img", "xpath:idRelative"],
+        ["xpath=//td/a/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b8eedbd8-8009-4d08-b845-15541d04688e",
+      "comment": "",
+      "command": "click",
+      "target": "css=.book-title > input",
+      "targets": [
+        ["css=.book-title > input", "css:finder"],
+        ["xpath=//input[@type='image']", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div[2]/h1/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ad8ab1a6-68d1-4d3c-b638-43d0f6acfc63",
+      "comment": "",
+      "command": "click",
+      "target": "name=list_id",
+      "targets": [
+        ["name=list_id", "name"],
+        ["css=.btn:nth-child(3)", "css:finder"],
+        ["xpath=//button[@name='list_id']", "xpath:attributes"],
+        ["xpath=//div[@id='addToListMenu']/div/div/div[2]/form/button", "xpath:idRelative"],
+        ["xpath=//div[2]/form/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Read')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "bd05be4a-347e-4084-aa73-91e4fac659d3",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ms-auto > .nav-item:nth-child(1) .icon",
+      "targets": [
+        ["css=.ms-auto > .nav-item:nth-child(1) .icon", "css:finder"],
+        ["xpath=//div[@id='header']/div/nav/ul[2]/li/a/img", "xpath:idRelative"],
+        ["xpath=//ul[2]/li/a/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c4e67abf-e920-4bd6-bab7-4b98a0f7c6ec",
+      "comment": "",
+      "command": "assertElementPresent",
+      "target": "css=.justify-content-md-center > .col-sm-6 > #button",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "d34ad811-a9c2-49ff-bdb4-a55923e65b8f",
+      "comment": "",
+      "command": "click",
+      "target": "id=list-button",
+      "targets": [
+        ["id=list-button", "id"],
+        ["css=#list-button", "css:finder"],
+        ["xpath=//button[@id='list-button']", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div/div/div[2]/a/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'My lists')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "1e922bf3-879c-40fa-bea9-6a16aa866161",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=tr:nth-child(5) .remove-book",
+      "targets": [
+        ["css=tr:nth-child(5) .remove-book", "css:finder"],
+        ["xpath=(//button[@type='button'])[5]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div/table/tbody/tr[5]/td[6]/button", "xpath:idRelative"],
+        ["xpath=//tr[5]/td[6]/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "14795ec2-d32f-4a77-bf17-e0ce18cfe236",
+      "comment": "",
+      "command": "click",
+      "target": "css=tr:nth-child(5) .remove-book",
+      "targets": [
+        ["css=tr:nth-child(5) .remove-book", "css:finder"],
+        ["xpath=(//button[@type='button'])[5]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div/table/tbody/tr[5]/td[6]/button", "xpath:idRelative"],
+        ["xpath=//tr[5]/td[6]/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "12488cc4-7821-4622-bac8-aaa54897a6c2",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=tr:nth-child(5) .remove-book",
+      "targets": [
+        ["css=tr:nth-child(5) .remove-book", "css:finder"],
+        ["xpath=(//button[@type='button'])[5]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div/table/tbody/tr[5]/td[6]/button", "xpath:idRelative"],
+        ["xpath=//tr[5]/td[6]/button", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "1157df1c-46f9-4f93-a502-e6f0b2bbdf28",
+      "comment": "",
+      "command": "click",
+      "target": "css=#removeBook .btn:nth-child(5)",
+      "targets": [
+        ["css=#removeBook .btn:nth-child(5)", "css:finder"],
+        ["xpath=(//button[@type='submit'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='removeBook']/div/div/div[3]/form/button[2]", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div/div[3]/form/button[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b9a2d9bf-a3cc-4708-88ae-34a0bb90ffe6",
+      "comment": "",
+      "command": "click",
+      "target": "css=.ms-auto > .nav-item:nth-child(1) .icon",
+      "targets": [
+        ["css=.ms-auto > .nav-item:nth-child(1) .icon", "css:finder"],
+        ["xpath=//div[@id='header']/div/nav/ul[2]/li/a/img", "xpath:idRelative"],
+        ["xpath=//ul[2]/li/a/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "81568a81-d2a5-4b2c-b085-43b7bb348ea1",
+      "comment": "",
+      "command": "assertElementNotPresent",
+      "target": "css=.justify-content-md-center > .col-sm-6 > #button",
+      "targets": [
+        ["id=content", "id"],
+        ["css=#content", "css:finder"],
+        ["xpath=//div[@id='content']", "xpath:attributes"],
+        ["xpath=//div[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c5b512b6-bcec-47ec-98a8-c540a382d452",
+      "comment": "",
+      "command": "click",
+      "target": "css=.nav-item:nth-child(2) .icon",
+      "targets": [
+        ["css=.nav-item:nth-child(2) .icon", "css:finder"],
+        ["xpath=//div[@id='header']/div/nav/ul[2]/li[2]/a/img", "xpath:idRelative"],
+        ["xpath=//li[2]/a/img", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "9168a629-dd66-42b9-91af-1e98f22d5e44",
+    "name": "test_report_number",
+    "commands": [{
+      "id": "bc0fe42d-e24f-4944-b372-046e190a6bf9",
+      "comment": "",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "cc4cad88-19c8-40b7-b473-4f14e56f3965",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "864x693",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "8d0d36b7-0362-4f31-8e21-7859a89c1310",
+      "comment": "",
+      "command": "click",
+      "target": "css=.nav-link > .icon",
+      "targets": [
+        ["css=.nav-link > .icon", "css:finder"],
+        ["xpath=//div[@id='header']/div/nav/ul[2]/li/a/img", "xpath:idRelative"],
+        ["xpath=//a/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c4da020c-1b7b-4089-ac34-6e4f455011f6",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_username",
+      "targets": [
+        ["id=id_username", "id"],
+        ["name=username", "name"],
+        ["css=#id_username", "css:finder"],
+        ["xpath=//input[@id='id_username']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "fd7dba5e-98a6-4a0b-b95d-6ceb603e06a3",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_username",
+      "targets": [
+        ["id=id_username", "id"],
+        ["name=username", "name"],
+        ["css=#id_username", "css:finder"],
+        ["xpath=//input[@id='id_username']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": "hocuvip"
+    }, {
+      "id": "5195608d-9513-4257-8fc1-1023af401d21",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_password",
+      "targets": [
+        ["id=id_password", "id"],
+        ["name=password", "name"],
+        ["css=#id_password", "css:finder"],
+        ["xpath=//input[@id='id_password']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[3]", "xpath:idRelative"],
+        ["xpath=//input[3]", "xpath:position"]
+      ],
+      "value": "lozinkanajjaca"
+    }, {
+      "id": "f7e04b0d-1422-4f69-8b8e-6adb6612f1b0",
+      "comment": "",
+      "command": "click",
+      "target": "id=sign-in-button",
+      "targets": [
+        ["id=sign-in-button", "id"],
+        ["css=#sign-in-button", "css:finder"],
+        ["xpath=//button[@id='sign-in-button']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Sign in')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e364c21c-3af1-4409-92d5-47406f85d0e1",
+      "comment": "",
+      "command": "click",
+      "target": "name=q",
+      "targets": [
+        ["name=q", "name"],
+        ["css=input", "css:finder"],
+        ["xpath=//input[@name='q']", "xpath:attributes"],
+        ["xpath=//div[@id='header']/div/nav/ul/li/form/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f731d4f5-1ec0-4fd0-ac32-07ac2e004f17",
+      "comment": "",
+      "command": "open",
+      "target": "/book/103gCwAAQBAJ/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "27ce09c7-7f4b-458a-9c2a-222f0e53e2b7",
+      "comment": "",
+      "command": "storeText",
+      "target": "css=.text-danger",
+      "targets": [
+        ["css=.text-danger", "css:finder"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div[4]/div[2]/div[4]/div[2]", "xpath:idRelative"],
+        ["xpath=//div[4]/div[2]/div[4]/div[2]", "xpath:position"]
+      ],
+      "value": "before_report"
+    }, {
+      "id": "03e83857-f2db-4a52-a6ef-052897be27a0",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.text-danger",
+      "targets": [],
+      "value": "${before_report}"
+    }, {
+      "id": "1c739e67-02ec-425c-8bd2-60fb142aa88d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.btn-outline-danger",
+      "targets": [
+        ["css=.btn-outline-danger", "css:finder"],
+        ["xpath=//button[@type='button']", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div[4]/div[2]/div[3]/button", "xpath:idRelative"],
+        ["xpath=//div[3]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Report')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "47cd64ef-d218-435e-a197-0f009a0de639",
+      "comment": "",
+      "command": "click",
+      "target": "id=description19",
+      "targets": [
+        ["id=description19", "id"],
+        ["name=description", "name"],
+        ["css=#description19", "css:finder"],
+        ["xpath=//textarea[@id='description19']", "xpath:attributes"],
+        ["xpath=//div[@id='reportModal']/div/div/form/div[2]/textarea", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div/form/div[2]/textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a2478ca1-8c2c-4745-afeb-5c27d8adbbce",
+      "comment": "",
+      "command": "type",
+      "target": "id=description19",
+      "targets": [
+        ["id=description19", "id"],
+        ["name=description", "name"],
+        ["css=#description19", "css:finder"],
+        ["xpath=//textarea[@id='description19']", "xpath:attributes"],
+        ["xpath=//div[@id='reportModal']/div/div/form/div[2]/textarea", "xpath:idRelative"],
+        ["xpath=//div[3]/div/div/form/div[2]/textarea", "xpath:position"]
+      ],
+      "value": "I don't like this review!"
+    }, {
+      "id": "76332483-a8ad-4efa-9e48-e8ae652d1c28",
+      "comment": "",
+      "command": "click",
+      "target": "css=.btn-danger",
+      "targets": [
+        ["css=.btn-danger", "css:finder"],
+        ["xpath=(//button[@type='submit'])[5]", "xpath:attributes"],
+        ["xpath=//div[@id='reportModal']/div/div/form/div[3]/button[2]", "xpath:idRelative"],
+        ["xpath=//div[3]/button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'Submit Report')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "03b27ed8-bc99-41b7-973e-c03ce0d6f075",
+      "comment": "",
+      "command": "assertNotText",
+      "target": "css=.text-danger",
+      "targets": [],
+      "value": "${beofre_report}"
+    }, {
+      "id": "cb695b42-07ce-45e0-a454-8bcb8fff2f60",
+      "comment": "",
+      "command": "click",
+      "target": "css=.nav-item:nth-child(2) .icon",
+      "targets": [
+        ["css=.nav-item:nth-child(2) .icon", "css:finder"],
+        ["xpath=//div[@id='header']/div/nav/ul[2]/li[2]/a/img", "xpath:idRelative"],
+        ["xpath=//li[2]/a/img", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "4fdf065c-c9b8-4c4a-a5cd-91989e7559f7",
+    "name": "test_like_number",
+    "commands": [{
+      "id": "fccc953e-01d9-409f-8701-b7746f86b565",
+      "comment": "",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "def7431b-6f78-4f42-9a78-1e80d48097fc",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "864x693",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "75c11f45-f6d6-4780-ac19-ef85a2b56118",
+      "comment": "",
+      "command": "click",
+      "target": "css=.nav-link > .icon",
+      "targets": [
+        ["css=.nav-link > .icon", "css:finder"],
+        ["xpath=//div[@id='header']/div/nav/ul[2]/li/a/img", "xpath:idRelative"],
+        ["xpath=//a/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "92a17fe3-3de5-44f8-907a-149cedc7ec29",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_username",
+      "targets": [
+        ["id=id_username", "id"],
+        ["name=username", "name"],
+        ["css=#id_username", "css:finder"],
+        ["xpath=//input[@id='id_username']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "40037945-d7af-4b8f-a44c-6fb2d43b1776",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_username",
+      "targets": [
+        ["id=id_username", "id"],
+        ["name=username", "name"],
+        ["css=#id_username", "css:finder"],
+        ["xpath=//input[@id='id_username']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": "hocuvip"
+    }, {
+      "id": "f59b862e-d8aa-4284-976d-e533333b026e",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_password",
+      "targets": [
+        ["id=id_password", "id"],
+        ["name=password", "name"],
+        ["css=#id_password", "css:finder"],
+        ["xpath=//input[@id='id_password']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[3]", "xpath:idRelative"],
+        ["xpath=//input[3]", "xpath:position"]
+      ],
+      "value": "lozinkanajjaca"
+    }, {
+      "id": "5186c630-b2d9-4aa8-9c71-18b187bc40bd",
+      "comment": "",
+      "command": "click",
+      "target": "id=sign-in-button",
+      "targets": [
+        ["id=sign-in-button", "id"],
+        ["css=#sign-in-button", "css:finder"],
+        ["xpath=//button[@id='sign-in-button']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Sign in')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "598b5524-19a3-4f33-9d56-0a1807c0bf27",
+      "comment": "",
+      "command": "click",
+      "target": "name=q",
+      "targets": [
+        ["name=q", "name"],
+        ["css=input", "css:finder"],
+        ["xpath=//input[@name='q']", "xpath:attributes"],
+        ["xpath=//div[@id='header']/div/nav/ul/li/form/input", "xpath:idRelative"],
+        ["xpath=//input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "826c0a7e-bd6c-46d9-b81d-e392cf0f9abe",
+      "comment": "",
+      "command": "open",
+      "target": "/book/103gCwAAQBAJ/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "bb1ea3de-56e2-44ce-90c8-969de8389be3",
+      "comment": "",
+      "command": "storeText",
+      "target": "css=.btn-outline",
+      "targets": [
+        ["css=.btn-outline", "css:finder"],
+        ["xpath=(//button[@type='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div[4]/div[2]/div[4]/div/button", "xpath:idRelative"],
+        ["xpath=//div[4]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'👍 Like (0)')]", "xpath:innerText"]
+      ],
+      "value": "before_like"
+    }, {
+      "id": "092ae2bb-c7e6-483e-bc69-df273b8c7ac8",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.btn-outline",
+      "targets": [
+        ["css=.btn-outline", "css:finder"],
+        ["xpath=(//button[@type='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div[4]/div[2]/div[4]/div/button", "xpath:idRelative"],
+        ["xpath=//div[4]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'👍 Like (0)')]", "xpath:innerText"]
+      ],
+      "value": "${before_like}"
+    }, {
+      "id": "c7a091b0-578d-4be6-a529-739b1adf13c2",
+      "comment": "",
+      "command": "click",
+      "target": "css=.btn-outline",
+      "targets": [
+        ["css=.btn-outline", "css:finder"],
+        ["xpath=(//button[@type='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div[4]/div[2]/div[4]/div/button", "xpath:idRelative"],
+        ["xpath=//div[4]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'👍 Like (0)')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "5fce9d43-cf05-45a4-9023-23aff948f429",
+      "comment": "",
+      "command": "open",
+      "target": "/book/103gCwAAQBAJ/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "78a15551-fbc9-4374-b05e-3ba322468171",
+      "comment": "",
+      "command": "assertNotText",
+      "target": "css=.btn-outline",
+      "targets": [
+        ["css=.btn-outline", "css:finder"],
+        ["xpath=(//button[@type='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div[4]/div[2]/div[4]/div/button", "xpath:idRelative"],
+        ["xpath=//div[4]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'👍 Like (1)')]", "xpath:innerText"]
+      ],
+      "value": "${before_like}"
+    }, {
+      "id": "9119bbcc-338c-4870-9272-637812a1110a",
+      "comment": "",
+      "command": "click",
+      "target": "css=.btn-outline",
+      "targets": [
+        ["css=.btn-outline", "css:finder"],
+        ["xpath=(//button[@type='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div[4]/div[2]/div[4]/div/button", "xpath:idRelative"],
+        ["xpath=//div[4]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'👍 Like (1)')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "d09d3f2b-921f-43b2-8249-9cf02407c516",
+      "comment": "",
+      "command": "open",
+      "target": "/book/103gCwAAQBAJ/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "96af7f2a-5970-4374-bf29-1e951aa0d28c",
+      "comment": "",
+      "command": "assertText",
+      "target": "css=.btn-outline",
+      "targets": [
+        ["css=.btn-outline", "css:finder"],
+        ["xpath=(//button[@type='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div/div[2]/div[4]/div[2]/div[4]/div/button", "xpath:idRelative"],
+        ["xpath=//div[4]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'👍 Like (0)')]", "xpath:innerText"]
+      ],
+      "value": "${before_like}"
+    }, {
+      "id": "46acfe46-ebe2-4fa5-a40c-3a688b0aeb25",
+      "comment": "",
+      "command": "click",
+      "target": "css=.nav-item:nth-child(2) .icon",
+      "targets": [
+        ["css=.nav-item:nth-child(2) .icon", "css:finder"],
+        ["xpath=//div[@id='header']/div/nav/ul[2]/li[2]/a/img", "xpath:idRelative"],
+        ["xpath=//li[2]/a/img", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "2a116fbc-4de1-42ef-9e6c-1f6da2994a85",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["http://127.0.0.1:8000/"],
+  "plugins": []
+}

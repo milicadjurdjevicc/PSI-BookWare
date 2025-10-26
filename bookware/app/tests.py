@@ -1,12 +1,12 @@
+from math import floor
 
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
-from django.test import TestCase
-from selenium import webdriver
-from django.urls import reverse
-from django.core.exceptions import ValidationError
 
-from app.models import User, Book, Review, VipRequest, ReviewReport
+from django.core.exceptions import ValidationError
+from selenium.common import NoSuchElementException
+from selenium.webdriver.support.ui import Select
+
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.test import TestCase
 from django.urls import reverse
@@ -15,6 +15,8 @@ from selenium.webdriver.common.by import By
 import time
 
 from app.models import User, List
+from app import read_books_list
+from app.models import User, Book, Review, VipRequest, ReviewReport, InList
 
 from django.test import TestCase, Client
 from app.models import User, List, VipRequest, ReviewReport, Review, Book
@@ -849,3 +851,137 @@ class SeleniumAddBookToList(StaticLiveServerTestCase):
             self.assertEquals(name.text, expected_names[i])
 
 
+
+
+class SeleniumProfile(StaticLiveServerTestCase):
+
+    def setUp(self):
+        self.browser = webdriver.Firefox()
+        self.appUrl = self.live_server_url + reverse('index')
+
+        self.username = 'test'
+        self.password = 'thisismypass'
+        self.user = User.objects.create_user(username=self.username, password=self.password, email='test@test.com',
+                                             nickname='Test')
+
+    def test_user_data_display(self):
+        self.browser.get(self.appUrl)
+
+        try:
+            logout_button = self.browser.find_element(By.CSS_SELECTOR, 'a[href="/logout/"]')
+            logout_button.click()
+        except NoSuchElementException:
+            pass # nije bio prijavljen
+
+        time.sleep(3)
+
+        login_button = self.browser.find_element(By.CSS_SELECTOR, 'a[href="/signin/"]')
+        login_button.click()
+
+        time.sleep(3)
+
+        username_field = self.browser.find_element(By.ID, 'id_username')
+        username_field.send_keys(self.username)
+        password_field = self.browser.find_element(By.ID, 'id_password')
+        password_field.send_keys(self.password)
+
+        sign_in = self.browser.find_element(By.ID, 'sign-in-button')
+        sign_in.click()
+
+        time.sleep(8)
+
+        profile_button = self.browser.find_element(By.CSS_SELECTOR, 'a[href="/profile/"]')
+        profile_button.click()
+
+        time.sleep(3)
+
+        nickname = self.browser.find_element(By.ID, 'user-nickname')
+        username = self.browser.find_element(By.ID, 'user-username')
+        email = self.browser.find_element(By.ID, 'user-email')
+
+        self.assertEqual(nickname.text, self.user.nickname)
+        self.assertEqual(username.text, self.user.username)
+        self.assertEqual(email.text, self.user.email)
+
+        level = self.browser.find_element(By.ID, 'level-progress').find_element(By.XPATH,'..').find_element(By.TAG_NAME, 'h3')
+
+        import re
+        match = re.search(r"(\d+)$", level.text)
+
+        self.assertEqual(int(match.group(1)), floor(InList.objects.filter(list__user=self.user, list__name=read_books_list).count() / 3))
+
+    def tearDown(self):
+        self.browser.close()
+
+class SeleniumAddReview(StaticLiveServerTestCase):
+
+    def setUp(self):
+        self.browser = webdriver.Firefox()
+        self.appUrl = self.live_server_url + reverse('index')
+
+        self.username = 'test'
+        self.password = 'thisismypass'
+        self.user = User.objects.create_user(username=self.username, password=self.password, email='test@test.com',
+                                             nickname='Test')
+
+    def test_add_review(self):
+        self.browser.get(self.appUrl)
+
+        try:
+            logout_button = self.browser.find_element(By.CSS_SELECTOR, 'a[href="/logout/"]')
+            logout_button.click()
+        except NoSuchElementException:
+            pass # nije bio prijavljen
+
+        time.sleep(3)
+
+        login_button = self.browser.find_element(By.CSS_SELECTOR, 'a[href="/signin/"]')
+        login_button.click()
+
+        time.sleep(3)
+
+        username_field = self.browser.find_element(By.ID, 'id_username')
+        username_field.send_keys(self.username)
+        password_field = self.browser.find_element(By.ID, 'id_password')
+        password_field.send_keys(self.password)
+
+        sign_in = self.browser.find_element(By.ID, 'sign-in-button')
+        sign_in.click()
+
+        time.sleep(8)
+
+        self.browser.get(self.live_server_url + reverse('book_details', args=['oQeTzgEACAAJ']))
+
+        time.sleep(4)
+
+        write_review_button = self.browser.find_element(By.ID, 'toggleReviewBtn')
+        write_review_button.click()
+
+        time.sleep(0.2)
+
+        rating_dropdown = self.browser.find_element(By.ID, 'rating')
+        select = Select(rating_dropdown)
+        select.select_by_value('2')
+
+        comment  = self.browser.find_element(By.ID, 'comment')
+        comment.send_keys("I don't see the point...")
+
+        submit_review = self.browser.find_element(By.ID, 'reviewFormContainer').find_element(By.CSS_SELECTOR, 'button[type="submit"]')
+        submit_review.click()
+
+        time.sleep(3)
+
+        reviews = self.browser.find_elements(By.CSS_SELECTOR, 'div.review-user')
+
+        review_exists = False
+        for review in reviews:
+            nickname = review.find_element(By.ID, 'user-nickname').text.strip()
+
+            if nickname == self.user.nickname:
+                review_exists = True
+                break
+
+        self.assertTrue(review_exists)
+
+    def tearDown(self):
+        self.browser.close()

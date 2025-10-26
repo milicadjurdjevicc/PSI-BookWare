@@ -129,8 +129,10 @@
                                         <img src="{% static 'images/noicon.png' %}" alt="user" class="user-icon" height="40px" width="40px">
                                     {% endif %}
 
-                                    <strong>
+                                    <strong id="user-nickname">
                                         {{ review.review.user.nickname|default:review.review.user.username }}
+                                    </strong>
+                                    <strong>
                                         <span class="badge bg-secondary ms-2" style="font-size: 0.8rem">
                                             Level {{ review.level|floatformat:0}}
                                         </span>
