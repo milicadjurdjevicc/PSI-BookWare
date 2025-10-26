@@ -16,9 +16,380 @@ import time
 
 from app.models import User, List
 
+from django.test import TestCase, Client
+from app.models import User, List, VipRequest, ReviewReport, Review, Book
+from django.urls import resolve, reverse
+
+from app.views import logout
+
 
 # Create your tests here.
 
+class TestSignin(TestCase):
+    def setUp(self):
+        user = User.objects.create_user(username='testUser', password='passwordTest')
+        user.save()
+        self.client=Client()
+
+    def test_signin_success(self):
+        """Sign in successful, valid credentials, redirect to index page"""
+        response = self.client.post(reverse('signin'), {'username': 'testUser', 'password': 'passwordTest'})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('index'))
+
+    def test_signin_invalid_password(self):
+        """Sign in unsuccessful, invalid password"""
+        response = self.client.post(reverse('signin'), {'username': 'testUser', 'password': 'LosaLozinka'})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Podaci koje ste uneli nisu validni!')
+
+    def test_signin_invalid_username(self):
+        """Sign in unsuccessful, invalid username"""
+        response=self.client.post(reverse('signin'), {'username': 'novoIme', 'password': 'passwordTest'})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Podaci koje ste uneli nisu validni!')
+
+    def test_signin_already_signed_in(self):
+        """User is already signed in, redirect to index page"""
+        self.client.login(username='testUser', password='passwordTest')
+        response = self.client.get(reverse('signin'))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('index'))
+
+    def test_signin_get_request(self):
+        response = self.client.get(reverse('signin'))
+        self.assertEqual(response.status_code, 200)
+
+    def tearDown(self):
+        self.client.logout()
+
+class TestRegister(TestCase):
+    def setUp(self):
+        self.client=Client()
+
+    def test_register_success(self):
+        """Registration successful, valid credentials, redirect to index"""
+        response = self.client.post(reverse('register'),
+        {'username': 'testUser', 'email':'test@email.com', 'nickname':'tester', 'private_information':'private_info',
+         'password1': 'passwordTest','password2':'passwordTest'})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('index'))
+        self.assertTrue(User.objects.filter(username='testUser').exists())
+
+    def test_register_passwords_different(self):
+        """Passwords dont match"""
+        response=self.client.post(reverse('register'),
+        {'username': 'testUser', 'email': 'test@email.com', 'nickname': 'tester',
+        'private_information': 'private_info','password1': 'passwordTest', 'password2': 'passwordTest2'})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'The two password fields didn’t match.')
+
+    def test_register_user_already_exists(self):
+        """User is already registered, redirect to register page"""
+        self.client.login(username='testUser', password='passwordTest')
+        response = self.client.post(reverse('register'),{'username': 'testUser', 'email':'test@email.com', 'nickname':'tester', 'private_information':'private_info',
+         'password1': 'passwordTest','password2':'passwordTest'})
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(User.objects.filter(username='testUser').exists())
+
+    def test_register_get_request(self):
+        """GET request"""
+        response = self.client.get(reverse('register'))
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(User.objects.filter(username='testUser').exists())
+
+    def tearDown(self):
+        self.client.logout()
+
+class TestLogout(TestCase):
+    def setUp(self):
+        self.client=Client()
+        self.user=User.objects.create_user(username='testUser', password='passwordTest')
+        self.client.login(username='testUser', password='passwordTest')
+
+    def test_logout_success(self):
+        self.client.logout()
+
+class TestAddList(TestCase):
+    def setUp(self):
+        self.client=Client()
+        self.regular_user=User.objects.create_user(username='regular_user', password='passwordTest1', type=User.UserType.REGULAR)
+        self.vip_user=User.objects.create_user(username='vip_user', password='passwordTest2', type=User.UserType.VIP)
+
+    def test_add_list_success(self):
+        """User is authenticated and vip"""
+        self.client.login(username='vip_user', password='passwordTest2')
+        response = self.client.post(reverse('add_list'), {'list_name': 'MojaLista'})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('lists_view', kwargs={'list_name': 'MojaLista'}))
+        self.assertTrue(List.objects.filter(name='MojaLista', user=self.vip_user).exists())
+
+    def test_add_list_already_exists(self):
+        """List already exists"""
+        self.client.login(username='vip_user', password='passwordTest2')
+        List.objects.create(name='MojaLista', user=self.vip_user)
+        response = self.client.post(reverse('add_list'), {'list_name': 'MojaLista'})
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('lists_view', kwargs={'list_name': 'MojaLista'}))
+        self.assertEqual(List.objects.filter(name='MojaLista', user=self.vip_user).count(), 1)
+
+    def test_add_list_regular_user(self):
+        """Regular user"""
+        self.client.login(username='regular_user', password='passwordTest1')
+        response=self.client.post(reverse('add_list'), {'list_name': 'MojaLista'})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('lists'))
+        self.assertFalse(List.objects.filter(name='MojaLista', user=self.regular_user).exists())
+
+    def test_add_list_not_authenticated(self):
+        """User is not authenticated"""
+        response = self.client.post(reverse('add_list'), {'list_name': 'MojaLista'})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('lists'))
+
+    def test_add_list_get_request(self):
+        """GET request"""
+        self.client.login(username='vip_user', password='passwordTest2')
+        response = self.client.get(reverse('add_list'))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('lists'))
+        self.assertFalse(List.objects.filter(name='MojaLista', user=self.vip_user).exists())
+
+    def tearDown(self):
+        self.client.logout()
+
+class TestRemoveList(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.regular_user = User.objects.create_user(username='regular_user', password='passwordTest1',                                         type=User.UserType.REGULAR)
+        self.vip_user = User.objects.create_user(username='vip_user', password='passwordTest2', type=User.UserType.VIP)
+        self.list1 = List.objects.create(name='Lista1', user=self.vip_user)
+        self.list2 = List.objects.create(name='Lista2', user=self.vip_user)
+
+    def test_remove_list_success(self):
+        """User is authenticated and vip"""
+        self.client.login(username='vip_user', password='passwordTest2')
+        response = self.client.post(reverse('remove_list'), {'list_id': self.list1.id, 'current_list_id': self.list2.id})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('lists_view', kwargs={'list_name': self.list2.name}))
+        self.assertFalse(List.objects.filter(name='Lista1', user=self.vip_user).exists())
+
+    def test_remove_list_current_list(self):
+        """If current list removed, redirect to lists"""
+        self.client.login(username='vip_user', password='passwordTest2')
+        response = self.client.post(reverse('remove_list'), {'list_id': self.list1.id, 'current_list_id': self.list1.id})
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('lists'))
+        self.assertFalse(List.objects.filter(name='Lista1', user=self.vip_user).exists())
+
+    def test_remove_list_not_authenticated(self):
+        """User is not authenticated"""
+        response = self.client.post(reverse('remove_list'), {
+            'list_id': self.list1.id,
+            'current_list_id': self.list2.id
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('lists'))
+        self.assertTrue(List.objects.filter(id=self.list1.id).exists())
+
+    def test_remove_list_get_request(self):
+        """GET request"""
+        self.client.login(username='vip_user', password='passwordTest2')
+        response=self.client.get(reverse('remove_list'))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('lists'))
+        self.assertTrue(List.objects.filter(id=self.list1.id).exists())
+
+    def tearDown(self):
+        self.client.logout()
+
+class TestForgottenPassword(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username='testUser',
+            password='OldPassword123',
+            private_information='secret123'
+        )
+
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username='testUser',
+            password='OldPassword123',
+            private_information='secret123'
+        )
+
+    def test_fp_get_request(self):
+        """GET request — returns the forgotten password form"""
+        response = self.client.get(reverse('forgotten_password'))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'forgotten_password.html')
+        self.assertContains(response, '<form')
+        self.assertContains(response, 'Continue')
+
+    def test_fp_user_does_not_exist(self):
+        """Invalid username — shows correct error message"""
+        response = self.client.post(reverse('forgotten_password'), {
+            'username': 'noUser',
+            'private_information': 'anything'
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "A user with this username doesn't exist", html=True)
+
+    def test_fp_invalid_private_information(self):
+        """Wrong private information"""
+        response = self.client.post(reverse('forgotten_password'), {
+            'username': 'testUser',
+            'private_information': 'wrongInfo'
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "This information isn't valid for this user", html=True)
+        # Lozinka se ne menja
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password('OldPassword123'))
+
+    def test_fp_success(self):
+        """Correct username and private information"""
+        response = self.client.post(reverse('forgotten_password'), {
+            'username': 'testUser',
+            'private_information': 'secret123'
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Your new password is")
+        old_password_hash = self.user.password
+        self.user.refresh_from_db()
+        self.assertNotEqual(self.user.password, old_password_hash)
+
+    def tearDown(self):
+        self.client.logout()
+
+class TestAdminRequest(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.regular_user = User.objects.create_user(
+            username='regular', password='pass123', type=User.UserType.REGULAR
+        )
+        self.admin_user = User.objects.create_user(
+            username='admin', password='adminpass', type=User.UserType.ADMIN, is_staff=True
+        )
+        self.vip_candidate = User.objects.create_user(
+            username='candidate', password='candypass', type=User.UserType.REGULAR
+        )
+        self.vip_request = VipRequest.objects.create(user=self.vip_candidate)
+
+    def test_not_authenticated_redirects_to_index(self):
+        """User is not authenticated"""
+        response = self.client.get(reverse('admin_request'))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('index'))
+
+    def test_regular_user_redirects_to_index(self):
+        """Regulat user"""
+        self.client.login(username='regular', password='pass123')
+        response = self.client.get(reverse('admin_request'))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('index'))
+
+    def test_admin_can_approve_vip_request(self):
+        """Admin approves request"""
+        self.client.login(username='admin', password='adminpass')
+        response = self.client.post(reverse('admin_request'), {
+            'action': 'approve',
+            'id': self.vip_request.id
+        })
+        self.vip_candidate.refresh_from_db()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.vip_candidate.type, User.UserType.VIP)
+        self.assertFalse(VipRequest.objects.filter(user=self.vip_candidate).exists())
+
+    def test_admin_can_deny_vip_request(self):
+        """Admin does not approve request"""
+        self.client.login(username='admin', password='adminpass')
+        response = self.client.post(reverse('admin_request'), {
+            'action': 'deny',
+            'id': self.vip_request.id
+        })
+        self.vip_candidate.refresh_from_db()
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.vip_candidate.type, User.UserType.REGULAR)
+        self.assertFalse(VipRequest.objects.filter(user=self.vip_candidate).exists())
+
+    def test_no_vip_requests_message_displayed(self):
+        """There are no VIP requests"""
+        self.client.login(username='admin', password='adminpass')
+        VipRequest.objects.all().delete()
+        response = self.client.get(reverse('admin_request'))
+        self.assertContains(response, "There are no VIP requests")
+
+    def tearDown(self):
+        self.client.logout()
+
+class TestAdminReport(TestCase):
+    def setUp(self):
+        self.client = Client()
+
+        self.regular_user = User.objects.create_user(
+            username='regular', password='pass123', type=User.UserType.REGULAR
+        )
+
+        self.admin_user = User.objects.create_user(
+            username='admin', password='adminpass', type=User.UserType.ADMIN, is_staff=True
+        )
+        self.book = Book.objects.create(title="Sample Book")
+
+        self.review_author = User.objects.create_user(
+            username='author', password='authorpass'
+        )
+        self.review = Review.objects.create(user=self.review_author, comment="Test review",
+                                            book=self.book, rating=5)
+        self.report = ReviewReport.objects.create(review=self.review, description="Inappropriate")
+
+    def test_not_authenticated_redirects_to_index(self):
+        """User is not authenticated"""
+        response = self.client.get(reverse('admin_report'))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('index'))
+
+    def test_regular_user_redirects_to_index(self):
+        """Regular user"""
+        self.client.login(username='regular', password='pass123')
+        response = self.client.get(reverse('admin_report'))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse('index'))
+
+    def test_admin_can_delete_reported_review(self):
+        """Admin deletes review"""
+        self.client.login(username='admin', password='adminpass')
+        response = self.client.post(reverse('admin_report'), {
+            'action': 'delete',
+            'id': self.report.id
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(Review.objects.filter(id=self.review.id).exists())
+        self.assertFalse(ReviewReport.objects.filter(id=self.report.id).exists())
+
+    def test_admin_can_ignore_report(self):
+        """Admin does not delete review"""
+        self.client.login(username='admin', password='adminpass')
+        response = self.client.post(reverse('admin_report'), {
+            'action': 'ignore',
+            'id': self.report.id
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(Review.objects.filter(id=self.review.id).exists())
+        self.assertFalse(ReviewReport.objects.filter(id=self.report.id).exists())
+
+    def test_no_reports_message_displayed(self):
+        """There is no reports"""
+        self.client.login(username='admin', password='adminpass')
+        ReviewReport.objects.all().delete()
+        response = self.client.get(reverse('admin_report'))
+        self.assertContains(response, "There are no review reports at this time")
+
+    def tearDown(self):
+        self.client.logout()
 class ProfileTest(TestCase):
 
     def test_user_is_authenticated(self):

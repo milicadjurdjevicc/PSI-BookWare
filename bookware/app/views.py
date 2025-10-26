@@ -13,6 +13,7 @@ from django.shortcuts import render, redirect
 import requests
 from django.db.models import Avg
 from django.views.decorators.csrf import csrf_exempt
+from django.contrib import messages
 
 from app import form_labels, default_lists, read_books_list, want_to_read_books_list, reading_books_list
 from app.forms import UserCreationForm, ForgottenPasswordForm
@@ -76,6 +77,8 @@ def register(request):
 
             login(request, user)
             return redirect('index')
+        # else:
+        #     print(form.errors)
     else:
         form = UserCreationForm()
 
@@ -202,8 +205,10 @@ def admin_report(request):
         if action == "delete":
             Review.objects.filter(id=review.id).delete()
             ReviewReport.objects.filter(id=report_id).delete()
+            messages.success(request, "Review successfully deleted.")
         elif action == "ignore":
             ReviewReport.objects.filter(id=report_id).delete()
+            messages.info(request, "Report ignored.")
     reports = ReviewReport.objects.all()
     if len(reports)==0:
         empty = "There are no review reports at this time"
@@ -229,10 +234,15 @@ def admin_request(request):
         request_id = request.POST.get("id")
         r = VipRequest.objects.get(id=request_id)
         user = r.user
+
         if action == "approve":
             user.type = 2
             user.save()
-        VipRequest.objects.filter(user_id=user.id).delete()
+            VipRequest.objects.filter(user_id=user.id).delete()
+            messages.success(request, f"User {user.username} has been promoted to VIP.")
+        elif action == "deny":
+            VipRequest.objects.filter(user_id=user.id).delete()
+            messages.info(request, f"VIP request from {user.username} has been denied.")
     requests = VipRequest.objects.all()
     if len(requests) == 0:
         empty = "There are no VIP requests"
@@ -355,7 +365,7 @@ def book_details(request, book_id):
     lists = List.objects.filter(user=request.user) if request.user.is_authenticated else []
     reviews_with_levels = []
     for review in reviews:
-        reviews_with_levels.append({"review": review, "level": review.user.read_books/3})
+        reviews_with_levels.append({"review": review, "level": floor(review.user.read_books/3)})
 
     sort_option = request.GET.get("sort")
     if sort_option == "level":
@@ -508,6 +518,7 @@ def remove_list(request):
 
     List.objects.filter(id=list_id).delete()
 
+    messages.success(request, f'List was successfully deleted.')
     current_list_id = request.POST.get('current_list_id')
 
     if current_list_id == list_id:

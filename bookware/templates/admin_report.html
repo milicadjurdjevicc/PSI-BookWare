@@ -1,4 +1,5 @@
 {# Milica Đurđević   -   0049/22 #}
+{# Teodora Lazarević - 0136/22 #}
 
 {% extends 'base.html' %}
 {% load static %}
@@ -25,7 +26,14 @@
 {% endblock %}
 
 {% block content %}
-
+    {% if messages %}
+        <div class="alert alert-info">
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+    {% endif %}
+    
     <div class="container">
     {% for r in reports %}
         <div class="row request">
