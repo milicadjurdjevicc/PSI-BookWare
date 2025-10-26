@@ -985,3 +985,82 @@ class SeleniumAddReview(StaticLiveServerTestCase):
 
     def tearDown(self):
         self.browser.close()
+
+class SeleniumChangeProfile(StaticLiveServerTestCase):
+
+    def setUp(self):
+        self.browser = webdriver.Firefox()
+        self.appUrl = self.live_server_url + reverse('index')
+
+        self.username = 'test'
+        self.password = 'thisismypass'
+        self.user = User.objects.create_user(username=self.username, password=self.password, email='test@test.com',
+                                             nickname='Test')
+
+    def test_user_data_display(self):
+        self.browser.get(self.appUrl)
+
+        try:
+            logout_button = self.browser.find_element(By.CSS_SELECTOR, 'a[href="/logout/"]')
+            logout_button.click()
+        except NoSuchElementException:
+            pass # nije bio prijavljen
+
+        time.sleep(3)
+
+        login_button = self.browser.find_element(By.CSS_SELECTOR, 'a[href="/signin/"]')
+        login_button.click()
+
+        time.sleep(3)
+
+        username_field = self.browser.find_element(By.ID, 'id_username')
+        username_field.send_keys(self.username)
+        password_field = self.browser.find_element(By.ID, 'id_password')
+        password_field.send_keys(self.password)
+
+        sign_in = self.browser.find_element(By.ID, 'sign-in-button')
+        sign_in.click()
+
+        time.sleep(8)
+
+        profile_button = self.browser.find_element(By.CSS_SELECTOR, 'a[href="/profile/"]')
+        profile_button.click()
+
+        time.sleep(3)
+
+        nickname = self.browser.find_element(By.ID, 'user-nickname')
+        username = self.browser.find_element(By.ID, 'user-username')
+        email = self.browser.find_element(By.ID, 'user-email')
+
+        self.assertEqual(nickname.text, self.user.nickname)
+        self.assertEqual(username.text, self.user.username)
+        self.assertEqual(email.text, self.user.email)
+
+        new_nickname = 'MyNewestNick'
+        new_username = 'newtest'
+        new_email = 'testnew@test.com'
+
+        edit_button = self.browser.find_element(By.CLASS_NAME, 'edit-profile-button')
+        edit_button.click()
+
+        time.sleep(1)
+
+        modal = self.browser.find_element(By.ID, 'edit-user-modal')
+        modal.find_element(By.ID, 'nickname').send_keys(new_nickname)
+        modal.find_element(By.ID, 'username').send_keys(new_username)
+        modal.find_element(By.ID, 'email').send_keys(new_email)
+
+        modal.find_element(By.ID, 'edit-button').click()
+
+        time.sleep(3)
+
+        nickname = self.browser.find_element(By.ID, 'user-nickname')
+        username = self.browser.find_element(By.ID, 'user-username')
+        email = self.browser.find_element(By.ID, 'user-email')
+
+        self.assertEqual(nickname.text, new_nickname)
+        self.assertEqual(username.text, new_username)
+        self.assertEqual(email.text, new_email)
+
+    def tearDown(self):
+        self.browser.close()

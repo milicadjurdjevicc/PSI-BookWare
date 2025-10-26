@@ -683,6 +683,410 @@
       ],
       "value": ""
     }]
+  }, {
+    "id": "ad7de24c-a933-47a8-9b4d-453312b814a5",
+    "name": "test_change_password",
+    "commands": [{
+      "id": "8bd4c951-e720-40a1-b1d0-4184f947c60c",
+      "comment": "",
+      "command": "open",
+      "target": "/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "b1c0620e-4560-4cfe-a6d9-203480a6c74d",
+      "comment": "",
+      "command": "click",
+      "target": "css=.nav-link > .icon",
+      "targets": [
+        ["css=.nav-link > .icon", "css:finder"],
+        ["xpath=//div[@id='header']/div/nav/ul[2]/li/a/img", "xpath:idRelative"],
+        ["xpath=//a/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "2c787f18-465e-4ff1-9315-d6bcf834eb1b",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_username",
+      "targets": [
+        ["id=id_username", "id"],
+        ["name=username", "name"],
+        ["css=#id_username", "css:finder"],
+        ["xpath=//input[@id='id_username']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "12597bf1-4bc3-42cf-8ab3-71be92fde6a7",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_username",
+      "targets": [
+        ["id=id_username", "id"],
+        ["name=username", "name"],
+        ["css=#id_username", "css:finder"],
+        ["xpath=//input[@id='id_username']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": "hocuvip"
+    }, {
+      "id": "0c293544-8a51-4f16-8c9a-c75d4ec369de",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_password",
+      "targets": [
+        ["id=id_password", "id"],
+        ["name=password", "name"],
+        ["css=#id_password", "css:finder"],
+        ["xpath=//input[@id='id_password']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[3]", "xpath:idRelative"],
+        ["xpath=//input[3]", "xpath:position"]
+      ],
+      "value": "lozinkanajjaca"
+    }, {
+      "id": "c46d28ab-d082-4de9-b537-b7795870fe2e",
+      "comment": "",
+      "command": "click",
+      "target": "id=sign-in-button",
+      "targets": [
+        ["id=sign-in-button", "id"],
+        ["css=#sign-in-button", "css:finder"],
+        ["xpath=//button[@id='sign-in-button']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Sign in')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "bebd4298-e0c9-47ef-ab62-cc85fc52f4de",
+      "comment": "",
+      "command": "click",
+      "target": "css=.nav-item:nth-child(1) .icon",
+      "targets": [
+        ["css=.nav-item:nth-child(1) .icon", "css:finder"],
+        ["xpath=//div[@id='header']/div/nav/ul[2]/li/a/img", "xpath:idRelative"],
+        ["xpath=//a/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "59fbbc4e-ab7f-4539-9112-27fec193ceba",
+      "comment": "",
+      "command": "click",
+      "target": "css=.col-sm-6 > #button",
+      "targets": [
+        ["css=.col-sm-6 > #button", "css:finder"],
+        ["xpath=(//button[@id='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div[3]/div/div[3]/div/button", "xpath:idRelative"],
+        ["xpath=//div[3]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Change password')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "69f5b54d-a349-4c62-9902-fd95ac5be341",
+      "comment": "",
+      "command": "click",
+      "target": "id=current-password",
+      "targets": [
+        ["id=current-password", "id"],
+        ["css=#current-password", "css:finder"],
+        ["xpath=//input[@id='current-password']", "xpath:attributes"],
+        ["xpath=(//tr[@id='first']/td[2]/input)[2]", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr/td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c1cfc74a-0d74-49db-9632-b8b338740478",
+      "comment": "",
+      "command": "type",
+      "target": "id=current-password",
+      "targets": [
+        ["id=current-password", "id"],
+        ["css=#current-password", "css:finder"],
+        ["xpath=//input[@id='current-password']", "xpath:attributes"],
+        ["xpath=(//tr[@id='first']/td[2]/input)[2]", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr/td[2]/input", "xpath:position"]
+      ],
+      "value": "lozinkanajjaca"
+    }, {
+      "id": "aa5f9637-ed38-460e-86fc-5f130f243908",
+      "comment": "",
+      "command": "click",
+      "target": "id=new-password1",
+      "targets": [
+        ["id=new-password1", "id"],
+        ["css=#new-password1", "css:finder"],
+        ["xpath=//input[@id='new-password1']", "xpath:attributes"],
+        ["xpath=//div[@id='passwordChange']/div/form/div[2]/table/tbody/tr[2]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr[2]/td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "b0086fb2-5eb1-4b6e-862b-27a830d3bf8f",
+      "comment": "",
+      "command": "type",
+      "target": "id=new-password1",
+      "targets": [
+        ["id=new-password1", "id"],
+        ["css=#new-password1", "css:finder"],
+        ["xpath=//input[@id='new-password1']", "xpath:attributes"],
+        ["xpath=//div[@id='passwordChange']/div/form/div[2]/table/tbody/tr[2]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr[2]/td[2]/input", "xpath:position"]
+      ],
+      "value": "lozinkanajjacaNOVA"
+    }, {
+      "id": "69394e60-c5d6-4ac6-8dfa-afb24e7b6098",
+      "comment": "",
+      "command": "click",
+      "target": "id=new-password2",
+      "targets": [
+        ["id=new-password2", "id"],
+        ["css=#new-password2", "css:finder"],
+        ["xpath=//input[@id='new-password2']", "xpath:attributes"],
+        ["xpath=//div[@id='passwordChange']/div/form/div[2]/table/tbody/tr[3]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr[3]/td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "03c86744-548a-489c-8039-98caebd66241",
+      "comment": "",
+      "command": "type",
+      "target": "id=new-password2",
+      "targets": [
+        ["id=new-password2", "id"],
+        ["css=#new-password2", "css:finder"],
+        ["xpath=//input[@id='new-password2']", "xpath:attributes"],
+        ["xpath=//div[@id='passwordChange']/div/form/div[2]/table/tbody/tr[3]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr[3]/td[2]/input", "xpath:position"]
+      ],
+      "value": "lozinkanajjacaNOVA"
+    }, {
+      "id": "dde8077e-56e4-401a-8403-4c7b7b227fd0",
+      "comment": "",
+      "command": "click",
+      "target": "id=password-button",
+      "targets": [
+        ["id=password-button", "id"],
+        ["css=#password-button", "css:finder"],
+        ["xpath=//button[@id='password-button']", "xpath:attributes"],
+        ["xpath=//div[@id='passwordChange']/div/form/div[3]/button[2]", "xpath:idRelative"],
+        ["xpath=//div[3]/button[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "e468ce46-5613-4ff0-b794-a53b18885fbf",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_username",
+      "targets": [
+        ["id=id_username", "id"],
+        ["name=username", "name"],
+        ["css=#id_username", "css:finder"],
+        ["xpath=//input[@id='id_username']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "3b0c8a63-4737-4adc-b0bf-9ed44fcb5805",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_username",
+      "targets": [
+        ["id=id_username", "id"],
+        ["name=username", "name"],
+        ["css=#id_username", "css:finder"],
+        ["xpath=//input[@id='id_username']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[2]", "xpath:idRelative"],
+        ["xpath=//input[2]", "xpath:position"]
+      ],
+      "value": "hocuvip"
+    }, {
+      "id": "717d5619-cb33-4a66-98c5-31895a4f7b70",
+      "comment": "",
+      "command": "click",
+      "target": "id=id_password",
+      "targets": [
+        ["id=id_password", "id"],
+        ["name=password", "name"],
+        ["css=#id_password", "css:finder"],
+        ["xpath=//input[@id='id_password']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[3]", "xpath:idRelative"],
+        ["xpath=//input[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "961a2e42-c57e-4254-a7a5-ae45774d7fb9",
+      "comment": "",
+      "command": "type",
+      "target": "id=id_password",
+      "targets": [
+        ["id=id_password", "id"],
+        ["name=password", "name"],
+        ["css=#id_password", "css:finder"],
+        ["xpath=//input[@id='id_password']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/input[3]", "xpath:idRelative"],
+        ["xpath=//input[3]", "xpath:position"]
+      ],
+      "value": "lozinkanajjacaNOVA"
+    }, {
+      "id": "e0774fa7-9f1a-4956-ba2c-0cfe622a2f8a",
+      "comment": "",
+      "command": "click",
+      "target": "id=sign-in-button",
+      "targets": [
+        ["id=sign-in-button", "id"],
+        ["css=#sign-in-button", "css:finder"],
+        ["xpath=//button[@id='sign-in-button']", "xpath:attributes"],
+        ["xpath=//div[@id='registration']/form/button", "xpath:idRelative"],
+        ["xpath=//button", "xpath:position"],
+        ["xpath=//button[contains(.,'Sign in')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "056c01a6-20b7-43a1-ae69-50f27588837d",
+      "comment": "",
+      "command": "click",
+      "target": "css=#profile-link > .icon",
+      "targets": [
+        ["css=#profile-link > .icon", "css:finder"],
+        ["xpath=//a[@id='profile-link']/img", "xpath:idRelative"],
+        ["xpath=//a/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c6a8dc69-3c35-4ce0-bc91-a40874b7bf17",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.col-sm-6 > #button",
+      "targets": [
+        ["css=.col-sm-6 > #button", "css:finder"],
+        ["xpath=(//button[@id='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div[3]/div/div[3]/div/button", "xpath:idRelative"],
+        ["xpath=//div[3]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Change password')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "7929b1bb-082e-4b83-9ec7-dd3d088485bf",
+      "comment": "",
+      "command": "click",
+      "target": "css=.col-sm-6 > #button",
+      "targets": [
+        ["css=.col-sm-6 > #button", "css:finder"],
+        ["xpath=(//button[@id='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div[3]/div/div[3]/div/button", "xpath:idRelative"],
+        ["xpath=//div[3]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Change password')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e62b8452-deec-411a-8b83-8fceb71d80c5",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=.col-sm-6 > #button",
+      "targets": [
+        ["css=.col-sm-6 > #button", "css:finder"],
+        ["xpath=(//button[@id='button'])[2]", "xpath:attributes"],
+        ["xpath=//div[@id='content']/div/div[3]/div/div[3]/div/button", "xpath:idRelative"],
+        ["xpath=//div[3]/div/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Change password')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "f4ff5c76-524f-4655-99b0-bc19a4bc8bdc",
+      "comment": "",
+      "command": "click",
+      "target": "id=current-password",
+      "targets": [
+        ["id=current-password", "id"],
+        ["css=#current-password", "css:finder"],
+        ["xpath=//input[@id='current-password']", "xpath:attributes"],
+        ["xpath=(//tr[@id='first']/td[2]/input)[2]", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr/td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "ae759600-76b8-4b8e-a8f5-e285ddee6bd3",
+      "comment": "",
+      "command": "type",
+      "target": "id=current-password",
+      "targets": [
+        ["id=current-password", "id"],
+        ["css=#current-password", "css:finder"],
+        ["xpath=//input[@id='current-password']", "xpath:attributes"],
+        ["xpath=(//tr[@id='first']/td[2]/input)[2]", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr/td[2]/input", "xpath:position"]
+      ],
+      "value": "lozinkanajjacaNOVA"
+    }, {
+      "id": "c4e4326e-3588-4327-81ac-b19821bfcd61",
+      "comment": "",
+      "command": "click",
+      "target": "id=new-password1",
+      "targets": [
+        ["id=new-password1", "id"],
+        ["css=#new-password1", "css:finder"],
+        ["xpath=//input[@id='new-password1']", "xpath:attributes"],
+        ["xpath=//div[@id='passwordChange']/div/form/div[2]/table/tbody/tr[2]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr[2]/td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "f85aa772-80e9-4ba5-bd10-6ac19e15e728",
+      "comment": "",
+      "command": "type",
+      "target": "id=new-password1",
+      "targets": [
+        ["id=new-password1", "id"],
+        ["css=#new-password1", "css:finder"],
+        ["xpath=//input[@id='new-password1']", "xpath:attributes"],
+        ["xpath=//div[@id='passwordChange']/div/form/div[2]/table/tbody/tr[2]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr[2]/td[2]/input", "xpath:position"]
+      ],
+      "value": "lozinkanajjaca"
+    }, {
+      "id": "446ab286-e581-4b89-90ba-8676a732fc18",
+      "comment": "",
+      "command": "click",
+      "target": "id=new-password2",
+      "targets": [
+        ["id=new-password2", "id"],
+        ["css=#new-password2", "css:finder"],
+        ["xpath=//input[@id='new-password2']", "xpath:attributes"],
+        ["xpath=//div[@id='passwordChange']/div/form/div[2]/table/tbody/tr[3]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr[3]/td[2]/input", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "8f27c7e4-e0e3-44c3-87e2-85084b89d834",
+      "comment": "",
+      "command": "type",
+      "target": "id=new-password2",
+      "targets": [
+        ["id=new-password2", "id"],
+        ["css=#new-password2", "css:finder"],
+        ["xpath=//input[@id='new-password2']", "xpath:attributes"],
+        ["xpath=//div[@id='passwordChange']/div/form/div[2]/table/tbody/tr[3]/td[2]/input", "xpath:idRelative"],
+        ["xpath=//div[2]/table/tbody/tr[3]/td[2]/input", "xpath:position"]
+      ],
+      "value": "lozinkanajjaca"
+    }, {
+      "id": "5899b365-fddd-41a8-9664-1a81d9536fbd",
+      "comment": "",
+      "command": "click",
+      "target": "id=password-button",
+      "targets": [
+        ["id=password-button", "id"],
+        ["css=#password-button", "css:finder"],
+        ["xpath=//button[@id='password-button']", "xpath:attributes"],
+        ["xpath=//div[@id='passwordChange']/div/form/div[3]/button[2]", "xpath:idRelative"],
+        ["xpath=//div[3]/button[2]", "xpath:position"]
+      ],
+      "value": ""
+    }]
   }],
   "suites": [{
     "id": "2a116fbc-4de1-42ef-9e6c-1f6da2994a85",
