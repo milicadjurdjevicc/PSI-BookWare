@@ -48,7 +48,7 @@
                                 {% block default-header-content-right %}
                                     {% if request.user.is_authenticated %}
                                         <li class="nav-item">
-                                            <a href="{% url 'profile' %}" class="nav-link">
+                                            <a href="{% url 'profile' %}" class="nav-link" id = "profile-link">
                                                 <img src="{% static 'images/user.png' %}" alt="" class="icon">
                                             </a>
                                         </li>

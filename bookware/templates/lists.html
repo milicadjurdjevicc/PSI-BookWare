@@ -25,7 +25,7 @@
                         {% for list in lists %}
                             <li>
                                 <div class="d-flex nav-link {% if list == current_list %} active {% endif %} list-nav-link">
-                                    <a href="{% if list == current_list %}#{% else %}{% url 'lists_view' list.name %}{% endif %}">{{ list.name }}</a>
+                                    <a href="{% if list == current_list %}#{% else %}{% url 'lists_view' list.name %}{% endif %}" class="list-name">{{ list.name }}</a>
                                     {% if not list.default_list %}
                                         <form method="POST" action="{% url 'remove_list' %}">
                                             <button type="button" class="remove-list btn btn-secondary"  data-bs-toggle="modal" data-bs-target="#removeList" data-list-id="{{ list.id }}" data-list-name="{{ list.name }}">✕</button>

@@ -1,3 +1,4 @@
+
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from django.test import TestCase
@@ -6,6 +7,14 @@ from django.urls import reverse
 from django.core.exceptions import ValidationError
 
 from app.models import User, Book, Review, VipRequest, ReviewReport
+from django.contrib.staticfiles.testing import StaticLiveServerTestCase
+from django.test import TestCase
+from django.urls import reverse
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+import time
+
+from app.models import User, List
 
 
 # Create your tests here.
@@ -365,3 +374,107 @@ class LikeReviewTest(TestCase):
 
     def tearDown(self):
         self.client.logout()
+
+# Selenium Web Driver tests
+
+
+class SeleniumAddBookToList(StaticLiveServerTestCase):
+    def setUp(self):
+        self.browser = webdriver.Firefox()
+        self.appUrl = self.live_server_url + "/lists"
+
+    def tearDown(self):
+        self.browser.close()
+
+    def test_unregistered(self):
+        response = self.client.get(reverse('lists'))
+        self.assertEquals(response.status_code, 302)
+
+    def test_registered(self):
+        #napravi korisnika
+        user = User.objects.create(username='korisnik')
+        user.type = 1
+        user.set_password('lozinkica')
+        user.save()
+
+        read_list = List.objects.create(user=user)
+        read_list.name = "Read"
+        read_list.save()
+        reading_list = List.objects.create(user=user)
+        reading_list.name = "Reading"
+        reading_list.save()
+        want_list = List.objects.create(user=user)
+        want_list.name = "Want to read"
+        want_list.save()
+
+        self.browser.get(self.appUrl)
+
+        username = self.browser.find_element(By.NAME, 'username')
+        username.send_keys("korisnik")
+        password = self.browser.find_element(By.NAME, 'password')
+        password.send_keys("lozinkica")
+        submit = self.browser.find_element(By.ID, 'sign-in-button')
+        submit.click()
+        time.sleep(3)
+
+        profile = self.browser.find_element(By.ID, 'profile-link')
+        profile.click()
+        time.sleep(3)
+
+        lists_button = self.browser.find_element(By.ID, 'list-button')
+        lists_button.click()
+        time.sleep(3)
+
+        list_names = self.browser.find_elements(By.CLASS_NAME, 'list-name')
+        self.assertEquals(len(list_names), 3)
+
+        expected_names = ["Read", "Reading", "Want to read"]
+        for i, name in enumerate(list_names):
+            self.assertEquals(name.text, expected_names[i])
+
+    def test_vip(self):
+        #napravi korisnika
+        user = User.objects.create(username='korisnik')
+        user.type = 2
+        user.set_password('lozinkica')
+        user.save()
+
+        read_list = List.objects.create(user=user)
+        read_list.name = "Read"
+        read_list.save()
+        reading_list = List.objects.create(user=user)
+        reading_list.name = "Reading"
+        reading_list.save()
+        want_list = List.objects.create(user=user)
+        want_list.name = "Want to read"
+        want_list.save()
+
+        self.browser.get(self.appUrl)
+
+        username = self.browser.find_element(By.NAME, 'username')
+        username.send_keys("korisnik")
+        password = self.browser.find_element(By.NAME, 'password')
+        password.send_keys("lozinkica")
+        submit = self.browser.find_element(By.ID, 'sign-in-button')
+        submit.click()
+        time.sleep(3)
+
+        profile = self.browser.find_element(By.ID, 'profile-link')
+        profile.click()
+        time.sleep(3)
+
+        lists_button = self.browser.find_element(By.ID, 'list-button')
+        lists_button.click()
+        time.sleep(3)
+
+        #ovde dodaj potrazi dugme za dodavanje liste
+        add_list_button = self.browser.find_element(By.CLASS_NAME, 'add-list')
+
+        list_names = self.browser.find_elements(By.CLASS_NAME, 'list-name')
+        self.assertEquals(len(list_names), 3)
+
+        expected_names = ["Read", "Reading", "Want to read"]
+        for i, name in enumerate(list_names):
+            self.assertEquals(name.text, expected_names[i])
+
+
