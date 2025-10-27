@@ -851,6 +851,210 @@ class SeleniumAddBookToList(StaticLiveServerTestCase):
             self.assertEquals(name.text, expected_names[i])
 
 
+class SeleniumTestSignin(StaticLiveServerTestCase):
+    def setUp(self):
+        self.browser = webdriver.Firefox()
+        self.appUrl = self.live_server_url + "/signin"
+        user=User.objects.create(username='testUser')
+        user.set_password('testPass')
+        user.save()
+
+    def tearDown(self):
+        self.browser.close()
+
+    def test_signin_success(self):
+        self.browser.get(self.appUrl)
+        username_input=self.browser.find_element(By.NAME, 'username')
+        username_input.send_keys("testUser")
+        password_input=self.browser.find_element(By.NAME, 'password')
+        password_input.send_keys("testPass")
+        submit_button=self.browser.find_element(By.ID, 'sign-in-button')
+        submit_button.click()
+        time.sleep(5)
+        self.assertIn(reverse('index'), self.browser.current_url)
+
+    def test_signin_wrong_password(self):
+        self.browser.get(self.appUrl)
+        username_input=self.browser.find_element(By.NAME, 'username')
+        username_input.send_keys("testUser")
+        password_input=self.browser.find_element(By.NAME, 'password')
+        password_input.send_keys("badPass")
+        submit_button=self.browser.find_element(By.ID, 'sign-in-button')
+        submit_button.click()
+        time.sleep(5)
+        error_output=self.browser.find_element(By.CLASS_NAME, 'error')
+        self.assertEqual(error_output.text, "Podaci koje ste uneli nisu validni!")
+
+    def test_signin_user_does_not_exist(self):
+        self.browser.get(self.appUrl)
+        username_input=self.browser.find_element(By.NAME, 'username')
+        username_input.send_keys("badUser")
+        password_input=self.browser.find_element(By.NAME, 'password')
+        password_input.send_keys("badPass")
+        submit_button=self.browser.find_element(By.ID, 'sign-in-button')
+        submit_button.click()
+        time.sleep(5)
+        error_output=self.browser.find_element(By.CLASS_NAME, 'error')
+        self.assertEqual(error_output.text, "Podaci koje ste uneli nisu validni!")
+
+class SeleniumTestRegister(StaticLiveServerTestCase):
+    def setUp(self):
+        self.browser = webdriver.Firefox()
+        self.appUrl = self.live_server_url + "/register"
+        self.existing_user = User.objects.create(username='existingUser')
+        self.existing_user.set_password('existingPass')
+        self.existing_user.save()
+
+    def tearDown(self):
+        self.browser.close()
+
+    def test_register_success(self):
+        self.browser.get(self.appUrl)
+        self.browser.find_element(By.NAME, 'username').send_keys("newUser")
+        self.browser.find_element(By.NAME, 'password1').send_keys("TestPass123")
+        self.browser.find_element(By.NAME, 'password2').send_keys("TestPass123")
+        self.browser.find_element(By.NAME, 'private_information').send_keys("privateInfo")
+        self.browser.find_element(By.NAME, 'email').send_keys("newuser@example.com")
+        self.browser.find_element(By.NAME, 'nickname').send_keys("Newbie")
+        self.browser.find_element(By.ID, 'register-button').click()
+        time.sleep(5)
+        self.assertIn(reverse('index'), self.browser.current_url)
+
+    def test_register_password_mismatch(self):
+        self.browser.get(self.appUrl)
+        self.browser.find_element(By.NAME, 'username').send_keys("newUser")
+        self.browser.find_element(By.NAME, 'password1').send_keys("TestPass123")
+        self.browser.find_element(By.NAME, 'password2').send_keys("WrongPass123")
+        self.browser.find_element(By.NAME, 'private_information').send_keys("privateInfo")
+        self.browser.find_element(By.NAME, 'email').send_keys("newuser@example.com")
+        self.browser.find_element(By.NAME, 'nickname').send_keys("Newbie")
+        self.browser.find_element(By.ID, 'register-button').click()
+        time.sleep(5)
+        error_output = self.browser.find_element(By.CLASS_NAME, 'error')
+        self.assertIn("The data you entered is not valid!", error_output.text)
+
+    def test_register_existing_username(self):
+        self.browser.get(self.appUrl)
+        self.browser.find_element(By.NAME, 'username').send_keys("existingUser")
+        self.browser.find_element(By.NAME, 'password1').send_keys("AnotherPass123")
+        self.browser.find_element(By.NAME, 'password2').send_keys("AnotherPass123")
+        self.browser.find_element(By.NAME, 'private_information').send_keys("privateInfo")
+        self.browser.find_element(By.NAME, 'email').send_keys("someone@example.com")
+        self.browser.find_element(By.NAME, 'nickname').send_keys("Someone")
+        self.browser.find_element(By.ID, 'register-button').click()
+        time.sleep(5)
+        error_output = self.browser.find_element(By.CLASS_NAME, 'error')
+        self.assertIn("The data you entered is not valid!", error_output.text)
+
+class SeleniumTestLogout(StaticLiveServerTestCase):
+    def setUp(self):
+        self.browser = webdriver.Firefox()
+        self.appUrl = self.live_server_url + "/logout"
+        user=User.objects.create(username='testUser')
+        user.set_password('testPass')
+        user.save()
+
+    def loginUser(self):
+        self.browser.get(self.live_server_url + "/signin")
+        self.browser.find_element(By.NAME, 'username').send_keys("testUser")
+        self.browser.find_element(By.NAME, 'password').send_keys("testPass")
+        self.browser.find_element(By.ID, 'sign-in-button').click()
+        time.sleep(5)
+
+    def test_logout_user(self):
+        self.loginUser()
+        self.browser.get(self.appUrl)
+        time.sleep(5)
+        self.assertIn(reverse('signin'), self.browser.current_url)
+
+    def tearDown(self):
+        self.browser.close()
+
+class SeleniumTestAddLists(StaticLiveServerTestCase):
+    def setUp(self):
+        self.browser = webdriver.Firefox()
+        self.appUrl = self.live_server_url + "/add_lists"
+        self.user=User.objects.create(username='testUser', type=User.UserType.VIP)
+        self.user.set_password('testPass')
+        self.user.save()
+
+        self.list=List.objects.create(name='testList', user=self.user)
+        self.list.save()
+
+    def tearDown(self):
+        self.browser.close()
+
+    def login_user(self):
+        self.browser.get(self.live_server_url + "/signin")
+        self.browser.find_element(By.NAME, 'username').send_keys('testUser')
+        self.browser.find_element(By.NAME, 'password').send_keys('testPass')
+        self.browser.find_element(By.ID, 'sign-in-button').click()
+        time.sleep(5)
+
+    def test_add_new_list_successful(self):
+        self.login_user()
+
+        self.browser.get(self.live_server_url + "/lists/"+ self.list.name)
+
+        add_list_button=self.browser.find_element(By.CLASS_NAME, "add-list")
+        add_list_button.click()
+        time.sleep(5)
+        list_name_input=self.browser.find_element(By.NAME, "list_name")
+        list_name_input.send_keys("NovaLista")
+
+        confirm_button = self.browser.find_element(By.XPATH, "//div[@id='addList']//button[text()='Confirm']")
+        confirm_button.click()
+        time.sleep(5)
+        self.assertTrue(List.objects.filter(user_id=self.user.id, name="NovaLista").exists())
+
+    def test_add_new_list_list_exists(self):
+        self.login_user()
+        self.browser.get(self.live_server_url + "/lists/"+ self.list.name)
+        add_list_button=self.browser.find_element(By.CLASS_NAME, "add-list")
+        add_list_button.click()
+        time.sleep(5)
+        list_name_input=self.browser.find_element(By.NAME, "list_name")
+        list_name_input.send_keys(self.list.name)
+        confirm_button = self.browser.find_element(By.XPATH, "//div[@id='addList']//button[text()='Confirm']")
+        confirm_button.click()
+        time.sleep(5)
+        self.assertEqual(List.objects.filter(user_id=self.user.id, name=self.list.name).count(),1)
+
+class SeleniumTestRemoveLists(StaticLiveServerTestCase):
+    def setUp(self):
+        self.browser = webdriver.Firefox()
+        self.appUrl = self.live_server_url + "/remove_list"
+        self.user=User.objects.create(username='testUser', type=User.UserType.VIP)
+        self.user.set_password('testPass')
+        self.user.save()
+
+        self.list=List.objects.create(name='testList', user=self.user)
+        self.list.save()
+
+    def tearDown(self):
+        self.browser.close()
+
+    def login_user(self):
+        self.browser.get(self.live_server_url + "/signin")
+        self.browser.find_element(By.NAME, 'username').send_keys('testUser')
+        self.browser.find_element(By.NAME, 'password').send_keys('testPass')
+        self.browser.find_element(By.ID, 'sign-in-button').click()
+        time.sleep(5)
+
+    def test_remove_list_via_modal(self):
+        self.login_user()
+        self.browser.get(self.live_server_url + "/lists/"+ self.list.name)
+        remove_button=self.browser.find_element(By.CLASS_NAME, "remove-list")
+        remove_button.click()
+
+        time.sleep(5)
+        confirm_button = self.browser.find_element(By.XPATH, "//div[@id='removeList']//button[text()='Yes']")
+        confirm_button.click()
+        time.sleep(5)
+        self.assertFalse(List.objects.filter(name=self.list.name, user=self.user).exists())
+
+
+
 
 
 class SeleniumProfile(StaticLiveServerTestCase):

@@ -1,0 +1,7 @@
+Alati koje smo koristili pri izradi projekta su:
+- PyCharm
+- MySQL Workbench
+- VS Code
+- Star UML
+- git
+- Microsoft Word

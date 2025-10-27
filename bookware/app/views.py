@@ -14,7 +14,7 @@ import requests
 from django.db.models import Avg
 from django.views.decorators.csrf import csrf_exempt
 from django.contrib import messages
-
+from math import floor
 from app import form_labels, default_lists, read_books_list, want_to_read_books_list, reading_books_list
 from app.forms import UserCreationForm, ForgottenPasswordForm
 
@@ -130,7 +130,7 @@ def index(request):
         admin = True
         return redirect("admin_request")
 
-    api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
+    api_key = "AIzaSyDjYoCKvt0xPbMEdjuwTxKG333aWdGNc0U"
 
     query = request.GET.get("q")
 
