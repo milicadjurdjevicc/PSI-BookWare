@@ -2,8 +2,8 @@ body{
     background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1470&q=80');
     scrollbar-width: none;
     max-width: 100%;
-    /*color: #EBDABE;*/
-    font-family: "Lexend", sans-serif;
+    font-family: "Lexend", sans-serif !important;
+    padding-top: 60px;
 }
 
 html{
@@ -15,10 +15,6 @@ html{
     font-size: 22px;
     font-weight: bold;
     height: 60px;
-    /* top: 0;
-    left: 5px;
-    right: 0;
-    position: fixed; */
 }
 
 #content{
@@ -62,7 +58,6 @@ label{
 
 .footer{
     background-color: white;
-    /*vertical-align: bottom !important;*/
 }
 
 a{
@@ -89,8 +84,7 @@ a:hover{
 
 .profile-section{
     padding: 30px 0;
-    border: 2px solid black;
-    border-radius: 20px;
+    border-radius: 10px;
     background-color: #f1edd9;
     min-width: fit-content;
     background-image: url('../images/profile-background.jpg');
@@ -135,8 +129,6 @@ table{
 
 .list{
     margin: 50px 0;
-    /*border: 2px solid black;*/
-    /*border-radius: 5px;*/
     padding: 0
 }
 
@@ -200,7 +192,7 @@ table{
     border-spacing: 0 10px;
     background-color: transparent;
     color: #222;
-    font-family: "Lexend", sans-serif;
+    font-family: "Lexend", sans-serif !important;
     font-size: 15px;
 }
 
@@ -208,7 +200,6 @@ table{
     background-color: rgba(0, 0, 0, 0.90);
     color: white;
     font-weight: 600;
-    /*letter-spacing: 1px;*/
 }
 
 .table thead th {
@@ -231,16 +222,20 @@ table{
 }
 
 .table tbody tr {
-    background-color: #f9fbff;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     border-radius: 8px;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+
+    background-color: #f1edd9 !important;
+    min-width: fit-content !important;
+    background-image: url('../images/profile-background.jpg') !important;
+    background-repeat: repeat !important;
+    background-size: 20%;
 }
 
 .table tbody tr:hover {
-    transform: scale(1.01);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-    background-color: #eef5ff;
 }
 
 .table td {
@@ -249,7 +244,8 @@ table{
     padding: 12px;
     border-top: none;
     border-bottom: none;
-    background-color: #EBDADE;
+    background-color: rgba(0,0,0,0);
+
 }
 
 .table td:first-child {
@@ -360,11 +356,14 @@ form td:nth-child(n+2) input{
 
 .original-review{
     max-width:80%;
-    background-color: sandybrown !important;
-    border-radius: 5px;
+    background-color: #f1edd9 !important;
     min-width:80%;
     margin:20px;
-    padding:10px
+    padding:10px;
+    background-image: url('../images/profile-background.jpg');
+    background-repeat: repeat;
+    background-size: 20%;
+    border-radius: 10px;
 }
 
 .nav-tabs .list-nav-link.active{
@@ -389,4 +388,20 @@ form td:nth-child(n+2) input{
 
 .book-listed{
     background-color: #3d0303 !important;
+}
+
+.search-bar{
+    margin-bottom:20px;
+}
+
+.search-bar input{
+    border-radius: 5px;
+}
+
+.table-responsive.showing-list {
+    overflow-x: hidden !important;
+}
+
+#content{
+    margin-top: 60px !important;
 }

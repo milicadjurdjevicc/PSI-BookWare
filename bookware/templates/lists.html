@@ -62,10 +62,10 @@
                         </thead>
                         <tbody class="align-middle book-listed">
                             {% if not in_list_elements %}
-                                <td colspan="5" class="text-center"><h3>This list is empty!</h3></td>
+                                <td colspan="7" class="text-center"><h3>This list is empty!</h3></td>
                             {% else %}
                                 {% for in_list in in_list_elements %}
-                                    <tr>
+                                    <tr class = "list-row">
                                         <td><a href="{% url 'book_details' in_list.book.site_id %}"><img class="book-img" src="{{ in_list.book.image }}" alt="book_image"></a></td>
                                         <td>{{ in_list.book.title }}</td>
                                         <td>{{ in_list.book.author }}</td>
