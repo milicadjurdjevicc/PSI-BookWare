@@ -163,7 +163,7 @@
                                 <div class="mt-2 text-end">
                                     <button type="button" class="btn btn-outline-danger btn-sm"
                                             data-bs-toggle="modal"
-                                            data-bs-target="#reportModal{{ review.id }}">
+                                            data-bs-target="#reportModal{{ review.review.id }}">
                                         Report
                                     </button>
                                 </div>
@@ -213,7 +213,7 @@
 
 {% if request.user.is_authenticated and reviews %}
     {% for review in reviews %}
-        <div class="modal fade" id="reportModal{{ review.id }}" tabindex="-1" aria-labelledby="reportModalLabel{{ review.id }}" aria-hidden="true">
+        <div class="modal fade" id="reportModal{{ review.review.id }}" tabindex="-1" aria-labelledby="reportModalLabel{{ review.review.id }}" aria-hidden="true">
           <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
               <form method="POST" action="{% url 'report_review' review.review.id %}">

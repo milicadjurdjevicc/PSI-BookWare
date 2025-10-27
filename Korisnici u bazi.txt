@@ -1,0 +1,11 @@
+Korisnici u bazi:
+
+1. marko12, pass: lozinkica, info: fudbal
+2. jovana, pass: lozinkica, info: terasa -> poslala VIP zahtev (nije prihvacen, NEKA OSTANE TAKO ZA DEMO!)
+3. marija, pass: lozinkica, info: sendvic -> moze da posalje VIP zahtev (isto neka ostane ovako, za demo)
+4. stevan, pass: mojalozinka -> ON VEC VIP, dodajemo liste itd tu!
+
+OVO KORISNICI ZA TESTIRANJE!!!
+4. username: teodoraa, teodora@gmail.com, nickname: teodora, private info: negotinka, password: mojalozinka 
+5. username: korisnik, korisnik@gmail.com, nickname: kor, private info: vesna, password: lozinkica -> OVO JE ZA MENJANJE LOZINKEEE, NJEMU SE STALNO MENJA LOZINKA U TESTU
+6. ADMIN: username: admin2, password: milica12. -> ovo za test oko VIP zahteva i reportova recenzija

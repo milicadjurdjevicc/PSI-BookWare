@@ -1,7 +1,27 @@
-Alati koje smo koristili pri izradi projekta su:
-- PyCharm
-- MySQL Workbench
-- VS Code
-- Star UML
-- git
-- Microsoft Word
+Alati i tehnologije koje smo koristili pri izradi projekta su:
+
+- PyCharm - integrisano razvojno okruženje (IDE) korišćeno za razvoj backend dela aplikacije u Django okruženju
+	  - ovde smo koristili biblioteke: django, requests, mysqlclient, Pillow, beautifulsoup4, selenium
+	  - verzija 2024.2.3 (Professional Edition)
+
+- MySQL Workbench - alat za dizajn i upravljanje bazom podataka, koristili smo ga za kreiranje i vizuelizaciju MzSQL šema, kao i za testiranje SQL upita
+	  	  - verzija 8.0.40
+
+- VS Code - tekst editor koji je korišćen za rad na frontend delu aplikacije - HTML, CSS, JavaScript
+	  - verzija 1.105.1
+
+- Star UML - alat za modelovanje sistema, koristili smo ga u fazi analize i dizajna za kreiranje UML dijagrama (Use case, Class, Sequence dijagrami) kako bismo bolje definisali arhitekturu sistema
+	   - verzija 5.1.0
+
+- git - sistem za kontrolu verzija, korišćen za timski rad i praćenje promena u kodu
+      - verzija: 2.49.0
+
+- Microsoft Word - korišćen za pisanje prateće dokumentacije tokom svih faza projekta
+		 - verzija 2509
+
+- Selenium WebDriver - biblioteka za automatizovano testiranje web aplikacije, koristili smo je za simulaciju korisničkih interakcija i testiranje funkcionalnosti sistema
+		     - 3.17.4
+
+- Ajax - tehnologija koja omugaćava komunkaciju sa serverom bez ponovnog učitavanja stranice, koristili smo je za asinhrono slanje zahteva iz JavaScript-a ka kontroleru stranice
+
+- Google Books API - spoljašnji API korišćen za preuzimanje podataka o knjigama i njihovo prikazivanje u aplikaciji
