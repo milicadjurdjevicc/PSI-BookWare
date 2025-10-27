@@ -136,8 +136,8 @@ def index(request):
         return redirect("admin_request")
 
 
-    # api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
-    api_key = "AIzaSyDjYoCKvt0xPbMEdjuwTxKG333aWdGNc0U"
+    api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
+    #api_key = "AIzaSyDjYoCKvt0xPbMEdjuwTxKG333aWdGNc0U"
 
     query = request.GET.get("q")
 

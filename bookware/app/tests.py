@@ -952,17 +952,17 @@ class BookDetailsTest(TestCase):
 
     def test_view_book_unregistered(self):
         response = self.client.get(reverse('book_details', args=['EvqJCGeqKhsC']))
-        self.assertEquals(response.status_code, 200)
+        self.assertEqual(response.status_code, 200)
 
         soup = BeautifulSoup(response.content, "html.parser")
         image = soup.find_all(class_="book-image")
-        self.assertEquals(len(image), 1)
+        self.assertEqual(len(image), 1)
 
         title = soup.find_all(class_="book-title")
-        self.assertEquals(len(title), 1)
+        self.assertEqual(len(title), 1)
 
         description = soup.find_all(class_="description")
-        self.assertEquals(len(description), 1)
+        self.assertEqual(len(description), 1)
 
     def test_view_book_registered(self):
         user = User.objects.create(username="noviKorisnik", type=1)
@@ -971,20 +971,20 @@ class BookDetailsTest(TestCase):
         self.assertTrue(self.client.login(username='noviKorisnik', password='lozinkica'))
 
         response = self.client.get(reverse('book_details', args=['EvqJCGeqKhsC']))
-        self.assertEquals(response.status_code, 200)
+        self.assertEqual(response.status_code, 200)
 
         soup = BeautifulSoup(response.content, "html.parser")
         image = soup.find_all(class_="book-image")
-        self.assertEquals(len(image), 1)
+        self.assertEqual(len(image), 1)
 
         title = soup.find_all(class_="book-title")
-        self.assertEquals(len(title), 1)
+        self.assertEqual(len(title), 1)
 
         description = soup.find_all(class_="description")
-        self.assertEquals(len(description), 1)
+        self.assertEqual(len(description), 1)
 
         review = soup.find_all(class_="write-review")
-        self.assertEquals(len(review), 1)
+        self.assertEqual(len(review), 1)
 
         self.client.logout()
 
@@ -1039,7 +1039,7 @@ class RemoveBookFromListTest(TestCase):
                 'book_id': 'EvqJCGeqKhsC'
             }, follow=True
         )
-        self.assertEquals(response.status_code, 200)
+        self.assertEqual(response.status_code, 200)
 
         book = Book.objects.get(site_id='EvqJCGeqKhsC')
         self.assertContains(response, book.title)
@@ -1050,7 +1050,7 @@ class RemoveBookFromListTest(TestCase):
                 'book_id': book.id
             }, follow=True
             )
-        self.assertEquals(response.status_code, 200)
+        self.assertEqual(response.status_code, 200)
 
         self.assertNotContains(response, book.title)
 
@@ -1107,7 +1107,7 @@ class MoveBookFromListTest(TestCase):
                 'book_id': 'EvqJCGeqKhsC'
             }, follow=True
         )
-        self.assertEquals(response.status_code, 200)
+        self.assertEqual(response.status_code, 200)
 
         book = Book.objects.get(site_id='EvqJCGeqKhsC')
         self.assertContains(response, book.title)
@@ -1165,7 +1165,7 @@ class AddBookToList(TestCase):
                 'book_id': 'EvqJCGeqKhsC'
             }, follow=True
         )
-        self.assertEquals(response.status_code, 200)
+        self.assertEqual(response.status_code, 200)
 
         book = Book.objects.get(site_id='EvqJCGeqKhsC')
         self.assertContains(response, book.title)
@@ -1195,7 +1195,7 @@ class SeleniumAddBookToList(StaticLiveServerTestCase):
 
     def test_unregistered(self):
         response = self.client.get(reverse('lists'))
-        self.assertEquals(response.status_code, 302)
+        self.assertEqual(response.status_code, 302)
 
     def test_registered(self):
         # napravi korisnika
@@ -1233,11 +1233,11 @@ class SeleniumAddBookToList(StaticLiveServerTestCase):
         time.sleep(3)
 
         list_names = self.browser.find_elements(By.CLASS_NAME, 'list-name')
-        self.assertEquals(len(list_names), 3)
+        self.assertEqual(len(list_names), 3)
 
         expected_names = ["Read", "Reading", "Want to read"]
         for i, name in enumerate(list_names):
-            self.assertEquals(name.text, expected_names[i])
+            self.assertEqual(name.text, expected_names[i])
 
     def test_vip(self):
         # napravi korisnika
@@ -1278,11 +1278,11 @@ class SeleniumAddBookToList(StaticLiveServerTestCase):
         add_list_button = self.browser.find_element(By.CLASS_NAME, 'add-list')
 
         list_names = self.browser.find_elements(By.CLASS_NAME, 'list-name')
-        self.assertEquals(len(list_names), 3)
+        self.assertEqual(len(list_names), 3)
 
         expected_names = ["Read", "Reading", "Want to read"]
         for i, name in enumerate(list_names):
-            self.assertEquals(name.text, expected_names[i])
+            self.assertEqual(name.text, expected_names[i])
 
 
 class SeleniumTestSignin(StaticLiveServerTestCase):
