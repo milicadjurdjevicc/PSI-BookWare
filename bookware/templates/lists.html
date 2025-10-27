@@ -24,9 +24,9 @@
             </div>
         {% endif %}
         <div class="row justify-content-md-center lists">
-            <div class="col-2 col-sm-3" style="margin-top: 50px;" class = "lists">
+            <div class="col-2 col-sm-2" style="margin-top: 50px;" class = "lists">
             </div>
-            <div class="col-8 col-sm-6 list" class="lists">
+            <div class="col-8 col-sm-8 list" class="lists">
                 <ul class="nav nav-tabs">
                     {% if lists %}
                         {% for list in lists %}
@@ -112,7 +112,7 @@
                     </table>
                 </div>
             </div>
-            <div class="col-2 col-sm-3" style="margin-top: 50px;">
+            <div class="col-2 col-sm-2" style="margin-top: 50px;">
                 {% is_regular_user request.user as is_regular %}
                 {% if not is_regular %}
                     <button type="button" class="add-list btn btn-dark" data-bs-toggle="modal" data-bs-target="#addList">+</button>
