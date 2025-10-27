@@ -1,12 +1,11 @@
 from math import floor
-
+from bs4 import BeautifulSoup
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
-
 from django.core.exceptions import ValidationError
 from selenium.common import NoSuchElementException
 from selenium.webdriver.support.ui import Select
-
+from app.models import User, Book, Review, VipRequest, ReviewReport, InList
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.test import TestCase
 from django.urls import reverse
@@ -410,11 +409,14 @@ class ProfileTest(TestCase):
     def tearDown(self):
         self.client.logout()
 
+
 class UpdateUserTest(TestCase):
 
     def setUp(self):
-        self.existing_user = User.objects.create_user(username='exists', password='exists123', email='exists@test.com', nickname='Exists')
-        self.user = User.objects.create_user(username='test', password='thisismypass', email='test@test.com', nickname='Test')
+        self.existing_user = User.objects.create_user(username='exists', password='exists123', email='exists@test.com',
+                                                      nickname='Exists')
+        self.user = User.objects.create_user(username='test', password='thisismypass', email='test@test.com',
+                                             nickname='Test')
 
     def test_get_method(self):
         response = self.client.get(reverse('update_user'))
@@ -427,9 +429,9 @@ class UpdateUserTest(TestCase):
         new_username, new_email, new_nickname = 'newtest', 'new@test.com', 'NewTest'
 
         response = self.client.post(reverse('update_user'), data={
-            'username' : new_username,
-            'email' : new_email,
-            'nickname' : new_nickname,
+            'username': new_username,
+            'email': new_email,
+            'nickname': new_nickname,
         })
 
         self.assertEqual(response.status_code, 200)
@@ -456,10 +458,12 @@ class UpdateUserTest(TestCase):
     def tearDown(self):
         self.client.logout()
 
+
 class ChangePasswordTest(TestCase):
 
     def setUp(self):
-        self.user = User.objects.create_user(username='test', password='thisismypass', email='test@test.com', nickname='Test')
+        self.user = User.objects.create_user(username='test', password='thisismypass', email='test@test.com',
+                                             nickname='Test')
 
     def test_get_method(self):
         response = self.client.get(reverse('change_password'))
@@ -473,9 +477,9 @@ class ChangePasswordTest(TestCase):
         new_pass = 'thisismynewpass'
 
         response = self.client.post(reverse('change_password'), data={
-            'current' : current_pass,
-            'new1' : new_pass,
-            'new2' : new_pass
+            'current': current_pass,
+            'new1': new_pass,
+            'new2': new_pass
         })
 
         self.assertEqual(response.status_code, 200)
@@ -539,17 +543,18 @@ class ChangePasswordTest(TestCase):
 
         self.assertEqual(response.status_code, 400)
 
-
         with self.assertRaises(ValidationError):
             validate_password(new_pass, user=self.user)
 
     def tearDown(self):
         self.client.logout()
 
+
 class VipRequestTest(TestCase):
 
     def setUp(self):
-        self.user = User.objects.create_user(username='test', password='thisismypass', email='test@test.com', nickname='Test')
+        self.user = User.objects.create_user(username='test', password='thisismypass', email='test@test.com',
+                                             nickname='Test')
 
     def test_get_method(self):
         response = self.client.get(reverse('vip_request'))
@@ -560,7 +565,7 @@ class VipRequestTest(TestCase):
         self.assertTrue(self.client.login(username='test', password='thisismypass'))
 
         response = self.client.post(reverse('vip_request'), data={
-            'message' : ""
+            'message': ""
         })
 
         self.assertEqual(response.status_code, 200)
@@ -569,6 +574,7 @@ class VipRequestTest(TestCase):
 
     def tearDown(self):
         self.client.logout()
+
 
 class AddReviewTest(TestCase):
 
@@ -595,8 +601,8 @@ class AddReviewTest(TestCase):
         self.assertTrue(self.client.login(username='test', password='thisismypass'))
 
         response = self.client.post(reverse('add_review', args=[self.site_id]), data={
-            'rating' : 3,
-            'comment' : "I like it."
+            'rating': 3,
+            'comment': "I like it."
         })
 
         self.assertRedirects(response, reverse('book_details', args=[self.site_id]), fetch_redirect_response=False)
@@ -623,13 +629,13 @@ class AddReviewTest(TestCase):
 
         book = Book.objects.create(title='Pride and Prejudice', author='Jane Austen', site_id=self.site_id)
         original_comment, original_rating = "I like it.", 3
-        review =  Review.objects.create(user=self.user, book=book, comment=original_comment, rating=original_rating)
+        review = Review.objects.create(user=self.user, book=book, comment=original_comment, rating=original_rating)
 
         new_comment, new_rating = "I like it more!", 4
 
         response = self.client.post(reverse('add_review', args=[book.site_id]), data={
-            'rating' : new_rating,
-            'comment' : new_comment,
+            'rating': new_rating,
+            'comment': new_comment,
         })
 
         self.assertRedirects(response, reverse('book_details', args=[book.site_id]), fetch_redirect_response=False)
@@ -643,8 +649,10 @@ class AddReviewTest(TestCase):
         book = Book.objects.create(title='Pride and Prejudice', author='Jane Austen', site_id=self.site_id)
         original_comment, original_rating = "I like it.", 3
         another_edition_site_id = 's1gVAAAAYAAJ'
-        another_edition_book = Book.objects.create(title='Pride and Prejudice', author='Jane Austen', site_id=another_edition_site_id)
-        review = Review.objects.create(user=self.user, book=another_edition_book, comment=original_comment, rating=original_rating)
+        another_edition_book = Book.objects.create(title='Pride and Prejudice', author='Jane Austen',
+                                                   site_id=another_edition_site_id)
+        review = Review.objects.create(user=self.user, book=another_edition_book, comment=original_comment,
+                                       rating=original_rating)
 
         new_comment, new_rating = "I like it more!", 4
 
@@ -661,6 +669,7 @@ class AddReviewTest(TestCase):
     def tearDown(self):
         self.client.logout()
 
+
 class ReportReviewTest(TestCase):
 
     def setUp(self):
@@ -672,7 +681,8 @@ class ReportReviewTest(TestCase):
     def test_get_method(self):
         response = self.client.get(reverse('report_review', args=[self.review.id]))
 
-        self.assertRedirects(response, reverse('book_details', args=[self.review.book.site_id]), fetch_redirect_response=False)
+        self.assertRedirects(response, reverse('book_details', args=[self.review.book.site_id]),
+                             fetch_redirect_response=False)
 
     def test_description_not_given(self):
         self.assertTrue(self.client.login(username='test', password='thisismypass'))
@@ -686,16 +696,18 @@ class ReportReviewTest(TestCase):
 
         report_description = "Rude comment!"
         response = self.client.post(reverse('report_review', args=[self.review.id]), data={
-            'description' : report_description
+            'description': report_description
         })
 
-        self.assertRedirects(response, reverse('book_details', args=[self.review.book.site_id]), fetch_redirect_response=False)
+        self.assertRedirects(response, reverse('book_details', args=[self.review.book.site_id]),
+                             fetch_redirect_response=False)
 
         report = ReviewReport.objects.filter(user=self.user, review=self.review, description=report_description)
         self.assertTrue(report.exists())
 
     def tearDown(self):
         self.client.logout()
+
 
 class LikeReviewTest(TestCase):
     def setUp(self):
@@ -748,6 +760,428 @@ class LikeReviewTest(TestCase):
     def tearDown(self):
         self.client.logout()
 
+
+class IndexViewTest(TestCase):
+    def test_method_admin(self):
+        user = User.objects.create(username="noviAdmin", type=3)
+        user.set_password("lozinkica")
+        user.save()
+
+        self.assertTrue(self.client.login(username='noviAdmin', password='lozinkica'))
+
+        response = self.client.get(reverse('index'))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/request/')
+
+        self.client.get(reverse('logout'))
+
+    def test_get_method_unregistered(self):
+        response = self.client.get(reverse('index'))
+        self.assertEqual(response.status_code, 200)
+
+        soup = BeautifulSoup(response.content, "html.parser")
+        titles = soup.find_all(class_="genre-title")
+        self.assertEqual(len(titles), 5)
+
+        books = soup.find_all(class_="book")
+        self.assertEqual(len(books), 50)
+
+    def test_get_method_registered(self):
+        user = User.objects.create(username="noviKorisnik", type=1)
+        user.set_password("lozinkica")
+        user.save()
+
+        self.assertTrue(self.client.login(username='noviKorisnik', password='lozinkica'))
+
+        response = self.client.get(reverse('index'))
+
+        self.assertEqual(response.status_code, 200)
+
+        soup = BeautifulSoup(response.content, "html.parser")
+        titles = soup.find_all(class_="genre-title")
+        self.assertEqual(len(titles), 5)
+
+        books = soup.find_all(class_="book")
+        self.assertEqual(len(books), 50)
+
+        self.client.get(reverse('logout'))
+
+        user.type = 2
+        user.save()
+
+        self.assertTrue(self.client.login(username='noviKorisnik', password='lozinkica'))
+
+        response = self.client.get(reverse('index'))
+
+        self.assertEqual(response.status_code, 200)
+
+        titles = soup.find_all(class_="genre-title")
+        self.assertEqual(len(titles), 5)
+
+        books = soup.find_all(class_="book")
+        self.assertEqual(len(books), 50)
+
+        self.client.get(reverse('logout'))
+
+    def test_search_method_unregistered(self):
+        response = self.client.post(reverse('index'), data={'q': 'Macbeth'})
+        self.assertEqual(response.status_code, 200)
+
+        soup = BeautifulSoup(response.content, "html.parser")
+        books = soup.find_all(class_="book")
+        self.assertGreater(len(books), 0)
+
+    def test_search_method_registered(self):
+        user = User.objects.create(username="noviKorisnik", type=1)
+        user.set_password("lozinkica")
+        user.save()
+
+        self.assertTrue(self.client.login(username='noviKorisnik', password='lozinkica'))
+
+        response = self.client.get(reverse('index'))
+
+        self.assertEqual(response.status_code, 200)
+
+        soup = BeautifulSoup(response.content, "html.parser")
+        books = soup.find_all(class_="book")
+        self.assertGreater(len(books), 0)
+
+        self.client.get(reverse('logout'))
+
+        user.type = 2
+        user.save()
+
+        self.assertTrue(self.client.login(username='noviKorisnik', password='lozinkica'))
+
+        response = self.client.get(reverse('index'))
+
+        self.assertEqual(response.status_code, 200)
+
+        books = soup.find_all(class_="book")
+        self.assertGreater(len(books), 0)
+
+        self.client.get(reverse('logout'))
+
+
+class ListViewTest(TestCase):
+    def test_view_list_unregistered(self):
+        response = self.client.get(reverse('lists'))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/signin/')
+
+    def test_view_list_registered(self):
+        user = User.objects.create(username="noviKorisnik", type=1)
+        user.set_password("lozinkica")
+        user.save()
+
+        read_list = List.objects.create(user=user)
+        read_list.name = "Read"
+        read_list.default_list = 1
+        read_list.save()
+        reading_list = List.objects.create(user=user)
+        reading_list.name = "Reading"
+        reading_list.default_list = 1
+        reading_list.save()
+        want_list = List.objects.create(user=user)
+        want_list.name = "Want to read"
+        want_list.default_list = 1
+        want_list.save()
+
+        self.assertTrue(self.client.login(username='noviKorisnik', password='lozinkica'))
+
+        time.sleep(5)
+
+        response = self.client.get(reverse('lists'), follow=True)
+        # print(response.redirect_chain)
+        time.sleep(5)
+        self.assertEqual(response.status_code, 200)
+
+        self.assertContains(response, "Read")
+        self.assertContains(response, "Reading")
+        self.assertContains(response, "Want to read")
+
+        self.client.logout()
+
+        user.type = 2
+        user.save()
+        self.assertTrue(self.client.login(username='noviKorisnik', password='lozinkica'))
+
+        time.sleep(5)
+
+        response = self.client.get(reverse('lists'), follow=True)
+        # print(response.redirect_chain)
+        time.sleep(5)
+        self.assertEqual(response.status_code, 200)
+
+        self.assertContains(response, "Read")
+        self.assertContains(response, "Reading")
+        self.assertContains(response, "Want to read")
+
+        self.client.logout()
+
+    def test_view_list_admin(self):
+        user = User.objects.create(username="noviAdmin", type=3)
+        user.set_password("lozinkica")
+        user.save()
+
+        self.assertTrue(self.client.login(username='noviAdmin', password='lozinkica'))
+
+        response = self.client.get(reverse('lists'))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/request/')
+
+        self.client.get(reverse('logout'))
+
+
+class BookDetailsTest(TestCase):
+    def test_view_book_admin(self):
+        user = User.objects.create(username="noviAdmin", type=3)
+        user.set_password("lozinkica")
+        user.save()
+
+        self.assertTrue(self.client.login(username='noviAdmin', password='lozinkica'))
+
+        response = self.client.get(reverse('book_details', args=['EvqJCGeqKhsC']))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/request/')
+
+        self.client.get(reverse('logout'))
+
+    def test_view_book_unregistered(self):
+        response = self.client.get(reverse('book_details', args=['EvqJCGeqKhsC']))
+        self.assertEquals(response.status_code, 200)
+
+        soup = BeautifulSoup(response.content, "html.parser")
+        image = soup.find_all(class_="book-image")
+        self.assertEquals(len(image), 1)
+
+        title = soup.find_all(class_="book-title")
+        self.assertEquals(len(title), 1)
+
+        description = soup.find_all(class_="description")
+        self.assertEquals(len(description), 1)
+
+    def test_view_book_registered(self):
+        user = User.objects.create(username="noviKorisnik", type=1)
+        user.set_password("lozinkica")
+        user.save()
+        self.assertTrue(self.client.login(username='noviKorisnik', password='lozinkica'))
+
+        response = self.client.get(reverse('book_details', args=['EvqJCGeqKhsC']))
+        self.assertEquals(response.status_code, 200)
+
+        soup = BeautifulSoup(response.content, "html.parser")
+        image = soup.find_all(class_="book-image")
+        self.assertEquals(len(image), 1)
+
+        title = soup.find_all(class_="book-title")
+        self.assertEquals(len(title), 1)
+
+        description = soup.find_all(class_="description")
+        self.assertEquals(len(description), 1)
+
+        review = soup.find_all(class_="write-review")
+        self.assertEquals(len(review), 1)
+
+        self.client.logout()
+
+
+class RemoveBookFromListTest(TestCase):
+
+    def test_remove_book_admin(self):
+        user = User.objects.create(username="noviAdmin", type=3)
+        user.set_password("lozinkica")
+        user.save()
+
+        self.assertTrue(self.client.login(username='noviAdmin', password='lozinkica'))
+
+        response = self.client.get(reverse('remove_book_from_list'))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/request/')
+
+        self.client.get(reverse('logout'))
+
+    def test_remove_book_unregistered(self):
+        response = self.client.get(reverse('remove_book_from_list'))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/')
+
+        self.client.get(reverse('logout'))
+
+    def test_remove_book_registeres(self):
+        user = User.objects.create(username="noviKorisnik", type=1)
+        user.set_password("lozinkica")
+        user.save()
+
+        read_list = List.objects.create(user=user)
+        read_list.name = "Read"
+        read_list.default_list = 1
+        read_list.save()
+        reading_list = List.objects.create(user=user)
+        reading_list.name = "Reading"
+        reading_list.default_list = 1
+        reading_list.save()
+        want_list = List.objects.create(user=user)
+        want_list.name = "Want to read"
+        want_list.default_list = 1
+        want_list.save()
+
+        self.assertTrue(self.client.login(username='noviKorisnik', password='lozinkica'))
+
+        response = self.client.post(reverse('add_book_to_list'),
+            {
+                'list_id': read_list.id,
+                'book_id': 'EvqJCGeqKhsC'
+            }, follow=True
+        )
+        self.assertEquals(response.status_code, 200)
+
+        book = Book.objects.get(site_id='EvqJCGeqKhsC')
+        self.assertContains(response, book.title)
+
+        response = self.client.post(reverse('remove_book_from_list'),
+            {
+                'list_id': read_list.id,
+                'book_id': book.id
+            }, follow=True
+            )
+        self.assertEquals(response.status_code, 200)
+
+        self.assertNotContains(response, book.title)
+
+        self.client.logout()
+
+
+class MoveBookFromListTest(TestCase):
+
+    def test_move_book_admin(self):
+        user = User.objects.create(username="noviAdmin", type=3)
+        user.set_password("lozinkica")
+        user.save()
+
+        self.assertTrue(self.client.login(username='noviAdmin', password='lozinkica'))
+
+        response = self.client.get(reverse('move_book'))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/request/')
+
+        self.client.get(reverse('logout'))
+
+    def test_move_book_unregistered(self):
+        response = self.client.get(reverse('remove_book_from_list'))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/')
+
+        self.client.get(reverse('logout'))
+
+    def test_add_book_registered(self):
+        user = User.objects.create(username="noviKorisnik", type=1)
+        user.set_password("lozinkica")
+        user.save()
+
+        read_list = List.objects.create(user=user)
+        read_list.name = "Read"
+        read_list.default_list = 1
+        read_list.save()
+        reading_list = List.objects.create(user=user)
+        reading_list.name = "Reading"
+        reading_list.default_list = 1
+        reading_list.save()
+        want_list = List.objects.create(user=user)
+        want_list.name = "Want to read"
+        want_list.default_list = 1
+        want_list.save()
+
+        self.assertTrue(self.client.login(username='noviKorisnik', password='lozinkica'))
+
+        response = self.client.post(reverse('add_book_to_list'),
+            {
+                'list_id': read_list.id,
+                'book_id': 'EvqJCGeqKhsC'
+            }, follow=True
+        )
+        self.assertEquals(response.status_code, 200)
+
+        book = Book.objects.get(site_id='EvqJCGeqKhsC')
+        self.assertContains(response, book.title)
+
+        self.client.logout()
+
+
+class AddBookToList(TestCase):
+
+    def test_add_book_admin(self):
+        user = User.objects.create(username="noviAdmin", type=3)
+        user.set_password("lozinkica")
+        user.save()
+
+        self.assertTrue(self.client.login(username='noviAdmin', password='lozinkica'))
+
+        response = self.client.get(reverse('add_book_to_list'))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/request/')
+
+        self.client.get(reverse('logout'))
+
+    def test_add_book_unregistered(self):
+        response = self.client.get(reverse('add_book_to_list'))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, '/')
+
+        self.client.get(reverse('logout'))
+
+    def test_move_book_registered(self):
+        user = User.objects.create(username="noviKorisnik", type=1)
+        user.set_password("lozinkica")
+        user.save()
+
+        read_list = List.objects.create(user=user)
+        read_list.name = "Read"
+        read_list.default_list = 1
+        read_list.save()
+        reading_list = List.objects.create(user=user)
+        reading_list.name = "Reading"
+        reading_list.default_list = 1
+        reading_list.save()
+        want_list = List.objects.create(user=user)
+        want_list.name = "Want to read"
+        want_list.default_list = 1
+        want_list.save()
+
+        self.assertTrue(self.client.login(username='noviKorisnik', password='lozinkica'))
+
+        response = self.client.post(reverse('add_book_to_list'),
+            {
+                'list_id': reading_list.id,
+                'book_id': 'EvqJCGeqKhsC'
+            }, follow=True
+        )
+        self.assertEquals(response.status_code, 200)
+
+        book = Book.objects.get(site_id='EvqJCGeqKhsC')
+        self.assertContains(response, book.title)
+
+        response = self.client.post(reverse('add_book_to_list'),
+            {
+                'list_id': read_list.id,
+                'book_id': book.id
+            }, follow=True
+        )
+        self.assertNotContains(response, book.title)
+
+        self.client.logout()
+
+
+
 # Selenium Web Driver tests
 
 
@@ -764,7 +1198,7 @@ class SeleniumAddBookToList(StaticLiveServerTestCase):
         self.assertEquals(response.status_code, 302)
 
     def test_registered(self):
-        #napravi korisnika
+        # napravi korisnika
         user = User.objects.create(username='korisnik')
         user.type = 1
         user.set_password('lozinkica')
@@ -806,7 +1240,7 @@ class SeleniumAddBookToList(StaticLiveServerTestCase):
             self.assertEquals(name.text, expected_names[i])
 
     def test_vip(self):
-        #napravi korisnika
+        # napravi korisnika
         user = User.objects.create(username='korisnik')
         user.type = 2
         user.set_password('lozinkica')
@@ -840,7 +1274,7 @@ class SeleniumAddBookToList(StaticLiveServerTestCase):
         lists_button.click()
         time.sleep(3)
 
-        #ovde dodaj potrazi dugme za dodavanje liste
+        # ovde dodaj potrazi dugme za dodavanje liste
         add_list_button = self.browser.find_element(By.CLASS_NAME, 'add-list')
 
         list_names = self.browser.find_elements(By.CLASS_NAME, 'list-name')

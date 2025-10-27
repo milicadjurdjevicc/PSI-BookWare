@@ -9,6 +9,8 @@ from bs4 import BeautifulSoup
 from app.models import Book, InList, Review
 from django.db.models import Avg
 
+
+# api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
 api_key = "AIzaSyDjYoCKvt0xPbMEdjuwTxKG333aWdGNc0U"
 
 def get_book_by_id(book_id):

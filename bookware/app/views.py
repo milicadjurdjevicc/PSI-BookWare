@@ -108,6 +108,11 @@ def profile(request):
     :template: `../../../profile`
 
     """
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if request.user.is_authenticated:
         already_sent = VipRequest.objects.filter(user_id=request.user.id)
         return render(request, 'profile.html', {"already_sent": already_sent})
@@ -130,6 +135,8 @@ def index(request):
         admin = True
         return redirect("admin_request")
 
+
+    # api_key = "AIzaSyBtOuUbexvbP9dQpOBmmxazHMxLuII6zKM"
     api_key = "AIzaSyDjYoCKvt0xPbMEdjuwTxKG333aWdGNc0U"
 
     query = request.GET.get("q")
@@ -260,6 +267,11 @@ def lists(request):
     :template: `../../../lists`
 
     """
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if request.user.is_authenticated:
         current_list = List.objects.filter(user=request.user).first()
         if current_list is None:
@@ -279,6 +291,11 @@ def lists_view(request, list_name):
     :template: `../../../lists`
 
     """
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if request.user.is_authenticated:
         lists = List.objects.filter(user=request.user)
         if lists is None:
@@ -341,6 +358,12 @@ def book_details(request, book_id):
     :template: `../../../book/1`
 
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     data, volume_info, short_description = get_book_by_id(book_id)
 
     first_author = volume_info.get("authors", ["Unknown"])[0]
@@ -382,6 +405,12 @@ def add_book_to_list(request):
 
     Pogled za dodavanje knjige u listu. Iz post zahteva uzima listu i knjigu koja se dodaje. Ne može dodati već postojeće izdanje u listu.
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if not request.user.is_authenticated or request.method != "POST":
         book_id = request.POST.get("book_id", None)
 
@@ -428,6 +457,12 @@ def remove_book_from_list(request):
 
     Pogled za dodavanje knjige u listu. Iz post zahteva uzima listu i knjigu koja se uklanja. Ako knjiga više nije u upotrebi, uklanja je iz sistema.
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if not request.user.is_authenticated or request.method != "POST":
         list_id = request.POST.get("list_id", None)
 
@@ -455,6 +490,12 @@ def move_book(request):
 
     Pogled za premeštanje knjige između podrazumevanih listi. Iz post zahteva uzima knjigu, i listu iz koje se prebacuje.
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if not request.user.is_authenticated or request.method != "POST":
         list_id = request.POST.get("list_id", None)
 
@@ -489,6 +530,12 @@ def add_list(request):
 
     Pogled za kreiranje liste. Iz post zahteva uzima naziv liste koja se kreira. Ako već ima listu sa datim imenom, korisnik se preusmerava na postojeću listu.
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if not request.user.is_authenticated or request.method != "POST" or request.user.type == User.UserType.REGULAR:
         return redirect('lists')
 
@@ -506,6 +553,12 @@ def remove_list(request):
 
     Pogled za uklanjanje liste. Iz post zahteva uzima lista koja se uklanja.
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if not request.user.is_authenticated or request.method != "POST":
         return redirect('lists')
 
@@ -532,6 +585,12 @@ def update_user(request):
 
     Pogled za izmenu podataka korisnika. Iz post zahteva uzima podatke, i za uneta polja menja odgovarajuće podatke korisnika.
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if request.method == "POST":
         username = request.POST.get("username")
         nickname = request.POST.get("nickname")
@@ -563,6 +622,12 @@ def change_password(request):
 
     Pogled za izmenu lozinke korisnika. Iz post zahteva uzima trenutnu i novu lozinku. Ako je nova lozinka validna, postaje nova lozinka korisnika.
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if (request.method == "POST"):
         current = request.POST.get("current")
         new1 = request.POST.get("new1")
@@ -600,6 +665,12 @@ def vip_request(request):
 
     Pogled za slanje zahteva za unapređenje naloga. Korisnik unosi poruku koja je namenjena administratoru sistema.
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if request.method == "POST":
         msg = request.POST.get("message")
         request = VipRequest.objects.create(motivation = msg, user = request.user)
@@ -614,6 +685,12 @@ def add_review(request, book_id):
 
     Pogled za dodavanje recenzije knjige. Korisnik je popunio formu i objavio recenziju. Ako već ima ocenu za datu knjigu, ta ocena se menja.
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     if request.method != "POST":
         return redirect("book_details", book_id=book_id)
 
@@ -687,6 +764,12 @@ def report_review(request, review_id):
 
     Pogled za prijavu recenzije. Korisnik je prijavio recenziju iz pregleda knjiga. Čuva se i uneti komentar korisnika.
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
     review = Review.objects.get(id=review_id)
 
     if request.method == "POST":
@@ -716,6 +799,13 @@ def like_review(request, review_id):
 
     Pogled za funkcionalnost sviđanja recenzije. Korisnik je pritisnuo dugme za sviđanje. Mora biti prijavljen za uspešno izvršavanje operacije. Ako je već označio da mu se recenzija sviđa, onda mu se sviđanje uklanja, inače označava da mu se recenzija sviđa.
     """
+
+    global admin
+    if admin or (request.user.is_authenticated and request.user.type == 3):
+        admin = True
+        return redirect("admin_request")
+
+
     if not request.user.is_authenticated:
         return JsonResponse({"error": "You must be logged in to like a review."}, status=403)
 
